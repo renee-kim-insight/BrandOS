@@ -75,7 +75,7 @@ export async function verify(a, PKG) {
   if (!a["no-checks"]) {
     const byKind = {}
     for (const c of checks) (byKind[c.kind] ??= []).push(c)
-    const label = { hover: "Clickable but no hover change", clipped: "Content cut off by its container", overflow: "Page scrolls sideways", image: "Broken image", hidden: "Text you can't see", corners: "Broken corners" }
+    const label = { hover: "Clickable but no hover change", clipped: "Content cut off by its container", overflow: "Page scrolls sideways", image: "Broken image", hidden: "Text you can't see", contrast: "Text too faint to read", corners: "Broken corners" }
     for (const k of Object.keys(label)) {
       const list = byKind[k] ?? []
       if (!list.length) console.log(`✓ ${label[k]}: none`)
@@ -272,6 +272,44 @@ function visibility() {
       return
     }
   }
+  // Contrast: read each colour through a canvas (so oklch, color-mix and named colours all work), stack the
+  // backgrounds behind the text from the page up, and compare. Skipped when the answer can't be known from
+  // styles alone: text over an image or gradient, disabled controls, and anything faded by opacity.
+  const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true })
+  const rgba = (colour) => {
+    ctx.clearRect(0, 0, 1, 1)
+    ctx.fillStyle = "#000"
+    ctx.fillStyle = colour
+    ctx.fillRect(0, 0, 1, 1)
+    const [r, g, b, al] = ctx.getImageData(0, 0, 1, 1).data
+    return [r, g, b, al / 255]
+  }
+  const blend = (top, under) => [0, 1, 2].map((i) => top[i] * top[3] + under[i] * (1 - top[3])).concat(1)
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]) }
+  const seenFaint = new Set()
+  const faint = (el, cs, text) => {
+    if (el.closest(":disabled, [aria-disabled='true'], [data-disabled], [inert], [aria-hidden='true'], [data-bos-static]")) return
+    const layers = []
+    for (let e = el; e; e = e.parentElement) {
+      const es = e === el ? cs : style(e)
+      if (parseFloat(es.opacity) < 1 || es.backgroundImage !== "none" || es.mixBlendMode !== "normal") return
+      const bg = rgba(es.backgroundColor)
+      if (bg[3] > 0) layers.push(bg)
+      if (bg[3] === 1) break
+    }
+    let under = [255, 255, 255, 1]
+    for (const l of layers.reverse()) under = blend(l, under)
+    const fg = blend(rgba(cs.color), under)
+    const [hi, lo] = [lum(fg), lum(under)].sort((x, y) => y - x)
+    const ratio = (hi + 0.05) / (lo + 0.05)
+    const size = parseFloat(cs.fontSize)
+    const need = size >= 24 || (size >= 18.66 && Number(cs.fontWeight) >= 700) ? 3 : 4.5
+    if (ratio >= need - 0.05) return
+    const key = sel(el)
+    if (seenFaint.has(key)) return
+    seenFaint.add(key)
+    out.push({ kind: "contrast", selector: key, text, detail: `${ratio.toFixed(2)}:1, needs ${need}:1` })
+  }
   const all = [...document.querySelectorAll("body *")].slice(0, 6000)
   for (const el of all) {
     const cs = style(el)
@@ -302,6 +340,8 @@ function visibility() {
           break
         }
       }
+    // Text too faint against what is behind it (WCAG 2.2 AA: 4.5:1, or 3:1 for large text).
+    faint(el, cs, text)
     // Text drawn in the same colour as what's behind it, or fully transparent.
     if (cs.opacity === "0" || /rgba\(0, 0, 0, 0\)/.test(cs.color)) out.push({ kind: "hidden", selector: sel(el), text, detail: "transparent text" })
   }
