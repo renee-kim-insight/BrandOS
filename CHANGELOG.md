@@ -2,6 +2,37 @@
 
 BrandOS uses semantic versioning: patch (1.0.x) for fixes and rule changes, minor (1.x.0) for new features, major (x.0.0) for breaking changes.
 
+## 1.6.0
+
+From a full audit of spacing, type, colour, accessibility and tooling (see `AUDIT.md`). Update if you installed 1.5.0 or 1.5.1.
+
+### Fixed
+
+- **Button text was hard to read.** The reset added in 1.5.0 overrode the kit's buttons and inputs: default buttons had dark text on the brand colour (3.7:1) and controls rendered at 16px regular. The reset now sits in the base layer, where component styles win.
+- **Checked boxes and radios had no fill.** A later rule painted over the checked colour, leaving a white tick on a white box.
+- **Alert actions covered the alert's text.** The action now has its own column.
+- **Dark mode contrast:** red text on red tints (badges, alerts, invalid fields) and quiz option keys now reach 4.5:1.
+- **Plain CSS kit:** breadcrumbs and pagination no longer show list markers, links take their text colour, unstyled buttons no longer show the browser's grey, and checkboxes, radios and switches are linked to their labels in the markup. The kit was rebuilt; it had last been compiled at 1.2.3.
+- The brand name stays readable to screen readers when only the logo shows on phones.
+
+### Added
+
+- **One focus ring** for everything you can reach with the keyboard: solid, 2px, set by `--focus-width`, `--focus-offset` and `--focus-color`. Glass buttons, tab panels and items had none before.
+- **Less motion and less transparency** are honoured across the whole kit, not only `bos-` classes. Glass turns solid where blur is unsupported.
+- **Type tokens:** `--text-xs` to `--text-xl` and four line heights. Nothing is smaller than 12px. Numbers in tables, stats and counters keep even widths.
+- **Control heights:** `--control-h-sm`, `--control-h`, `--control-h-lg` (32, 40, 48px). `bos-btn` buttons now match the component library's buttons in height, weight and text size. Touch screens get 44px targets.
+- **verify** checks rendered text contrast on every page, in light and dark.
+- **contrast** also checks the focus ring on cards, the brand colour as text, muted text on the brand wash, and chart colours.
+- A `Check` workflow validates the example brands, typechecks, and fails when the CSS kit is out of date.
+
+### Changed
+
+- A page title sits 32px above its content instead of 64px. Label to field is 8px.
+- Page gutters are 16 to 32px (were 12 to 24px). Card padding and the bento gap are 24px.
+- Selected glass tabs are a solid chip, in both modes.
+- Theme: pale chart colours are darkened until they read at 3:1 on a card, and the light brand wash is slightly paler. Regenerate your theme to pick this up.
+- Small text sizes of 15px and 17px are gone; they map to 14px and 16px.
+
 ## 1.5.1
 
 - Guide: a new "Logos, light and dark, and phones" part under Page tops shows wide logos and the collapsed mark, a Light, Dark and System switch that changes the page, and what changes on phones.

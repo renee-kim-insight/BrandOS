@@ -213,7 +213,7 @@ function Hero({ current }: { current?: Brand }) {
     <header className="bos-hero" id="top">
       <div className="bos-hero-grid">
         <div>
-          <span className="bos-kicker">Component guide · BrandOS 1.5</span>
+          <span className="bos-kicker">Component guide · BrandOS 1.6</span>
           <h1 className="bos-display" style={{ marginTop: 10 }}>
             One component library. Any brand.
           </h1>
@@ -248,7 +248,7 @@ function Hero({ current }: { current?: Brand }) {
             <span>
               Contrast checks <span className="bos-pill">WCAG 2.2 AA</span>
             </span>
-            <strong className="bos-num">150 / 150</strong>
+            <strong className="bos-num">172 / 172</strong>
           </div>
           <div className="bos-progress bos-progress-primary" role="progressbar" aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} aria-label="Contrast checks passing">
             <div style={{ width: "100%" }} />

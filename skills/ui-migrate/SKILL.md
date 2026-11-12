@@ -128,13 +128,16 @@ Every app uses the same measurements, set once in `brandos-ui.css`. Pages change
 | Token | Value | Used for |
 |---|---|---|
 | `--page-max` | 1680px | The width of every page and of the nav bar, so their edges line up. Pages use the window; running text is held to `--measure` |
-| `--page-gutter` | 12 to 24px | Left and right page margin, kept slim |
+| `--page-gutter` | 16 to 32px | Left and right page margin: slim, but never tighter than the card corners |
 | `--measure` | 72ch | Longest line of running text (leads, descriptions, prose) |
 | `--page-top` | 48px | Nav bar to page title |
 | `--section-gap` | 64px | Between sections (`bos-page` sets it) |
 | `--block-gap` | 24px | Section title to its content, and between cards |
-| `--pad-card` / `--pad-tile` / `--pad-row` | 28px / 24px / 16px 20px | Inside surfaces, tiles and glass panels, rows and queue items |
+| `--pad-card` / `--pad-tile` / `--pad-row` | 24px / 24px / 16px 20px | Inside surfaces, tiles and glass panels, rows and queue items |
 | `--radius-control` / `--radius-card` / `--radius-row` / `--radius-inner` | pill / 24px / 18px / 14px | Buttons and inputs, cards and tables, rows, anything inside a card |
+| `--control-h-sm` / `--control-h` / `--control-h-lg` | 32px / 40px / 48px | Height of buttons, inputs and selects. Controls in one row share one height. On touch screens the default becomes 44px |
+| `--text-xs` / `--text-sm` / `--text-md` / `--text-base` / `--text-lg` / `--text-xl` | 12 / 13 / 14 / 16 / 18 / 20px | Small text. Headings use `--text-h1` to `--text-h3`. Never set a font size that isn't one of these; nothing is smaller than 12px |
+| `--focus-width` / `--focus-offset` / `--focus-color` | 2px / 2px / the ring colour | The one focus ring, drawn for every focusable element. Never remove it and never restyle it per component |
 
 Rules:
 - Every block on a page spans the same width: the page container. Heroes, queues, lists, grids and tables all line up with the page title on the left and the nav bar on the right. Only text gets a narrower measure (`bos-lead` stops at 60ch), and it stays aligned to the same left edge, or centred in a centred hero.
@@ -182,7 +185,7 @@ Home pages, overviews and dashboards are bento: panels of set sizes in one grid,
 | Need | Use |
 |---|---|
 | The grid | `bos-bento` (12 columns, `--bento-gap`). Panels span `bos-span-3`, `-4`, `-6`, `-8` or `-12`; `bos-tall` for two rows. Spans in each row add up to 12. Tablets show two per row and a lone panel fills its row; phones stack |
-| A panel | `section.bos-panel` > `header.bos-panel-head` (`h2.bos-panel-title` + a `bos-link-pill` "View all" with an arrow icon, or a date chip) + content. Long lists go in `bos-panel-scroll`, which scrolls and fades at the bottom |
+| A panel | `section.bos-panel` > `header.bos-panel-head` (`h2.bos-panel-title` + a `bos-link-pill` "View all" with an arrow icon, or a date chip) + content. Long lists go in `bos-panel-scroll`, which scrolls and fades at the bottom; give it `tabindex="0"` and an `aria-label` so it can be scrolled from the keyboard |
 | Items inside a panel | `bos-inner` tiles (`--radius-inner`): `bos-event` for things at a time (title, one line, `bos-meta-chips` of `bos-chip-meta` with clock and date icons, `bos-avatars`), `bos-person` in a `bos-people` grid (`bos-person-photo`, name, role, one `bos-chip-meta` such as "5/10 tasks done") |
 | Status | `bos-status` with `data-tone` positive, waiting or negative ("In 15 min", "Approved", "Pending") |
 | A feature or capability, explained | `bos-feature`: a `bos-feature-stage` preview on top (a small live example, never a stock picture), then `bos-panel-title` and one or two lines |
@@ -295,6 +298,14 @@ Use these when a page part matches. They are the most common improvements, not a
 - Status is not a traffic light: done and success use the brand colour at a light tint (`bos-status-done`), info is neutral, and red (`--destructive`) is only for real errors.
 - Do not add decoration the original did not have: no gradient text, no icon tiles in front of headings, no numbered section labels. Charms are for things that already had a badge, avatar or icon.
 - Text contrast is handled by the theme. Do not put text on colours outside the theme tokens.
+
+## Accessibility that comes built in, and what you still do
+
+- Built in: one visible focus ring, text contrast checked per brand, less motion and less transparency when the person's device asks for it, 44px touch targets, and outcome colours that never carry meaning alone.
+- `<html>` needs `class="style-glass"` (the installer adds it). Without it, component states such as a checked box fall back to unstyled.
+- You still do: a label for every field (`<label for>` or `aria-label`), a name for every icon-only button, `tabindex="0"` and a label on anything that scrolls on its own, and a different icon for each notice tone so success and error differ by more than colour.
+- A title sits 32px above its content inside `bos-page`; sections sit 64px apart. Do not add margins to change this.
+- A page title says what the page holds. The primary action sits in the page header, once, not in the nav bar as well.
 
 ## Framework notes
 
