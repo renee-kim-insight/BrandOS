@@ -58,6 +58,74 @@
   :where(a[class], nav a, [role="navigation"] a) { text-decoration: none; }
 }
 
+/* ---------- Focus: one ring for everything you can reach with the keyboard ----------
+ * A solid 2px outline in the ring colour, 2px off the edge. Solid, because the ring at half strength
+ * falls under 3:1 against the page. The library's own soft ring is switched off while focused so the
+ * two never stack. Change the look here, in the three variables, never per component.
+ */
+:root {
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --focus-color: var(--ring);
+}
+:where(a, button, summary, input, select, textarea, [contenteditable], [role="button"], [role="tab"], [role="checkbox"], [role="radio"], [role="switch"], [role="slider"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+  --tw-ring-shadow: 0 0 #0000;
+}
+/* A control inside a group that draws the ring itself (input groups, one-time codes, code blocks). */
+:where([data-slot="input-group-control"], [data-slot="code-block-content"], .cn-input-otp input, .bos-option > input):focus-visible { outline: none; }
+:where(.cn-input-group, .cn-code-block):has(:is([data-slot="input-group-control"], [data-slot="code-block-content"]):focus-visible),
+:where(.cn-input-otp-slot[data-active="true"]) {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+  --tw-ring-shadow: 0 0 #0000;
+}
+@media (forced-colors: active) {
+  :where(.cn-button, .cn-input, .cn-native-select, .cn-select-trigger, .cn-textarea, .cn-checkbox, .cn-radio-group-item, .cn-switch, .bos-btn-glass, .bos-btn-primary) { border: 1px solid ButtonText; }
+}
+
+/* ---------- Comfort settings, honoured everywhere ----------
+ * Less motion: nothing slides, zooms or pulses; state still changes, instantly. Spinners keep turning,
+ * slowly, because they are the only sign that something is loading.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  :where(.animate-spin, .bos-grading svg) {
+    animation-duration: 2s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+/* Less transparency, or a browser without backdrop blur: glass becomes a solid surface, so text never
+ * sits on an unblurred background. */
+@media (prefers-reduced-transparency: reduce) {
+  :root, .dark {
+    --frost-light: var(--card);
+    --frost-medium: var(--card);
+    --frost-strong: var(--card);
+    --glass: var(--card);
+    --glass-strong: var(--card);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root, .dark {
+    --frost-light: var(--card);
+    --frost-medium: var(--card);
+    --frost-strong: var(--card);
+    --glass: var(--card);
+    --glass-strong: var(--card);
+  }
+}
+/* Hover styles are for pointers that can hover. On touch screens a tap would leave them stuck on. */
+@media (hover: none) {
+  :is(.bos-btn-glass, .bos-btn-primary, .bos-card-link):hover { transform: none; }
+}
+
 .bos-container,
 .bos-content {
   width: 100%;
