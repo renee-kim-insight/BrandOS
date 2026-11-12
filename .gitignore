@@ -7,3 +7,7 @@ preview/app/src/styles/brandos-ui.css
 preview/app/vite.guide.config.ts
 brand-studio/
 brand-packs/
+# Run output and build caches
+.brandos/
+preview/app/scripts/.ssr/
+*.tsbuildinfo

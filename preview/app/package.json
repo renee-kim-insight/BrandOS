@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "contrast": "node scripts/contrast.mjs src/styles/theme.css"
+    "contrast": "node ../../cli/brandos.mjs contrast src/styles/theme.css"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
