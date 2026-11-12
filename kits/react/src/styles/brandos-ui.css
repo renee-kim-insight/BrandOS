@@ -1849,14 +1849,25 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
    ========================================================================== */
 :root {
   /* Outcome colours. Text never uses them alone: it stays in the foreground colour beside an icon. */
-  --correct: oklch(0.56 0.14 152);
+  --correct: oklch(0.52 0.14 152);
   --incorrect: var(--destructive, oklch(0.58 0.2 27));
-  --caution: oklch(0.68 0.15 65);
+  --caution: oklch(0.62 0.15 65);
+  /* Text and icons drawn on top of each outcome colour, checked at 4.5:1. */
+  --on-correct: oklch(1 0 0);
+  --on-incorrect: oklch(1 0 0);
+  --on-caution: oklch(0.2 0.04 65);
+  /* Red as text on a tinted surface. Dark mode lifts it so it still reads at 4.5:1 on a red tint. */
+  --destructive-text: var(--destructive);
 }
 .dark {
   --correct: oklch(0.74 0.15 152);
   --caution: oklch(0.8 0.14 75);
+  --on-correct: oklch(0.2 0.04 152);
+  --on-incorrect: oklch(0.16 0.03 27);
+  --destructive-text: color-mix(in oklab, var(--destructive), white 30%);
 }
+/* Red text on red tints (badges, alerts, invalid fields) uses the lifted red in dark mode. */
+:is(.cn-badge-variant-destructive, .cn-alert-variant-destructive, .cn-alert-variant-destructive [data-slot="alert-description"], .cn-field[data-invalid="true"], .cn-field-error) { color: var(--destructive-text); }
 .bos-correct-text { color: color-mix(in oklab, var(--correct), var(--foreground) 35%); }
 .bos-incorrect-text { color: color-mix(in oklab, var(--incorrect), var(--foreground) 30%); }
 
@@ -1937,8 +1948,8 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
 .bos-option[data-state="incorrect"],
 .bos-options[data-locked] .bos-option[data-state="incorrect"]:hover { background: color-mix(in oklab, var(--incorrect) 10%, var(--card)); box-shadow: inset 0 0 0 2px var(--incorrect); }
 .bos-option[data-state="missed"] { box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--correct) 60%, transparent); }
-.bos-option[data-state="correct"] .bos-option-key { background: var(--correct); color: #fff; box-shadow: none; }
-.bos-option[data-state="incorrect"] .bos-option-key { background: var(--incorrect); color: #fff; box-shadow: none; }
+.bos-option[data-state="correct"] .bos-option-key { background: var(--correct); color: var(--on-correct); box-shadow: none; }
+.bos-option[data-state="incorrect"] .bos-option-key { background: var(--incorrect); color: var(--on-incorrect); box-shadow: none; }
 .bos-option[data-state]::after {
   background: currentColor;
   -webkit-mask: var(--mark) center / contain no-repeat;
@@ -2149,7 +2160,7 @@ a.bos-lesson:hover { background: var(--frost-strong); }
   font-weight: 700;
 }
 .bos-lesson-status svg { width: 18px; height: 18px; }
-.bos-lesson[data-state="done"] .bos-lesson-status { background: var(--correct); color: #fff; box-shadow: none; }
+.bos-lesson[data-state="done"] .bos-lesson-status { background: var(--correct); color: var(--on-correct); box-shadow: none; }
 .bos-lesson[data-state="current"] { background: var(--card); box-shadow: inset 0 0 0 2px var(--primary), var(--shadow-md); }
 .bos-lesson[data-state="current"] .bos-lesson-status { background: var(--primary); color: var(--primary-foreground); box-shadow: none; }
 .bos-lesson[data-state="locked"] { color: var(--muted-foreground); background: transparent; box-shadow: inset 0 0 0 1px var(--edge); }

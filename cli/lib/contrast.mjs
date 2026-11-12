@@ -46,6 +46,13 @@ export function audit(modes) {
     add(mode, "input border on background", over(t.input, bg), bg, RULES.ui)
     add(mode, "input border on card", over(t.input, over(t.card, bg)), over(t.card, bg), RULES.ui)
     add(mode, "focus ring on background", t.ring, bg, RULES.ui)
+    add(mode, "focus ring on card", t.ring, over(t.card, bg), RULES.ui)
+    add(mode, "primary as text on background", over(t.primary, bg), bg, RULES.text)
+    add(mode, "primary as text on card", over(t.primary, over(t.card, bg)), over(t.card, bg), RULES.text)
+    // Muted text on the brand wash at full strength (page titles and leads sit on it).
+    for (const i of [1, 2, 3]) if (t[`backdrop-${i}`]) add(mode, `muted-foreground on backdrop-${i} at full strength`, t["muted-foreground"], over(oklch(t[`backdrop-${i}`]), bg), RULES.text)
+    // Chart colours are read as shapes, so they need 3:1 against the card they sit on.
+    for (let i = 1; i <= 5; i++) if (t[`chart-${i}`]) add(mode, `chart-${i} on card`, over(oklch(t[`chart-${i}`]), over(t.card, bg)), over(t.card, bg), RULES.ui)
     if (t["progress-fill"]) add(mode, "progress fill on track", t["progress-fill"], t["progress-track"], RULES.ui)
     if (t["progress-fill-foreground"]) add(mode, "progress-fill-foreground on progress-fill", t["progress-fill-foreground"], t["progress-fill"], RULES.text)
     for (let i = 1; i <= 4; i++) if (t[`band-${i}`]) add(mode, `band-foreground on band-${i}`, t["band-foreground"], t[`band-${i}`], RULES.text)

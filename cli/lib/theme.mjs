@@ -73,20 +73,23 @@ export function generateTheme(brand) {
   // Charts use only brand colours. With fewer than five, repeat them at other lightness levels
   // instead of inventing hues; a brand with no colour at all gets a neutral greyscale.
   const chart = chromatic.slice(0, 5)
-  const steps = [0.45, 0.75, 0.35, 0.82]
+  // Light enough to tell apart, dark enough to read at 3:1 on a white card.
+  const steps = [0.45, 0.62, 0.35, 0.55]
   for (let i = 0; chart.length < 5; i++) {
     const src = chromatic[i % Math.max(chromatic.length, 1)]
     chart.push(src ? { ...src, l: steps[Math.floor(i / Math.max(chromatic.length, 1)) % steps.length] } : N(0.3 + chart.length * 0.12, 0.02))
   }
-  chart.forEach((c, i) => (L[`chart-${i + 1}`] = c))
+  // A pale brand colour (yellow, light blue) is darkened, hue kept, until its bars and lines read at 3:1 on a card.
+  chart.forEach((c, i) => (L[`chart-${i + 1}`] = contrast(c, WHITE) >= RULES.ui ? c : nudge(c, (x) => contrast(x, WHITE) >= RULES.ui, { step: -0.01 }) ?? c))
 
   // Backdrop and aura colours come only from the brand. With fewer than three brand colours, stay close
   // to the primary hue instead of inventing new ones, so the background never adds off-brand colour.
   const bd = [chromatic[0], chromatic[1], chromatic[2]].map((c, i) => c?.h ?? (baseHue + [0, 8, -8][i] + 360) % 360)
   // Soft wash: glass reads through gentle colour, so the backdrop stays pale and low in chroma.
-  L["backdrop-1"] = mk(0.9, 0.05, bd[0])
-  L["backdrop-2"] = mk(0.91, 0.045, bd[1])
-  L["backdrop-3"] = mk(0.92, 0.04, bd[2])
+  // Pale enough that muted text on the wash still reads at 4.5:1.
+  L["backdrop-1"] = mk(0.92, 0.045, bd[0])
+  L["backdrop-2"] = mk(0.925, 0.04, bd[1])
+  L["backdrop-3"] = mk(0.93, 0.036, bd[2])
 
   // Brand band: the one full-colour gradient (closing calls to action, feature bands, charm fills).
   // Built from brand colours only, each stop darkened just enough that white text reads at 4.5:1.
