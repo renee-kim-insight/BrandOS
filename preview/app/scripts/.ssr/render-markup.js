@@ -111,7 +111,7 @@ function AccordionTrigger({ className, children, ...props }) {
 		className: "flex",
 		children: /* @__PURE__ */ jsxs(Accordion.Trigger, {
 			"data-slot": "accordion-trigger",
-			className: cn("cn-accordion-trigger group/accordion-trigger relative flex flex-1 items-start justify-between border border-transparent transition-all outline-none aria-disabled:pointer-events-none aria-disabled:opacity-50", className),
+			className: cn("cn-accordion-trigger group/accordion-trigger relative flex flex-1 items-start justify-between border border-transparent transition outline-none aria-disabled:pointer-events-none aria-disabled:opacity-50", className),
 			...props,
 			children: [
 				children,
@@ -236,7 +236,7 @@ function AccordionDemo() {
 }
 //#endregion
 //#region src/components/ui/button.tsx
-var buttonVariants = cva("cn-button group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0", {
+var buttonVariants = cva("cn-button group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0", {
 	variants: {
 		variant: {
 			default: "cn-button-variant-default",
@@ -3349,7 +3349,7 @@ function Switch$1({ className, size = "default", ...props }) {
 	return /* @__PURE__ */ jsx(Switch.Root, {
 		"data-slot": "switch",
 		"data-size": size,
-		className: cn("cn-switch peer group/switch relative inline-flex items-center transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50", className),
+		className: cn("cn-switch peer group/switch relative inline-flex items-center transition outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50", className),
 		...props,
 		children: /* @__PURE__ */ jsx(Switch.Thumb, {
 			"data-slot": "switch-thumb",
@@ -3670,7 +3670,6 @@ function InputDemo() {
 //#region src/components/ui/item.tsx
 function ItemGroup({ className, ...props }) {
 	return /* @__PURE__ */ jsx("div", {
-		role: "list",
 		"data-slot": "item-group",
 		className: cn("cn-item-group group/item-group flex w-full flex-col", className),
 		...props
@@ -4503,6 +4502,7 @@ function ProgressDemo() {
 		className: "flex w-full max-w-sm flex-col gap-8",
 		children: [/* @__PURE__ */ jsxs(Progress$1, {
 			value,
+			"aria-label": "Indexing documents",
 			children: [/* @__PURE__ */ jsx(ProgressLabel, { children: "Indexing documents" }), /* @__PURE__ */ jsx(ProgressValue, {})]
 		}), /* @__PURE__ */ jsx(Progress$1, {
 			value: 64,
@@ -5704,6 +5704,7 @@ var skeleton_exports = /* @__PURE__ */ __exportAll({ default: () => SkeletonDemo
 function SkeletonDemo() {
 	return /* @__PURE__ */ jsxs("div", {
 		className: "glass flex w-full max-w-sm flex-col gap-4 rounded-3xl border p-6",
+		role: "status",
 		"aria-busy": "true",
 		"aria-label": "Loading agent",
 		children: [
@@ -5946,7 +5947,7 @@ function TabsList({ className, variant = "default", ...props }) {
 function TabsTrigger({ className, ...props }) {
 	return /* @__PURE__ */ jsx(Tabs.Tab, {
 		"data-slot": "tabs-trigger",
-		className: cn("cn-tabs-trigger relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0", "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent", "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground", "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100", className),
+		className: cn("cn-tabs-trigger relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap text-foreground/60 transition group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0", "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent", "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground", "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100", className),
 		...props
 	});
 }
@@ -6280,7 +6281,7 @@ function TraceIcon({ className, ...props }) {
 function TraceTitle({ className, ...props }) {
 	return /* @__PURE__ */ jsx("span", {
 		"data-slot": "trace-title",
-		className: cn("cn-trace-title min-w-0 truncate motion-reduce:shimmer-none", className),
+		className: cn("cn-trace-title min-w-0 line-clamp-2 motion-reduce:shimmer-none", className),
 		...props
 	});
 }

@@ -10,7 +10,7 @@ export default function ProgressDemo() {
   }, [])
   return (
     <div className="flex w-full max-w-sm flex-col gap-8">
-      <Progress value={value}>
+      <Progress value={value} aria-label="Indexing documents">
         <ProgressLabel>Indexing documents</ProgressLabel>
         <ProgressValue />
       </Progress>

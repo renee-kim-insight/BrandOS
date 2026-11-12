@@ -7,10 +7,10 @@
 <div data-slot="field-group" class="cn-field-group group/field-group @container/field-group flex flex-col glass w-full max-w-sm rounded-3xl border p-6">
 <div role="group" data-slot="field" data-orientation="horizontal" class="cn-field group/field flex w-full cn-field-orientation-horizontal flex-row items-center has-[&gt;[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[&gt;[data-slot=field-content]]:[&amp;&gt;[role=checkbox],[role=radio]]:mt-px">
 <div data-slot="field-content" class="cn-field-content group/field-content flex flex-1 flex-col leading-snug">
-<label data-slot="field-label" class="cn-label items-center select-none group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed cn-field-label group/field-label peer/field-label flex w-fit has-[&gt;[data-slot=field]]:w-full has-[&gt;[data-slot=field]]:flex-col" for="sw-memory">Remember past runs</label>
+<label id="sw-memory-label" data-slot="field-label" class="cn-label items-center select-none group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed cn-field-label group/field-label peer/field-label flex w-fit has-[&gt;[data-slot=field]]:w-full has-[&gt;[data-slot=field]]:flex-col" for="sw-memory">Remember past runs</label>
 <p data-slot="field-description" class="cn-field-description leading-normal font-normal group-has-data-horizontal/field:text-balance last:mt-0 nth-last-2:-mt-1 [&amp;&gt;a]:underline [&amp;&gt;a]:underline-offset-4 [&amp;&gt;a:hover]:text-primary">The agent can reuse earlier answers.</p>
 </div>
-<span data-checked="" role="switch" tabindex="0" id="base-ui-_R_9_" aria-checked="true" data-slot="switch" data-size="default" class="cn-switch peer group/switch relative inline-flex items-center transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50">
+<span data-checked="" role="switch" tabindex="0" id="base-ui-_R_9_" aria-checked="true" data-slot="switch" data-size="default" class="cn-switch peer group/switch relative inline-flex items-center transition outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50" aria-labelledby="sw-memory-label">
 <span data-checked="" data-slot="switch-thumb" class="cn-switch-thumb pointer-events-none block ring-0 transition-transform">
 </span>
 </span>
@@ -18,10 +18,10 @@
 </div>
 <div role="group" data-slot="field" data-orientation="horizontal" class="cn-field group/field flex w-full cn-field-orientation-horizontal flex-row items-center has-[&gt;[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[&gt;[data-slot=field-content]]:[&amp;&gt;[role=checkbox],[role=radio]]:mt-px">
 <div data-slot="field-content" class="cn-field-content group/field-content flex flex-1 flex-col leading-snug">
-<label data-slot="field-label" class="cn-label items-center select-none group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed cn-field-label group/field-label peer/field-label flex w-fit has-[&gt;[data-slot=field]]:w-full has-[&gt;[data-slot=field]]:flex-col" for="sw-web">Search the web</label>
+<label id="sw-web-label" data-slot="field-label" class="cn-label items-center select-none group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed cn-field-label group/field-label peer/field-label flex w-fit has-[&gt;[data-slot=field]]:w-full has-[&gt;[data-slot=field]]:flex-col" for="sw-web">Search the web</label>
 <p data-slot="field-description" class="cn-field-description leading-normal font-normal group-has-data-horizontal/field:text-balance last:mt-0 nth-last-2:-mt-1 [&amp;&gt;a]:underline [&amp;&gt;a]:underline-offset-4 [&amp;&gt;a:hover]:text-primary">Adds public sources to answers.</p>
 </div>
-<span data-unchecked="" role="switch" tabindex="0" id="base-ui-_R_a_" aria-checked="false" data-slot="switch" data-size="default" class="cn-switch peer group/switch relative inline-flex items-center transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50">
+<span data-unchecked="" role="switch" tabindex="0" id="base-ui-_R_a_" aria-checked="false" data-slot="switch" data-size="default" class="cn-switch peer group/switch relative inline-flex items-center transition outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50" aria-labelledby="sw-web-label">
 <span data-unchecked="" data-slot="switch-thumb" class="cn-switch-thumb pointer-events-none block ring-0 transition-transform">
 </span>
 </span>
@@ -29,10 +29,10 @@
 </div>
 <div role="group" data-slot="field" data-orientation="horizontal" class="cn-field group/field flex w-full cn-field-orientation-horizontal flex-row items-center has-[&gt;[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[&gt;[data-slot=field-content]]:[&amp;&gt;[role=checkbox],[role=radio]]:mt-px" data-disabled="true">
 <div data-slot="field-content" class="cn-field-content group/field-content flex flex-1 flex-col leading-snug">
-<label data-slot="field-label" class="cn-label items-center select-none group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed cn-field-label group/field-label peer/field-label flex w-fit has-[&gt;[data-slot=field]]:w-full has-[&gt;[data-slot=field]]:flex-col" for="sw-ext">Share outside the company</label>
+<label id="sw-ext-label" data-slot="field-label" class="cn-label items-center select-none group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed cn-field-label group/field-label peer/field-label flex w-fit has-[&gt;[data-slot=field]]:w-full has-[&gt;[data-slot=field]]:flex-col" for="sw-ext">Share outside the company</label>
 <p data-slot="field-description" class="cn-field-description leading-normal font-normal group-has-data-horizontal/field:text-balance last:mt-0 nth-last-2:-mt-1 [&amp;&gt;a]:underline [&amp;&gt;a]:underline-offset-4 [&amp;&gt;a:hover]:text-primary">Turned off by your admin.</p>
 </div>
-<span data-disabled="" data-unchecked="" role="switch" tabindex="-1" aria-disabled="true" id="base-ui-_R_b_" aria-checked="false" data-slot="switch" data-size="default" class="cn-switch peer group/switch relative inline-flex items-center transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50">
+<span data-disabled="" data-unchecked="" role="switch" tabindex="-1" aria-disabled="true" id="base-ui-_R_b_" aria-checked="false" data-slot="switch" data-size="default" class="cn-switch peer group/switch relative inline-flex items-center transition outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50" aria-labelledby="sw-ext-label">
 <span data-disabled="" data-unchecked="" data-slot="switch-thumb" class="cn-switch-thumb pointer-events-none block ring-0 transition-transform">
 </span>
 </span>

@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 export default function SkeletonDemo() {
   return (
-    <div className="glass flex w-full max-w-sm flex-col gap-4 rounded-3xl border p-6" aria-busy="true" aria-label="Loading agent">
+    <div className="glass flex w-full max-w-sm flex-col gap-4 rounded-3xl border p-6" role="status" aria-busy="true" aria-label="Loading agent">
       <div className="flex items-center gap-3">
         <Skeleton className="size-10 rounded-full" />
         <div className="flex flex-1 flex-col gap-2">
