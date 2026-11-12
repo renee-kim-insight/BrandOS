@@ -17,12 +17,12 @@
  */
 :root {
   --page-max: 1680px;                         /* every page, the nav bar included, uses this width */
-  --page-gutter: clamp(12px, 1.6vw, 24px);     /* left and right page margin: slim, so pages use the window */
+  --page-gutter: clamp(16px, 3vw, 32px);       /* left and right page margin: never tighter than the card corners */
   --measure: 72ch;                             /* longest line of running text */
   --page-top: 48px;                            /* nav bar to page title */
   --section-gap: 64px;                         /* between sections */
   --block-gap: 24px;                           /* between a section title and its content, and between cards */
-  --pad-card: 28px;                            /* inside solid surfaces */
+  --pad-card: 24px;                            /* inside solid surfaces */
   --pad-tile: 24px;                            /* inside tiles and glass panels */
   --pad-row: 16px 20px;                        /* inside rows and queue items */
   --radius-control: 999px;                     /* buttons, inputs, chips, nav */
@@ -49,6 +49,8 @@
   :where(body) { margin: 0; min-height: 100dvh; overflow-wrap: break-word; background: var(--background); color: var(--foreground); font-family: var(--font-sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
   :where(img, picture, video, canvas) { display: block; max-width: 100%; height: auto; }
   :where(input, button, textarea, select) { font: inherit; color: inherit; }
+  /* Buttons start blank, as they do under Tailwind's preflight; without this, unstyled states show the browser's grey. */
+  :where(button) { background-color: transparent; }
   :where(pre, table) { max-width: 100%; overflow-x: auto; }
   :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote) { margin-block-start: 0; }
   /* Lists that carry a class are components (breadcrumbs, pagination, menus), not prose: no markers. */
@@ -64,6 +66,10 @@
  * two never stack. Change the look here, in the three variables, never per component.
  */
 :root {
+  /* Control heights, shared by bos buttons and the component library's buttons, inputs and selects. */
+  --control-h-sm: 32px;
+  --control-h: 40px;
+  --control-h-lg: 48px;
   --focus-width: 2px;
   --focus-offset: 2px;
   --focus-color: var(--ring);
@@ -121,6 +127,13 @@
     --glass-strong: var(--card);
   }
 }
+/* Fingers need bigger targets than a mouse: 44px on touch screens, and never under 24px anywhere. */
+@media (pointer: coarse) {
+  :root { --control-h: 44px; --control-h-sm: 40px; }
+  :where(.cn-button:not(.cn-button-size-xs):not(.cn-button-size-icon-xs), .cn-input, .cn-native-select, .cn-select-trigger, .cn-tabs-trigger, .cn-dropdown-menu-item, .cn-context-menu-item, .cn-menubar-item, .cn-select-item, .cn-combobox-item, .cn-command-item, .bos-menu a, .bos-sidebar-item, .bos-link-pill) { min-height: 44px; }
+  :where(.cn-tabs-list) { height: auto; }
+}
+:where(.cn-breadcrumb-link, .cn-table-cell a, .cn-pagination-link, .bos-text-link) { display: inline-flex; align-items: center; min-height: 24px; }
 /* Hover styles are for pointers that can hover. On touch screens a tap would leave them stuck on. */
 @media (hover: none) {
   :is(.bos-btn-glass, .bos-btn-primary, .bos-card-link):hover { transform: none; }
@@ -142,6 +155,8 @@
   padding-bottom: var(--section-gap);
 }
 .bos-page > * { margin-block: 0; min-width: 0; }
+/* A title belongs to what follows it: half a section gap, not a whole one. */
+.bos-page > .bos-page-header + * { margin-top: calc(var(--space-6) - var(--section-gap)); }
 :where(.bos-page > section:not([class*="bos-"])),
 .bos-stack {
   display: flex;
@@ -199,7 +214,7 @@
   left: -10vw;
   width: 50vw;
   height: 50vw;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   pointer-events: none;
   background: radial-gradient(circle, color-mix(in oklab, var(--backdrop-1) 80%, transparent), transparent 65%);
   opacity: calc(var(--aura-strength) * 0.6);
@@ -279,7 +294,7 @@
 }
 .bos-subtitle {
   margin: var(--space-2) 0 0;
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
   color: var(--muted-foreground);
 }
 .bos-section + .bos-section {
@@ -287,7 +302,7 @@
 }
 .bos-section-title {
   margin: 0 0 var(--space-4);
-  font-size: 1.25rem;
+  font-size: var(--text-xl);
   font-weight: 600;
 }
 
@@ -299,7 +314,7 @@
   scrollbar-width: none;
   gap: 2px;
   padding: 4px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--frost-light);
   border: 1px solid var(--edge);
 }
@@ -311,7 +326,7 @@
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--muted-foreground);
   font: inherit;
@@ -331,10 +346,10 @@
 }
 .bos-count {
   padding: 0 var(--space-2);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--frost-light);
   color: var(--muted-foreground);
-  font-size: 0.8125rem;
+  font-size: var(--text-sm);
 }
 
 /* ---------- Buttons ---------- */
@@ -346,11 +361,11 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 0 22px;
-  min-height: 44px;
-  border-radius: 999px;
+  padding: 0 var(--space-4);
+  min-height: var(--control-h, 40px);
+  border-radius: var(--radius-control);
   border: 1px solid transparent;
-  font: 600 0.9375rem/1 var(--font-sans);
+  font: 500 var(--text-md)/1 var(--font-sans);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -388,13 +403,14 @@
   box-shadow: none;
 }
 .bos-btn-sm {
-  min-height: 36px;
-  padding: 0 16px;
-  font-size: 0.875rem;
+  min-height: var(--control-h-sm, 32px);
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
 }
 .bos-btn-lg {
-  min-height: 52px;
-  padding: 0 26px;
+  min-height: var(--control-h-lg, 48px);
+  padding: 0 var(--space-5);
+  font-size: var(--text-base);
 }
 :is(.bos-btn-glass, .bos-btn-primary):disabled,
 :is(.bos-btn-glass, .bos-btn-primary)[aria-disabled="true"] {
@@ -443,17 +459,17 @@
   align-items: center;
   gap: 6px;
   padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
   background: var(--frost-light);
   color: var(--muted-foreground);
-  font-size: 0.8125rem;
+  font-size: var(--text-sm);
 }
 /* A small dot that carries a ramp colour inside a neutral chip. */
 .bos-dot {
   width: 8px;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--ramp-5);
 }
 .bos-status-done {
@@ -486,7 +502,7 @@
 .bos-progress {
   position: relative;
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--progress-track);
   overflow: hidden;
 }
@@ -594,7 +610,7 @@
   display: inline-flex;
   align-items: center;
   padding: var(--space-2) var(--space-4);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   white-space: nowrap;
   color: var(--foreground);
   text-decoration: none;
@@ -666,7 +682,7 @@
 .bos-menu-group { display: flex; flex-direction: column; min-width: 200px; }
 .bos-menu-label {
   padding: var(--space-2) var(--space-3) var(--space-1);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -684,7 +700,7 @@
   background: transparent;
   color: var(--foreground);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
   text-align: left;
   text-decoration: none;
   white-space: nowrap;
@@ -703,7 +719,7 @@ a.bos-brand:hover { opacity: 0.75; }
 .bos-brand img { width: auto; height: 32px; max-width: 180px; object-fit: contain; flex: none; }
 .bos-brand svg,
 .bos-brand > .bos-charm { width: 32px; height: 32px; flex: none; }
-.bos-brand small { display: block; font-size: 0.75rem; font-weight: 500; color: var(--muted-foreground); line-height: 1.2; }
+.bos-brand small { display: block; font-size: var(--text-xs); font-weight: 500; color: var(--muted-foreground); line-height: 1.2; }
 .bos-actions {
   display: inline-flex;
   align-items: center;
@@ -743,12 +759,13 @@ a.bos-brand:hover { opacity: 0.75; }
   .bos-nav-more .bos-menu { left: auto; right: -120px; transform: none; max-width: calc(100vw - 32px); }
   .bos-brand small { display: none; }
   .bos-actions { gap: var(--space-1); }
-  .bos-actions > :not(.bos-btn-primary):not(.bos-menu-wrap) { display: none; }
+  .bos-actions > :not(.bos-btn-primary):not(.cn-button-variant-default):not([data-primary]):not(.bos-menu-wrap) { display: none; }
   .bos-nav-toggle { display: inline-flex; justify-self: end; }
 }
 /* Very narrow screens: the logo stands for the brand, so nothing in the bar is squeezed. */
 @media (max-width: 440px) {
-  .bos-brand:has(img, svg, .bos-charm) > :not(img):not(svg):not(.bos-charm) { display: none; }
+  /* Hidden from sight, kept for screen readers: the link still has a name when only the logo shows. */
+  .bos-brand:has(img, svg, .bos-charm) > :not(img):not(svg):not(.bos-charm) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 /* ---------- Motion: small, quick and purposeful ---------- */
@@ -950,19 +967,36 @@ a.bos-brand:hover { opacity: 0.75; }
   --text-display: clamp(2.5rem, 3.6vw + 1.125rem, 4.25rem); /* landing and welcome pages only */
   --text-h1: clamp(2rem, 1.6vw + 1.25rem, 2.75rem);       /* the title of every app page, home included */
   --text-h2: clamp(1.5rem, 1vw + 1.125rem, 2rem);         /* section titles */
-  --text-h3: 1.1875rem;                                    /* items, cards, rows */
+  --text-h3: 1.125rem;                                     /* items, cards, rows */
   --text-lead: clamp(1.0625rem, 0.4vw + 0.95rem, 1.25rem); /* the sentence under a title */
   --text-stat: clamp(2rem, 1.6vw + 1.4rem, 3rem);          /* big numbers */
+  /* Small text. Five steps, each clearly different from the next. Nothing on screen is smaller than xs. */
+  --text-xs: 0.75rem;     /* 12: captions, counts, badges */
+  --text-sm: 0.8125rem;   /* 13: supporting text, meta */
+  --text-md: 0.875rem;    /* 14: controls, tables, dense UI */
+  --text-base: 1rem;      /* 16: body text, item titles */
+  --text-lg: 1.125rem;    /* 18: subtitles */
+  --text-xl: 1.25rem;     /* 20: section titles outside the heading classes */
+  /* Line heights: display, headings, UI, body. */
+  --leading-display: 1.05;
+  --leading-heading: 1.2;
+  --leading-ui: 1.4;
+  --leading-body: 1.55;
 }
+/* Numbers that sit in columns or change in place keep one width per digit. */
+:where(td, th, time, .bos-stat, .bos-stats, .bos-counter, .bos-timer, .bos-score, .bos-count, .bos-avatars, .bos-bars, .bos-chip-meta) { font-variant-numeric: tabular-nums; }
+/* Titles break into even lines; running text inside surfaces stays within a readable measure. */
+:where(.bos-title, .bos-panel-title, .bos-section-title, .bos-event-title) { text-wrap: balance; }
+:where(.bos-panel, .bos-surface, .bos-tile, .bos-inner) > :where(p) { max-width: var(--measure); }
 .bos-display { font-size: var(--text-display); line-height: 1.04; letter-spacing: -0.022em; }
 .bos-h1 { font-size: var(--text-h1); line-height: 1.1; letter-spacing: -0.018em; }
 .bos-h2 { font-size: var(--text-h2); line-height: 1.15; letter-spacing: -0.012em; }
 .bos-h3 { margin: 0; font-family: var(--font-sans); font-size: var(--text-h3); font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
 .bos-lead { margin: 0; font-size: var(--text-lead); line-height: 1.5; color: var(--muted-foreground); text-wrap: pretty; max-width: 60ch; }
 .bos-stat { font-size: var(--text-stat); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.bos-kicker { font-size: 0.875rem; font-weight: 600; color: var(--primary); }
-.bos-label { font-size: 0.875rem; font-weight: 600; }
-.bos-caption { font-size: 0.8125rem; color: var(--muted-foreground); }
+.bos-kicker { font-size: var(--text-md); font-weight: 600; color: var(--primary); }
+.bos-label { font-size: var(--text-md); font-weight: 600; }
+.bos-caption { font-size: var(--text-sm); color: var(--muted-foreground); }
 .bos-num { font-variant-numeric: tabular-nums; }
 
 /* ---------- Surfaces ---------- */
@@ -1046,14 +1080,16 @@ button.bos-tile:hover {
   overflow: hidden;
 }
 .bos-stats > * {
-  padding: 28px 24px;
+  padding: var(--space-5);
   box-shadow: -1px 0 0 var(--border), 0 -1px 0 var(--border);
 }
+/* Inside a page or a stack the gap already separates it; a margin on top would double the space. */
+:is(.bos-page, .bos-stack, .bos-main, .bos-bento) > .bos-stats { margin-top: 0; }
 .bos-stats .bos-caption,
 .bos-stats small {
   display: block;
   margin-top: var(--space-1);
-  font-size: 0.875rem;
+  font-size: var(--text-md);
   color: var(--muted-foreground);
 }
 
@@ -1166,8 +1202,8 @@ button.bos-row:hover {
   align-items: center;
   gap: 6px;
   padding: 2px 12px;
-  border-radius: 999px;
-  font-size: 0.8125rem;
+  border-radius: var(--radius-control);
+  font-size: var(--text-sm);
   font-weight: 600;
   background: color-mix(in oklab, var(--primary) 9%, var(--card));
   color: color-mix(in oklab, var(--primary), var(--foreground) 25%);
@@ -1222,7 +1258,7 @@ button.bos-row:hover {
   background: color-mix(in oklab, var(--primary) 12%, var(--card));
   color: color-mix(in oklab, var(--primary), var(--foreground) 30%);
   font-weight: 700;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
 }
 .dark .bos-avatar {
   background: color-mix(in oklab, var(--primary) 22%, var(--card));
@@ -1245,7 +1281,7 @@ button.bos-row:hover {
   color: inherit;
 }
 .bos-band p {
-  margin: 10px 0 0;
+  margin: var(--space-2) 0 0;
   max-width: 46ch;
   color: color-mix(in oklab, var(--band-foreground, white) 90%, transparent);
 }
@@ -1277,7 +1313,7 @@ button.bos-row:hover {
 .bos-table th {
   padding: 16px 8px 10px;
   text-align: left;
-  font-size: 0.8125rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--muted-foreground);
 }
@@ -1298,9 +1334,9 @@ button.bos-row:hover {
   place-items: center;
   width: 30px;
   height: 30px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border);
-  font-size: 0.875rem;
+  font-size: var(--text-md);
   font-weight: 700;
 }
 .bos-rank-top {
@@ -1356,11 +1392,11 @@ button.bos-row:hover {
   height: 30px;
   margin-right: 12px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--foreground);
-  font: 600 0.8125rem var(--font-sans);
+  font: 600 var(--text-sm) var(--font-sans);
   cursor: pointer;
   box-shadow: var(--shadow-sm);
   transition: box-shadow 150ms, background-color 150ms;
@@ -1451,8 +1487,8 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
    <img class="bos-logo-wide" src="logo.svg" alt="Acme"> <img class="bos-logo-mark" src="mark.svg" alt=""> */
 .bos-logo-mark { display: none; }
 .bos-sidebar-brand img.bos-logo-mark { width: 32px; max-width: 32px; }
-.bos-sidebar-brand strong { display: block; font-size: 1rem; font-weight: 700; line-height: 1.2; }
-.bos-sidebar-brand small { display: block; font-size: 0.8125rem; color: var(--muted-foreground); }
+.bos-sidebar-brand strong { display: block; font-size: var(--text-base); font-weight: 700; line-height: 1.2; }
+.bos-sidebar-brand small { display: block; font-size: var(--text-sm); color: var(--muted-foreground); }
 .bos-sidebar-toggle {
   display: grid;
   place-items: center;
@@ -1471,7 +1507,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
 .bos-sidebar-section { display: flex; flex-direction: column; gap: 2px; }
 .bos-sidebar-label {
   padding: 0 var(--space-3) var(--space-1);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1489,7 +1525,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   background: transparent;
   color: var(--foreground);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
   text-align: left;
   text-decoration: none;
   white-space: nowrap;
@@ -1614,14 +1650,14 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   gap: var(--space-3);
   min-height: 60px;
   padding: 6px 6px 6px var(--space-5);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--input);
   background: var(--card);
   box-shadow: var(--shadow-md);
 }
 .bos-search-xl:focus-within { outline: 2px solid var(--ring); outline-offset: 2px; }
 .bos-search-xl svg { width: 20px; height: 20px; color: var(--muted-foreground); flex: none; }
-.bos-search-xl input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--foreground); font: inherit; font-size: 1.0625rem; }
+.bos-search-xl input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--foreground); font: inherit; font-size: var(--text-base); }
 /* Chat composer */
 .bos-composer {
   display: flex;
@@ -1634,7 +1670,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   box-shadow: var(--shadow-md);
 }
 .bos-composer:focus-within { outline: 2px solid var(--ring); outline-offset: 2px; }
-.bos-composer textarea { min-height: 72px; border: 0; outline: 0; resize: vertical; background: transparent; color: var(--foreground); font: inherit; font-size: 1.0625rem; }
+.bos-composer textarea { min-height: 72px; border: 0; outline: 0; resize: vertical; background: transparent; color: var(--foreground); font: inherit; font-size: var(--text-base); }
 .bos-composer-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 /* Suggestions: short ways in, wrapping, never truncated mid-word */
 .bos-suggestions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
@@ -1644,13 +1680,13 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   gap: 6px;
   min-height: 36px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--edge);
   background: var(--frost-medium);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   color: var(--foreground);
-  font-size: 0.875rem;
+  font-size: var(--text-md);
   text-decoration: none;
   cursor: pointer;
   transition: background-color 150ms, box-shadow 150ms;
@@ -1678,9 +1714,9 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border);
-  font-size: 0.875rem;
+  font-size: var(--text-md);
   font-weight: 700;
 }
 .bos-queue > li:first-child {
@@ -1689,7 +1725,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   box-shadow: var(--shadow-md);
 }
 .bos-queue > li:first-child::before { background: var(--primary); color: var(--primary-foreground); border-color: transparent; }
-.bos-queue p { margin: 4px 0 0; color: var(--muted-foreground); font-size: 0.9375rem; }
+.bos-queue p { margin: 4px 0 0; color: var(--muted-foreground); font-size: var(--text-md); }
 
 /* Record pages: no hero, a header with the title, facts and actions */
 .bos-record-header {
@@ -1760,7 +1796,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   background: linear-gradient(to bottom, transparent, var(--background) 36%);
 }
 .bos-composer-dock > * { width: 100%; max-width: var(--chat-measure); margin-inline: auto; }
-.bos-composer-dock .bos-composer-hint { display: block; margin-top: var(--space-2); text-align: center; font-size: 0.8125rem; color: var(--muted-foreground); }
+.bos-composer-dock .bos-composer-hint { display: block; margin-top: var(--space-2); text-align: center; font-size: var(--text-sm); color: var(--muted-foreground); }
 .bos-chat {
   display: grid;
   grid-template-columns: 272px minmax(0, 1fr);
@@ -1785,7 +1821,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
 }
 .bos-chat-rail section { display: flex; flex-direction: column; gap: 2px; }
 .bos-chat-rail h2,
-.bos-chat-rail-label { margin: 0; padding: var(--space-1) var(--space-3); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-foreground); }
+.bos-chat-rail-label { margin: 0; padding: var(--space-1) var(--space-3); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-foreground); }
 .bos-chat-rail a,
 .bos-chat-rail button {
   display: flex;
@@ -1798,7 +1834,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   background: transparent;
   color: var(--foreground);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
   text-align: left;
   text-decoration: none;
   cursor: pointer;
@@ -1808,7 +1844,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
 .bos-chat-rail button:hover { background: color-mix(in oklab, var(--foreground) 6%, transparent); }
 .bos-chat-rail [aria-current="page"] { background: color-mix(in oklab, var(--primary) 14%, transparent); font-weight: 600; }
 .bos-chat-rail [aria-current="page"]:hover { background: color-mix(in oklab, var(--primary) 20%, transparent); }
-.bos-chat-rail small { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bos-chat-rail small { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bos-chat-rail a > span:last-child { min-width: 0; }
 .bos-chat-head { width: 100%; max-width: var(--chat-measure); margin-inline: auto; }
 .bos-chat-main { display: flex; flex-direction: column; min-width: 0; padding-top: var(--space-5); }
@@ -1832,7 +1868,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   padding: 0 var(--space-3);
   border: 1px solid var(--edge);
   background: var(--frost-light);
-  font-size: 0.875rem;
+  font-size: var(--text-md);
 }
 .bos-composer-agent .bos-menu,
 .bos-menu-up .bos-menu { top: auto; bottom: calc(100% + 8px); left: 0; transform: none; }
@@ -1840,7 +1876,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   .bos-chat { grid-template-columns: minmax(0, 1fr); }
   .bos-chat-rail { display: none; }
 }
-.bos-avatar-sm { width: 28px; height: 28px; font-size: 0.75rem; flex: none; }
+.bos-avatar-sm { width: 28px; height: 28px; font-size: var(--text-xs); flex: none; }
 
 /* ==========================================================================
    Interactive and learning patterns (1.3.0)
@@ -1895,13 +1931,13 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   color: var(--card-foreground, var(--foreground));
   box-shadow: inset 0 0 0 1px var(--edge), var(--shadow-md);
 }
-.bos-quiz-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font-size: 0.875rem; font-weight: 600; color: var(--muted-foreground); }
+.bos-quiz-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font-size: var(--text-md); font-weight: 600; color: var(--muted-foreground); }
 .bos-quiz-prompt { margin: 0; font-family: var(--font-heading, var(--font-sans)); font-size: var(--text-h3); font-weight: var(--display-weight, 600); line-height: 1.35; text-wrap: pretty; }
 .bos-quiz-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .bos-quiz-foot > :last-child { margin-left: auto; }
 /* Question track: one segment per question, showing where you are and how each went. */
 .bos-track { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.bos-track > * { flex: 1; height: 6px; min-width: 6px; border-radius: 999px; background: var(--progress-track, color-mix(in oklab, var(--foreground) 10%, transparent)); }
+.bos-track > * { flex: 1; height: 6px; min-width: 6px; border-radius: var(--radius-control); background: var(--progress-track, color-mix(in oklab, var(--foreground) 10%, transparent)); }
 .bos-track > [data-state="current"] { background: color-mix(in oklab, var(--primary) 45%, transparent); box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 25%, transparent); }
 .bos-track > [data-state="correct"] { background: var(--correct); }
 .bos-track > [data-state="incorrect"] { background: var(--incorrect); }
@@ -1931,7 +1967,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   border-radius: var(--radius-control);
   background: var(--card);
   box-shadow: inset 0 0 0 1px var(--edge-strong);
-  font-size: 0.875rem;
+  font-size: var(--text-md);
   font-weight: 700;
   transition: background-color 150ms, color 150ms;
 }
@@ -1988,10 +2024,10 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   border-radius: var(--radius-control);
   background: var(--frost-light);
   box-shadow: inset 0 0 0 1px var(--edge);
-  font-size: 0.875rem;
+  font-size: var(--text-md);
   color: var(--muted-foreground);
 }
-.bos-tally b { font-size: 1rem; font-weight: 700; color: var(--foreground); font-variant-numeric: tabular-nums; }
+.bos-tally b { font-size: var(--text-base); font-weight: 700; color: var(--foreground); font-variant-numeric: tabular-nums; }
 .bos-tally svg { width: 18px; height: 18px; }
 .bos-tally [data-kind="correct"] svg { color: var(--correct); }
 .bos-tally [data-kind="incorrect"] svg { color: var(--incorrect); }
@@ -2018,7 +2054,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
 .bos-ring-wrap { position: relative; display: inline-grid; place-items: center; flex: none; }
 .bos-ring-wrap > :not(.bos-ring) { position: absolute; display: flex; flex-direction: column; align-items: center; line-height: 1.1; text-align: center; }
 .bos-ring-wrap b { font-size: calc(var(--size, 96px) * 0.24); font-weight: 700; font-variant-numeric: tabular-nums; }
-.bos-ring-wrap small { font-size: 0.75rem; color: var(--muted-foreground); }
+.bos-ring-wrap small { font-size: var(--text-xs); color: var(--muted-foreground); }
 .bos-ring-sm { --size: 44px; --thickness: 5px; }
 .bos-ring-lg { --size: 140px; --thickness: 12px; }
 .bos-ring[data-state="pass"] { --ring-colour: var(--correct); }
@@ -2065,7 +2101,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   background: var(--frost-light);
   box-shadow: inset 0 0 0 1px var(--edge);
   color: var(--foreground);
-  font-size: 0.875rem;
+  font-size: var(--text-md);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -2105,7 +2141,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
   resize: vertical;
 }
 .bos-graded textarea:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
-.bos-grading { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 0.9375rem; color: var(--muted-foreground); }
+.bos-grading { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-md); color: var(--muted-foreground); }
 .bos-grading svg { width: 18px; height: 18px; animation: bos-spin 0.9s linear infinite; }
 @keyframes bos-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .bos-grading svg { animation: none; } }
@@ -2124,7 +2160,7 @@ a.bos-sidebar-brand:hover { opacity: 0.75; }
 .bos-rubric > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-inner); background: var(--frost-light); box-shadow: inset 0 0 0 1px var(--edge); }
 .bos-rubric > li > svg { grid-row: span 2; width: 20px; height: 20px; margin-top: 1px; }
 .bos-rubric > li > span { font-weight: 600; }
-.bos-rubric > li > p { margin: 0; font-size: 0.9375rem; color: var(--muted-foreground); }
+.bos-rubric > li > p { margin: 0; font-size: var(--text-md); color: var(--muted-foreground); }
 .bos-rubric [data-state="met"] > svg { color: var(--correct); }
 .bos-rubric [data-state="partial"] > svg { color: var(--caution); }
 .bos-rubric [data-state="missed"] > svg { color: var(--incorrect); }
@@ -2156,7 +2192,7 @@ a.bos-lesson:hover { background: var(--frost-strong); }
   background: var(--card);
   box-shadow: inset 0 0 0 1px var(--edge-strong);
   color: var(--muted-foreground);
-  font-size: 0.875rem;
+  font-size: var(--text-md);
   font-weight: 700;
 }
 .bos-lesson-status svg { width: 18px; height: 18px; }
@@ -2165,7 +2201,7 @@ a.bos-lesson:hover { background: var(--frost-strong); }
 .bos-lesson[data-state="current"] .bos-lesson-status { background: var(--primary); color: var(--primary-foreground); box-shadow: none; }
 .bos-lesson[data-state="locked"] { color: var(--muted-foreground); background: transparent; box-shadow: inset 0 0 0 1px var(--edge); }
 .bos-lesson-title { font-weight: 600; }
-.bos-lesson .bos-meta { margin-top: 2px; font-size: 0.875rem; color: var(--muted-foreground); }
+.bos-lesson .bos-meta { margin-top: var(--space-1); font-size: var(--text-md); color: var(--muted-foreground); }
 .bos-lesson .bos-meta svg { width: 15px; height: 15px; vertical-align: -2px; }
 
 /* ---------- Video lesson ---------- */
@@ -2200,7 +2236,7 @@ a.bos-lesson:hover { background: var(--frost-strong); }
 .bos-video-play:hover { transform: scale(1.06); background: oklch(1 0 0 / 30%); }
 .bos-video-play svg { width: 28px; height: 28px; margin-left: 3px; }
 .bos-video-meta { position: absolute; left: var(--space-4); bottom: var(--space-4); display: flex; gap: var(--space-2); }
-.bos-video-meta > * { padding: 4px 10px; border-radius: var(--radius-control); background: oklch(0 0 0 / 45%); font-size: 0.8125rem; font-weight: 600; }
+.bos-video-meta > * { padding: 4px 10px; border-radius: var(--radius-control); background: oklch(0 0 0 / 45%); font-size: var(--text-sm); font-weight: 600; }
 .bos-video-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: oklch(1 0 0 / 25%); }
 .bos-video-progress > span { display: block; height: 100%; background: #fff; }
 
@@ -2221,7 +2257,7 @@ a.bos-lesson:hover { background: var(--frost-strong); }
    </div>
    ========================================================================== */
 :root {
-  --bento-gap: 20px;
+  --bento-gap: 24px;
   --pad-panel: 24px;
   --text-panel: clamp(1.375rem, 0.7vw + 1.1rem, 1.75rem); /* panel titles */
 }
@@ -2297,7 +2333,7 @@ a.bos-lesson:hover { background: var(--frost-strong); }
   box-shadow: inset 0 0 0 1px var(--edge-strong);
   color: var(--foreground);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
@@ -2326,7 +2362,7 @@ a.bos-inner:hover, button.bos-inner:hover { box-shadow: inset 0 0 0 1px var(--ed
   border-radius: var(--radius-control);
   background: color-mix(in oklab, var(--foreground) 5%, transparent);
   box-shadow: inset 0 0 0 1px var(--edge);
-  font-size: 0.875rem;
+  font-size: var(--text-md);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -2340,7 +2376,7 @@ a.bos-inner:hover, button.bos-inner:hover { box-shadow: inset 0 0 0 1px var(--ed
   border-radius: var(--radius-control);
   background: var(--card);
   box-shadow: inset 0 0 0 1px var(--edge);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -2358,14 +2394,14 @@ a.bos-inner:hover, button.bos-inner:hover { box-shadow: inset 0 0 0 1px var(--ed
   object-fit: cover;
 }
 .bos-avatars > :first-child { margin-left: 0; }
-.bos-avatars > span { display: grid; place-items: center; background: color-mix(in oklab, var(--primary) 14%, var(--card)); color: var(--foreground); font-size: 0.6875rem; font-weight: 600; }
+.bos-avatars > span { display: grid; place-items: center; background: color-mix(in oklab, var(--primary) 14%, var(--card)); color: var(--foreground); font-size: var(--text-xs); font-weight: 600; }
 .bos-avatars > .bos-avatars-more { background: var(--card); box-shadow: 0 0 0 2px var(--card), inset 0 0 0 1px var(--edge-strong); }
 
 /* ---------- Event card: something happening at a time ---------- */
 .bos-event { display: flex; flex-direction: column; gap: var(--space-3); }
 .bos-event-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
-.bos-event-title { margin: 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
-.bos-event p { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--muted-foreground); }
+.bos-event-title { margin: 0; font-size: var(--text-base); font-weight: 500; line-height: 1.35; }
+.bos-event p { margin: var(--space-1) 0 0; font-size: var(--text-md); line-height: 1.5; color: var(--muted-foreground); }
 .bos-event-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-1); }
 /* The one that needs attention now: the brand's soft highlight, at most one per panel. */
 .bos-event[data-tone="now"] {
@@ -2397,8 +2433,8 @@ a.bos-inner:hover, button.bos-inner:hover { box-shadow: inset 0 0 0 1px var(--ed
   font-weight: 600;
   object-fit: cover;
 }
-.bos-person-name { font-size: 1.0625rem; font-weight: 500; }
-.bos-person-role { font-size: 0.9375rem; color: var(--muted-foreground); }
+.bos-person-name { font-size: var(--text-base); font-weight: 500; }
+.bos-person-role { font-size: var(--text-md); color: var(--muted-foreground); }
 .bos-person .bos-chip-meta { margin-top: var(--space-3); }
 
 /* ---------- Feature tile: a preview on top, then a title and one or two lines ---------- */
@@ -2463,7 +2499,7 @@ a.bos-inner:hover, button.bos-inner:hover { box-shadow: inset 0 0 0 1px var(--ed
   background: transparent;
   color: var(--muted-foreground);
   font: inherit;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
   cursor: pointer;
   transition: background-color 150ms, color 150ms, box-shadow 150ms;
 }
@@ -2475,12 +2511,13 @@ a.bos-inner:hover, button.bos-inner:hover { box-shadow: inset 0 0 0 1px var(--ed
 .bos-chart { color: var(--primary); }
 .bos-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .bos-chart .bos-chart-grid { stroke: var(--edge); stroke-dasharray: 3 5; }
-.bos-chart .bos-chart-axis { fill: var(--muted-foreground); font-size: 12px; }
+.bos-chart .bos-chart-axis { fill: var(--muted-foreground); font-size: var(--text-xs); }
 
 /* ---------- Labelled bars: progress of several things side by side (agents, jobs, budgets) ---------- */
 .bos-bars { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .bos-bars > li { display: grid; grid-template-columns: minmax(80px, auto) minmax(0, 1fr); align-items: center; gap: var(--space-3); }
-.bos-bars > li > span:first-child { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted-foreground); }
+/* Labels use the brand font with even-width digits; a second, unloaded mono family would fall back to the system's. */
+.bos-bars > li > span:first-child { font-size: var(--text-sm); color: var(--muted-foreground); }
 .bos-bar {
   position: relative;
   height: 30px;
@@ -2499,7 +2536,7 @@ a.bos-inner:hover, button.bos-inner:hover { box-shadow: inset 0 0 0 1px var(--ed
   background: color-mix(in oklab, var(--primary) 22%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 50%, transparent);
   color: color-mix(in oklab, var(--primary), var(--foreground) 35%);
-  font-size: 0.8125rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   transition: width 400ms var(--ease-out, ease-out);
@@ -2534,7 +2571,7 @@ a.bos-inner:hover, button.bos-inner:hover { box-shadow: inset 0 0 0 1px var(--ed
 .bos-media > img,
 .bos-media > .bos-media-img { width: 100%; aspect-ratio: 16 / 10; border-radius: var(--radius-inner); object-fit: cover; background: var(--gradient-brand, var(--muted)); }
 .bos-media-title { margin-top: var(--space-1); font-weight: 500; }
-.bos-media p { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--muted-foreground); }
+.bos-media p { margin: 0; font-size: var(--text-md); line-height: 1.5; color: var(--muted-foreground); }
 a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Glow: one soft brand light behind a panel, at most one per page ---------- */
