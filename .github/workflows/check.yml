@@ -57,3 +57,19 @@ jobs:
         run: |
           node build.mjs
           git diff --exit-code -- examples || (echo "adaptive-cards/examples is stale. Run node build.mjs in adaptive-cards and commit the result." && exit 1)
+
+  docs-and-slides:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install ./docs ./slides
+      - name: Shared brand module is identical in docs and slides
+        run: cmp docs/brandos_docs/brand.py slides/brandos_slides/brand.py || (echo "docs/brandos_docs/brand.py and slides/brandos_slides/brand.py must match." && exit 1)
+      - name: Examples build
+        run: |
+          (cd docs && python examples/build.py)
+          (cd slides && python examples/build.py)

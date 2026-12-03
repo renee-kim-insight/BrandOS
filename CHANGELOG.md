@@ -2,6 +2,26 @@
 
 BrandOS uses semantic versioning: patch (1.0.x) for fixes and rule changes, minor (1.x.0) for new features, major (x.0.0) for breaking changes.
 
+## 1.8.0
+
+BrandOS now makes Word documents and PowerPoint decks. Both read the same `brand.json` as apps and Adaptive Cards, and both follow the BrandOS app's look: a soft brand aura, large Medium titles, an eyebrow in the brand colour, white or tinted surfaces and open tables.
+
+### Added
+
+- **`docs/`**: `brandos_docs`, a Python library and command that turns an agent's Markdown into a brand-themed Word document.
+  - Cover with the brand aura, logo, eyebrow, title and meta line; a gradient bar and logo in the header from page two; title and Page X of Y in every footer.
+  - Components: headings, lead line, lists, open tables (with column widths, status pills, total rows and a highlighted column for comparisons), callouts, key facts, stat boxes, key takeaways, cards, steps and timelines, checklists, progress bars, pull quotes, sign-off, dividers and images with alt text.
+  - Callouts and status pills use brand colours only: `success`, `warning` and `danger` from `brand.json` when set, otherwise the primary, accent and secondary.
+  - Business spacing: Word's Moderate margins, 1.15 line spacing, more space above headings than below, the same gap around every boxed block, and short blocks kept on one page.
+  - With `fonts_dir` (or `--fonts`), the brand font's real weights are used, and fonts whose licence allows it are embedded in the file.
+  - Example report, memo and proposal for Northwind.
+- **`slides/`**: `brandos_slides`, a Python library and command that turns a JSON or Markdown outline into a 16:9 brand-themed PowerPoint deck: title, section, bullets, two columns, stats, table, native chart, quote, image and closing slides, with speaker notes. Slides sit on the brand aura with featured cards and glass rows, as in the app. Brand colours and fonts are also written into the theme. Example decks for Northwind.
+- The Check workflow builds the docs and slides examples and checks that their shared `brand.py` copies match.
+
+### Changed
+
+- **Stat boxes, not stat strips.** Headline numbers in the app kit (`.bos-stats`) are now separate boxes with a gap between them, not one row divided by hairlines. Docs and slides follow the same rule. The app guide and the `ui-migrate` skill were updated to match.
+
 ## 1.7.0
 
 BrandOS now covers more than apps. The repository has one folder per output.

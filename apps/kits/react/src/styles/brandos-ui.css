@@ -945,7 +945,7 @@ a.bos-brand:hover { opacity: 0.75; }
 
 /* ==========================================================================
    Editorial layout (1.2.0)
-   A page reads as: glass nav, a hero with a big heading, a stat strip, then sections. Each section
+   A page reads as: glass nav, a hero with a big heading, stat boxes, then sections. Each section
    has one solid featured surface (the most important thing) and secondary items in glass.
    Brand colour appears as one gradient band per page and in small charm shapes.
    ========================================================================== */
@@ -1069,19 +1069,22 @@ button.bos-tile:hover {
   gap: var(--space-3);
 }
 
-/* ---------- Stat strip ---------- */
-/* Dividers are drawn on each item's left and top edge and clipped at the strip's edge, so any number
-   of stats wraps cleanly at any width. */
+/* ---------- Stat boxes ---------- */
+/* Each number sits in its own box, side by side, wrapping cleanly at any width. Never a strip of
+   numbers divided by hairlines. */
 .bos-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-4);
   margin-top: var(--space-8);
-  border-block: 1px solid var(--border);
-  overflow: hidden;
 }
 .bos-stats > * {
-  padding: var(--space-5);
-  box-shadow: -1px 0 0 var(--border), 0 -1px 0 var(--border);
+  padding: var(--pad-tile);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--frost-medium);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 /* Inside a page or a stack the gap already separates it; a margin on top would double the space. */
 :is(.bos-page, .bos-stack, .bos-main, .bos-bento) > .bos-stats { margin-top: 0; }

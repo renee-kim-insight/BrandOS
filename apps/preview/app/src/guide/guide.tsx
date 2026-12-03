@@ -350,7 +350,7 @@ const PARTS = [
   ["Glass nav", "Sticky, floats over the page. Content blurs through it."],
   ["Hero", "Display heading, a lead line, one primary and one glass button."],
   ["Featured surface", "Solid, with a soft shadow. The single most important thing."],
-  ["Stat strip", "Big numbers, medium weight, divided by hairlines."],
+  ["Stat boxes", "Big numbers, medium weight, each in its own box."],
   ["Featured + glass rows", "One solid item beside secondary items in glass."],
   ["Tiles", "Repeating cards. Outlined glass, solid on hover."],
   ["Table", "Ranked or tabular data. The user's own row is tinted."],
@@ -780,7 +780,7 @@ function Patterns() {
           </div>
         </Specimen>
 
-        <Specimen label="bos-stats" note="Big numbers in medium weight, with hairline dividers." className="gd-span-2">
+        <Specimen label="bos-stats" note="Big numbers in medium weight, each in its own box." className="gd-span-2">
           <div className="bos-stats" style={{ marginTop: 0 }}>
             <div>
               <div className="bos-stat">32</div>
@@ -848,7 +848,7 @@ const HEROES: { id: string; name: string; cls: string; when: string; avoid: stri
     name: "Work queue",
     cls: "bos-hero-compact + bos-queue",
     when: "The page is for acting on what needs attention: tasks, approvals, what's up next.",
-    avoid: "A giant greeting beside the queue with empty space, or a stat strip.",
+    avoid: "A giant greeting beside the queue with empty space, or a row of stat boxes.",
     demo: (
       <>
         <div className="bos-hero-compact" style={{ paddingTop: 8 }}>

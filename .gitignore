@@ -11,3 +11,6 @@ brand-packs/
 .brandos/
 apps/preview/app/scripts/.ssr/
 *.tsbuildinfo
+__pycache__/
+*.egg-info/
+build/
