@@ -295,14 +295,28 @@ def letter_mark(brand: Brand, path: Path, on_dark: bool = False, size: int = 256
     return path
 
 
-def aura(brand: Brand, path: Path, w: int = 1920, h: int = 1080, fade: bool = False, strength: float = 1.0) -> Path:
-    """The BrandOS app's light background: an off-white wash with soft brand-colour glows in the corners.
-    fade=True fades the bottom to white, for the top of a document page."""
-    p, s, a = brand.primary, brand.secondary, brand.accent
-    base = mix(p, WHITE, 0.985)
+AURAS = (
+    # (x, y, radius, colour role, strength): x and y as shares of the width and height, radius of the long side
+    ((1.0, -0.08, 0.36, "s", 0.20), (0.74, -0.14, 0.30, "a", 0.22), (0.92, 0.4, 0.18, "p", 0.05)),     # top right
+    ((-0.05, 1.05, 0.55, "p", 0.16), (0.3, 1.15, 0.38, "s", 0.12), (1.05, 0.0, 0.22, "a", 0.10)),      # wide, from the bottom left
+    ((0.02, -0.1, 0.24, "s", 0.24), (0.98, 1.05, 0.30, "a", 0.18)),                                      # small and bright, opposite corners
+)
+GLOWS = (
+    ((0.05, 1.05, 0.62, "p", 0.85), (0.38, 1.0, 0.42, "s", 0.45), (1.0, -0.1, 0.4, "a", 0.35)),        # bottom left, broad
+    ((1.0, 1.0, 0.45, "p", 0.9), (0.78, 1.1, 0.26, "s", 0.55)),                                         # bottom right, tighter
+    ((0.5, -0.2, 0.75, "p", 0.7), (0.12, 0.0, 0.3, "a", 0.3), (0.9, -0.05, 0.28, "s", 0.4)),           # from the top, wide and soft
+)
+
+
+def aura(brand: Brand, path: Path, w: int = 1920, h: int = 1080, fade: bool = False, strength: float = 1.0, variant: int = 0) -> Path:
+    """The BrandOS app's light background: an off-white wash with soft brand-colour glows. Three variants
+    move the light and change its size and strength. fade=True fades the bottom to white, for the top of a
+    document page."""
+    roles = {"p": brand.primary, "s": brand.secondary, "a": brand.accent}
+    base = mix(brand.primary, WHITE, 0.985)
     img = Image.new("RGB", (w, h), base)
-    for cx, cy, r, col, k in ((1.0, -0.08, 0.36, s, 0.20), (0.74, -0.14, 0.30, a, 0.22), (0.92, 0.4, 0.18, p, 0.05)):
-        img = _glow(img, cx, cy, r, mix(col, WHITE, 0.45), k * strength)
+    for cx, cy, r, role, k in AURAS[variant % len(AURAS)]:
+        img = _glow(img, cx, cy, r, mix(roles[role], WHITE, 0.45), k * strength)
     if fade:
         mask = Image.linear_gradient("L").resize((w, h))
         img = Image.composite(Image.new("RGB", (w, h), WHITE), img, mask.point(lambda v: min(255, int(v * 1.15))))
@@ -312,18 +326,11 @@ def aura(brand: Brand, path: Path, w: int = 1920, h: int = 1080, fade: bool = Fa
 
 def glow(brand: Brand, path: Path, w: int = 1920, h: int = 1080, variant: int = 0) -> Path:
     """The dark counterpart of the aura: near-black with a trace of the primary, lit by soft brand-colour
-    glows. For section openers, big numbers and closing slides. `variant` moves the light, so a deck's
-    dark slides don't all look the same."""
-    p, s, a = brand.primary, brand.secondary, brand.accent
-    base = mix(p, BLACK, 0.9)
-    img = Image.new("RGB", (w, h), base)
-    layouts = (
-        ((0.05, 1.05, 0.62, p, 0.85), (0.38, 1.0, 0.42, s, 0.45), (1.0, -0.1, 0.4, a, 0.35)),
-        ((1.0, 1.0, 0.6, p, 0.85), (0.7, 1.08, 0.38, s, 0.5), (0.0, 0.0, 0.36, a, 0.3)),
-        ((0.5, 1.15, 0.7, p, 0.9), (0.15, 1.0, 0.35, a, 0.35), (0.9, 1.0, 0.35, s, 0.45)),
-    )
-    for cx, cy, r, col, k in layouts[variant % len(layouts)]:
-        img = _glow(img, cx, cy, r, col, k)
+    glows. Three variants move the light and change its size and strength."""
+    roles = {"p": brand.primary, "s": brand.secondary, "a": brand.accent}
+    img = Image.new("RGB", (w, h), mix(brand.primary, BLACK, 0.9))
+    for cx, cy, r, role, k in GLOWS[variant % len(GLOWS)]:
+        img = _glow(img, cx, cy, r, roles[role], k)
     img.save(path, quality=92)
     return path
 

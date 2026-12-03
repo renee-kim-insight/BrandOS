@@ -35,11 +35,17 @@ deck.save("q3.pptx")
 | Type | Method | Use for |
 |---|---|---|
 | Title | `title(title, subtitle, meta, background, image)` | The first slide; with a photo, it fills the right side |
-| Agenda | `agenda(title, items, eyebrow)` | Numbered rows; strings or (label, detail) pairs, up to eight |
+| Agenda | `agenda(title, items, background)` | Numbered rows; strings or (label, detail) pairs, up to eight |
 | Section | `section(title, subtitle, background, image)` | Numbered section openers, on the dark glow by default |
 | Split | `split(title, body, points, image, side)` | Words on one side, a photo bleeding off the other |
-| Bullets | `bullets(title, points, lead, eyebrow, image)` | Up to five points as glass rows, optionally beside a photo |
-| Cards | `cards(title, [(head, body)], eyebrows, background)` | Two to four options or pillars; four go two by two |
+| Bullets | `bullets(title, points, lead, image, numbered)` | Up to six points between hairline rules, optionally beside a photo |
+| Cards | `cards(title, [(head, body)], labels, icons, background)` | Two to four options or pillars; four go two by two |
+| Statement | `statement(text, background)` | One sentence, very large; `**phrase**` is set in Bold in the brand colour |
+| Icon grid | `icon_grid(title, [(icon, head, body)])` | Three to six features, each with a bundled Lucide icon (`icon_names()`) |
+| Numbered columns | `numbered(title, [(head, body)])` | Three or four reasons or findings under large Bold numbers |
+| Process | `process(title, [(head, body)], icons)` | Three to five steps, light to dark, joined by arrows |
+| Number and chart | `kpi(title, value, label, categories, series)` | A headline number beside the chart behind it |
+| Team | `team(title, [(name, role, photo)])` | Three to six people with round photos |
 | Two columns | `two_column(title, (head, points), (head, points))` | Comparisons, risks and next steps |
 | Stats | `stats(title, [(value, label)], caption)` | Two to four headline numbers, each in its own box |
 | Big number | `big_number(value, label, detail, background)` | The one figure to remember, on the dark glow |
@@ -48,22 +54,22 @@ deck.save("q3.pptx")
 | Table | `table(title, headers, rows, numeric, caption)` | Up to seven rows |
 | Chart | `chart(title, categories, {series: values}, kind, number_format, lead, points)` | Native, editable column, bar or line charts, optionally with words on the left |
 | Gallery | `gallery(title, images, alts, caption)` | Three to six photos |
-| Photo | `photo(title, image, alt, caption, eyebrow)` | A full-bleed photo with the title over a dark fade |
+| Photo | `photo(title, image, alt, caption)` | A full-bleed photo with the title over a dark fade |
 | Image | `image(title, path, alt, caption)` | A chart image, screenshot or diagram with its whole frame showing |
 | Quote | `quote(text, attribution, title, image)` | One pull quote, optionally beside a photo |
 | Closing | `closing(title, subtitle, background, contact, image)` | The last slide |
 
-Content slides also take `eyebrow=`, the short brand-coloured label above the title.
+Slides have no small all-caps labels above titles: the title carries the slide.
 
 `outline([...])` takes the same types as a list of dicts with a `type` key and an optional `notes` key; see `examples/deck.json`.
 
 Markdown outline (`examples/deck.md`): the first `#` is the title slide and the line after it the subtitle; later `#` lines are sections; each `##` is a content slide. A list becomes a bullets slide (a plain sentence above it becomes the lead), a pipe table a table slide, a `> quote - who` line a quote slide, an image line `![alt](photo.jpg)` on its own a photo slide (with a list, the photo sits beside it), and `Notes:` lines speaker notes.
 
-Backgrounds: `aura` (content slides, like the BrandOS app), `glow` (its dark counterpart: sections, big numbers, closing), and `gradient`, `primary`, `secondary`, `accent`, `blend`, `night` for bolder openers. Pass `fonts_dir=` to `load_brand` (or `--fonts`) to use the brand font's real weights.
+Backgrounds: three light auras and three dark glows, each moving the light and changing its size and strength. `aura` and `glow` rotate through them so neighbouring slides never match; `aura-1` to `aura-3` and `glow-1` to `glow-3` pick one. `light` and `dark` are plain fills, plus `paper`, `primary`, `secondary`, `accent` and `gradient`. Flat fills are real PowerPoint backgrounds. Pass `fonts_dir=` to `load_brand` (or `--fonts`) to use the brand font's real weights.
 
 ## Photos
 
-Every photo layout takes a JPG or PNG path and alt text. Photos are cropped to fill (never stretched) and get the app's card corners, or bleed off the slide edge. Use licence-free photography (Pixabay, Pexels or the client's own library) and keep photos out of this repository. With no photo, a panel of the brand glow takes its place, so a layout never has a hole in it.
+Every photo layout takes a JPG or PNG path and alt text, or `image=True` for a placeholder (a blank frame with a picture icon) to fill in later. Photos are cropped to fill (never stretched) and get the app's card corners, or bleed off the slide edge. Use licence-free photography (Pixabay, Pexels or the client's own library) and keep photos out of this repository. 
 
 ## Motion
 
@@ -71,7 +77,7 @@ Slides fade into each other, and content rises in on its own in reading order, a
 
 ## How the brand shows up
 
-- The same signatures as BrandOS apps, documents and Adaptive Cards: the gradient hairline along the top of every slide, the aura and its dark glow, a brand-coloured eyebrow above a Medium title, white featured surfaces with soft shadows, glass rows, and boxes for numbers.
+- The same signatures as BrandOS apps, documents and Adaptive Cards: the gradient hairline along the top of every slide, the aura and its dark glow, a strong Bold title with clear steps down through Greycliff's weights, white panels with soft shadows, hairline rules, and boxes for numbers.
 - The logo top left (the on-dark version on dark slides), the deck name top right and the slide number bottom right.
 - Content slides on the aura; sections, big numbers and the close on the glow, so a deck alternates light and dark. Each dark slide moves the light.
 - Chart series and timeline dots in the deep brand colours, always in the same order.

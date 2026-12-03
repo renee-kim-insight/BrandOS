@@ -7,9 +7,9 @@ rules, clear type hierarchy, icons and real photography.
     deck.stats("Q3 at a glance", [("$11.6M", "Revenue"), ("+3.8%", "vs Q2")])
     deck.save("q3.pptx")
 
-Hierarchy, the same on every slide: a kicker (Demi Bold, capitals, brand colour), the title (Bold), a lead
+Hierarchy, the same on every slide: the title (Bold), a lead
 (Regular, muted), headings inside the slide (Demi Bold), body (Regular), numbers (Bold), labels and metadata
-(Medium, muted). One grid: 0.75in margins, content from 2.45in to 6.8in, 0.3in gutters, 0.4in inside every
+(Medium, muted). One grid: 0.75in margins, content from 2.3in to 6.8in, 0.3in gutters, 0.4in inside every
 panel.
 
 Every slide has a real title (for the outline and screen readers) and is 16:9. The brand's colours and fonts
@@ -37,21 +37,21 @@ from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
-from .brand import BLACK, WHITE, Brand, aura, glow, gradient_bar, mix, scrim
+from .brand import BLACK, WHITE, Brand, aura, contrast, glow, gradient_bar, mix, scrim
 
 W, H = Inches(13.333), Inches(7.5)
 X = Inches(0.75)          # side margin
 CW = W - 2 * X            # content width
-KICKER_Y = Inches(1.0)    # kicker line
-TITLE_Y = Inches(1.3)     # slide title
-TOP = Inches(2.45)        # content starts here on every content slide
+TITLE_Y = Inches(1.05)    # slide title
+TOP = Inches(2.3)         # content starts here on every content slide
 BOTTOM = Inches(6.8)      # and ends here
 GUT = Inches(0.3)         # gutter between columns and panels
 PAD = Inches(0.4)         # inside every panel
 RADIUS = Inches(0.18)     # panel and photo corners
 TITLE_ONLY = 5
 ICONS = Path(__file__).parent / "icons"
-DARK = ("primary", "secondary", "accent", "ink", "gradient", "glow")
+DARK = ("primary", "secondary", "accent", "ink", "gradient", "glow", "glow-1", "glow-2", "glow-3", "dark")
+LIGHT_AURAS = ("aura", "aura-1", "aura-2", "aura-3")
 
 
 def _rgb(h: str) -> RGBColor:
@@ -77,6 +77,7 @@ class BrandDeck:
         self._img: dict[str, Path] = {}
         self._sections = 0
         self._glows = 0
+        self._auras = 0
         self._theme()
 
     # ---------- colours ----------
@@ -90,8 +91,8 @@ class BrandDeck:
 
     def _fill_of(self, background: str) -> str:
         b = self.brand
-        return {"white": WHITE, "paper": self.paper, "primary": b.deep[0], "secondary": b.deep[1],
-                "accent": b.deep[2], "ink": self.ink_bg}.get(background, WHITE)
+        return {"white": WHITE, "light": WHITE, "paper": self.paper, "primary": b.deep[0], "secondary": b.deep[1],
+                "accent": b.deep[2], "ink": self.ink_bg, "dark": self.ink_bg}.get(background, WHITE)
 
     def _on(self, dark: bool):
         """Text colours for a background: (strong, muted, accent)."""
@@ -133,7 +134,7 @@ class BrandDeck:
         """Flat backgrounds are real slide fills, so people can change them in PowerPoint. The aura and the
         glow are generated images."""
         b = self.brand
-        if kind in ("white", "paper", "primary", "secondary", "accent", "ink"):
+        if kind in ("white", "light", "paper", "primary", "secondary", "accent", "ink", "dark"):
             s.background.fill.solid()
             s.background.fill.fore_color.rgb = _rgb(self._fill_of(kind))
             return
@@ -150,12 +151,22 @@ class BrandDeck:
                 g.set("pos", str(int(i * 100000 / (len(stops) - 1))))
                 etree.SubElement(g, qn("a:srgbClr")).set("val", c.lstrip("#"))
             return
-        if kind == "glow":
-            v = self._glows % 3
-            self._glows += 1
+        # "aura" and "glow" rotate through their three variants, so no two neighbouring slides look the same;
+        # "aura-2" or "glow-3" picks one.
+        if kind.startswith("glow"):
+            if kind == "glow":
+                v = self._glows % 3
+                self._glows += 1
+            else:
+                v = int(kind.split("-")[1]) - 1
             path = self._image(f"glow-{v}", lambda p: glow(b, p, variant=v))
         else:
-            path = self._image("aura", lambda p: aura(b, p, strength=1.2))
+            if kind in ("aura",):
+                v = self._auras % 3
+                self._auras += 1
+            else:
+                v = int(kind.split("-")[1]) - 1 if "-" in kind else 0
+            path = self._image(f"aura-{v}", lambda p: aura(b, p, strength=1.2, variant=v))
         pic = s.shapes.add_picture(path, 0, 0, W, H)
         self._alt(pic, "")
         s.shapes._spTree.remove(pic._element)
@@ -212,21 +223,18 @@ class BrandDeck:
         for p in tf.paragraphs:
             p.line_spacing = line
 
-    def _kicker(self, s, text, left=X, top=KICKER_Y, width=CW, dark=None):
-        """The small label above a title: Demi Bold, capitals, a little letter spacing, brand colour."""
+    def _label(self, s, text, left, top, width, dark=None):
+        """A short label inside a panel (Option A, Phase 1): Demi Bold, sentence case, brand colour."""
         if not text:
             return None
         dark = s._dark if dark is None else dark
-        tb = self._text(s, left, top, width, Inches(0.3), [(text.upper(), {"size": 12, "weight": "semibold", "colour": self._on(dark)[2], "after": 0})])
-        for r in tb.text_frame.paragraphs[0].runs:
-            r._r.get_or_add_rPr().set("spc", "120")
-        return tb
+        return self._text(s, left, top, width, Inches(0.35), [(text, {"size": 15, "weight": "semibold", "colour": self._on(dark)[2], "after": 0})])
 
-    def _heading(self, s, t, kicker: str | None, width=CW, left=X):
-        """Kicker, then title, at the same place on every content slide."""
-        k = self._kicker(s, kicker, left=left, width=width)
+    def _heading(self, s, t, kicker: str | None = None, width=CW, left=X):
+        """The title, at the same place on every content slide. (kicker is accepted for older outlines and
+        not shown: small all-caps labels above titles read as template filler.)"""
         self._place_title(t, colour=self._on(s._dark)[0], width=width, left=left)
-        self._enter(s, k, t)
+        self._enter(s, t)
 
     def _chrome(self, s, dark: bool) -> None:
         """Running elements: the gradient hairline along the top edge (the same one as the document header
@@ -498,11 +506,11 @@ class BrandDeck:
         width = Inches(6.4) if image else Inches(10.5)
         if image:
             self._photo(s, image, Inches(7.6), 0, W - Inches(7.6), H, alt, radius=0)
-        k = self._kicker(s, subtitle, top=Inches(2.55), width=width)
-        self._place_title(t, top=Inches(2.95), size=56 if image else 66, colour=strong, width=width, height=Inches(2.5), line=0.95)
+        self._place_title(t, top=Inches(1.9), size=56 if image else 66, colour=strong, width=width, height=Inches(2.8), anchor=MSO_ANCHOR.BOTTOM, line=0.95)
+        sub = self._text(s, X, Inches(4.95), width, Inches(1.0), [(subtitle, {"size": 22, "colour": muted, "after": 0})]) if subtitle else None
         m = self._text(s, X, Inches(6.3), width, Inches(0.4), [(meta, {"size": 14, "weight": "medium", "colour": muted, "after": 0})]) if meta else None
-        self._enter(s, k, t)
-        self._enter(s, m)
+        self._enter(s, t)
+        self._enter(s, sub, m)
         return self._done(s)
 
     def agenda(self, title: str, items: list, kicker: str | None = None, background: str = "white"):
@@ -551,7 +559,7 @@ class BrandDeck:
         it is set in Bold in the brand colour."""
         s, t = self._slide(title or re.sub(r"\*\*", "", text), background)
         strong, muted, acc = self._on(s._dark)
-        k = self._kicker(s, kicker)
+        k = None
         t.text = ""
         self._place_title(t, top=TITLE_Y, width=Inches(11.2), height=BOTTOM - TITLE_Y, anchor=MSO_ANCHOR.MIDDLE)
         p = t.text_frame.paragraphs[0]
@@ -637,7 +645,7 @@ class BrandDeck:
             if icons and k < len(icons):
                 top = self._badge(s, icons[k], x + PAD, y + PAD)
             elif labels and k < len(labels):
-                top = (self._kicker(s, labels[k], left=x + PAD, top=y + PAD, width=cw - 2 * PAD),)
+                top = (self._label(s, labels[k], x + PAD, y + PAD, cw - 2 * PAD),)
             else:
                 top = (self._text(s, x + PAD, y + PAD - Inches(0.05), Inches(1), Inches(0.5), [(f"{k + 1:02d}", {"size": 20, "weight": "bold", "colour": acc, "after": 0})]),)
             hy = y + PAD + (Inches(1.05) if rows == 1 else Inches(0.85))
@@ -648,25 +656,35 @@ class BrandDeck:
         return self._done(s)
 
     def icon_grid(self, title: str, items: list[tuple[str, str, str]], kicker: str | None = None, background: str = "white"):
-        """Features or capabilities: (icon, heading, body), three, four or six of them, open on the slide with
-        no panels, an icon badge above each. See icon_names() for the icons."""
+        """Features or capabilities: (icon, heading, body), three to six of them, open on the slide with no
+        panels. One row: the icon badge above each. Two rows: the badge beside each, so rows never crowd.
+        See icon_names() for the icons."""
         s, t = self._slide(title, background)
         strong, muted, _ = self._on(s._dark)
-        self._heading(s, t, kicker)
+        self._heading(s, t)
         items = items[:6]
         n = len(items)
         cols = 4 if n == 4 else min(n, 3)
         rows = (n + cols - 1) // cols
         cw = int((CW - GUT * 2 * (cols - 1)) / cols)
-        rh = int((BOTTOM - TOP) / rows) if rows > 1 else Inches(3.0)
-        y0 = TOP if rows > 1 else TOP + Inches(0.4)
+        badge_d = Inches(0.74) if rows == 1 else Inches(0.6)
+        if rows == 1:
+            for k, (icon, head, body) in enumerate(items):
+                x, y = X + k * (cw + GUT * 2), TOP + Inches(0.4)
+                badge = self._badge(s, icon, x, y, badge_d)
+                tx = self._text(s, x, y + Inches(1.0), cw, BOTTOM - y - Inches(1.0),
+                                [(head, {"size": 22, "weight": "semibold", "colour": strong, "after": 6}),
+                                 (body, {"size": 16, "colour": muted, "after": 0, "line": 1.2})])
+                self._enter(s, badge, tx)
+            return self._done(s)
+        rh = int((BOTTOM - TOP - GUT) / rows)
         for k, (icon, head, body) in enumerate(items):
             r, c = divmod(k, cols)
-            x, y = X + c * (cw + GUT * 2), y0 + r * rh
-            badge = self._badge(s, icon, x, y, Inches(0.74))
-            tx = self._text(s, x, y + Inches(0.98), cw, rh - Inches(1.05),
-                            [(head, {"size": 22, "weight": "semibold", "colour": strong, "after": 6}),
-                             (body, {"size": 16, "colour": muted, "after": 0, "line": 1.2})])
+            x, y = X + c * (cw + GUT * 2), TOP + r * (rh + GUT)
+            badge = self._badge(s, icon, x, y, badge_d)
+            tx = self._text(s, x + badge_d + Inches(0.25), y + Inches(0.05), cw - badge_d - Inches(0.25), rh - Inches(0.05),
+                            [(head, {"size": 20, "weight": "semibold", "colour": strong, "after": 6}),
+                             (body, {"size": 15, "colour": muted, "after": 0, "line": 1.2})])
             self._enter(s, badge, tx)
         return self._done(s)
 
@@ -706,13 +724,15 @@ class BrandDeck:
         top0 = TOP + Inches(0.3)
         for k, (head, body) in enumerate(steps):
             x = X + k * (cw + aw)
-            shade = mix(b.deep[0], WHITE, k * 0.5 / max(n - 1, 1))
+            # Light to dark: the process builds toward the last step.
+            shade = mix(b.deep[0], WHITE, (n - 1 - k) * 0.62 / max(n - 1, 1))
+            on = WHITE if contrast(WHITE, shade) >= 4.5 else b.deep[0]
             blk = self._box(s, x, top0, cw, bh, shade, radius=Inches(0.14))
             if icons and k < len(icons):
-                inner = self._icon(s, icons[k], x + Inches(0.32), top0 + Inches(0.3), Inches(0.5), WHITE)
-                lbl = self._text(s, x + Inches(0.32), top0 + bh - Inches(0.6), cw - Inches(0.5), Inches(0.35), [(f"Step {k + 1}", {"size": 15, "weight": "semibold", "colour": WHITE, "after": 0})])
+                inner = self._icon(s, icons[k], x + Inches(0.32), top0 + Inches(0.3), Inches(0.5), on)
+                lbl = self._text(s, x + Inches(0.32), top0 + bh - Inches(0.6), cw - Inches(0.5), Inches(0.35), [(f"Step {k + 1}", {"size": 15, "weight": "semibold", "colour": on, "after": 0})])
             else:
-                inner = self._text(s, x + Inches(0.32), top0, cw - Inches(0.4), bh, [(f"{k + 1:02d}", {"size": 40, "weight": "bold", "colour": WHITE, "after": 0})], anchor=MSO_ANCHOR.MIDDLE)
+                inner = self._text(s, x + Inches(0.32), top0, cw - Inches(0.4), bh, [(f"{k + 1:02d}", {"size": 40, "weight": "bold", "colour": on, "after": 0})], anchor=MSO_ANCHOR.MIDDLE)
                 lbl = None
             arrow = self._icon(s, "arrow-right", x + cw + (aw - Inches(0.3)) // 2, top0 + (bh - Inches(0.3)) // 2, Inches(0.3), b.muted if not s._dark else WHITE) if k < n - 1 else None
             tx = self._text(s, x, top0 + bh + Inches(0.4), cw, BOTTOM - top0 - bh - Inches(0.4),
@@ -1010,7 +1030,7 @@ class BrandDeck:
         lines = max(1, -(-len(title) // 34))
         th = Inches(0.8) * lines
         bottom = Inches(6.0) if caption else Inches(6.5)
-        k = self._kicker(s, kicker, top=bottom - th - Inches(0.5), dark=True)
+        k = None
         self._place_title(t, top=bottom - th, size=46, colour=WHITE, width=Inches(10.5), height=th, anchor=MSO_ANCHOR.BOTTOM, line=1.0)
         cp = self._text(s, X, Inches(6.3), Inches(10), Inches(0.4), [(caption, {"size": 15, "weight": "medium", "colour": mix(WHITE, self.brand.ink, 0.15), "after": 0})]) if caption else None
         sp = s.shapes._spTree
@@ -1065,7 +1085,7 @@ class BrandDeck:
 
     def quote(self, text: str, attribution: str = "", title: str = "Quote", image=None, alt: str = "", background: str = "paper"):
         """A pull quote: a large Bold quotation mark in the brand colour, the quote in Medium, the person in
-        Demi Bold and their role in Medium. The slide title stays for the outline, as the kicker. With an
+        Demi Bold and their role in Medium. The quote itself is the slide title, for the outline. With an
         image, the photo fills the left."""
         s, t = self._slide(title, background)
         strong, muted, acc = self._on(s._dark)
@@ -1073,17 +1093,15 @@ class BrandDeck:
         width = W - left - X
         if image:
             self._photo(s, image, 0, 0, Inches(4.85), H, alt, radius=0)
-        self._place_title(t, size=12, colour=acc, weight="semibold", top=Inches(1.7), left=left, width=width, height=Inches(0.3))
-        for r in t.text_frame.paragraphs[0].runs:
-            r.text = r.text.upper()
-            r._r.get_or_add_rPr().set("spc", "120")
-        mark = self._text(s, left - Inches(0.04), Inches(2.0), Inches(1.5), Inches(1.0), [("“", {"size": 120, "weight": "bold", "colour": acc, "after": 0, "line": 0.75})])
+        # The quote is the slide's title, so the outline and screen readers get the words themselves.
+        t.text = text
+        mark = self._text(s, left - Inches(0.04), Inches(1.15), Inches(1.5), Inches(1.0), [("“", {"size": 120, "weight": "bold", "colour": acc, "after": 0, "line": 0.75})])
+        self._place_title(t, top=Inches(2.25), size=34 if image else 40, colour=strong, weight="medium", left=left, width=width, height=Inches(2.9), line=1.1)
         who, _, role = attribution.partition(",")
-        q = self._text(s, left, Inches(3.0), width, Inches(3.1),
-                       [(text, {"size": 34 if image else 40, "weight": "medium", "colour": strong, "after": 20, "line": 1.1})]
-                       + ([(who.strip(), {"size": 17, "weight": "semibold", "colour": strong, "after": 2})] if who else [])
-                       + ([(role.strip(), {"size": 15, "weight": "medium", "colour": muted, "after": 0})] if role else []))
-        self._enter(s, t, mark)
+        q = self._text(s, left, Inches(5.35), width, Inches(1.0),
+                       ([(who.strip(), {"size": 17, "weight": "semibold", "colour": strong, "after": 2})] if who else [])
+                       + ([(role.strip(), {"size": 15, "weight": "medium", "colour": muted, "after": 0})] if role else [])) if attribution else None
+        self._enter(s, mark, t)
         self._enter(s, q)
         return self._done(s)
 
