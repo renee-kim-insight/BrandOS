@@ -1,0 +1,16 @@
+[
+  {
+    "type": "TextBlock",
+    "text": "Accent · in progress",
+    "wrap": true,
+    "color": "Accent",
+    "weight": "Bolder"
+  },
+  {
+    "type": "TextBlock",
+    "text": "Good · done",
+    "wrap": true,
+    "color": "Good",
+    "weight": "Bolder"
+  }
+]

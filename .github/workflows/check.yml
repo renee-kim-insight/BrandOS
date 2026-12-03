@@ -67,14 +67,6 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: pip install ./docs ./slides
-      - name: Each folder's example brand matches apps/brand/examples
-        run: |
-          python - <<'PY'
-          import json, sys
-          ref = json.load(open("apps/brand/examples/northwind.brand.json")); ref.pop("$schema", None)
-          bad = [d for d in ("adaptive-cards", "docs", "slides") if json.load(open(f"{d}/examples/northwind.brand.json")) != ref]
-          if bad: sys.exit("Example brand differs from apps/brand/examples/northwind.brand.json in: " + ", ".join(bad))
-          PY
       - name: Shared brand module is identical in docs and slides
         run: cmp docs/brandos_docs/brand.py slides/brandos_slides/brand.py || (echo "docs/brandos_docs/brand.py and slides/brandos_slides/brand.py must match." && exit 1)
       - name: Examples build

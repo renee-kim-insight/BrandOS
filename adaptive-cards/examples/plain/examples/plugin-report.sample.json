@@ -1,0 +1,26 @@
+{
+  "reportName": "Q3 revenue by region",
+  "dataDate": "Sep 30",
+  "total": 11.6,
+  "period": "Q3",
+  "change": "up 3.8%",
+  "regions": [
+    {
+      "name": "Ontario",
+      "revenue": "$4.2M",
+      "change": "+6.1%"
+    },
+    {
+      "name": "Quebec",
+      "revenue": "$2.9M",
+      "change": "+2.4%"
+    },
+    {
+      "name": "Alberta",
+      "revenue": "$1.8M",
+      "change": "−0.7%"
+    }
+  ],
+  "source": "Dynamics 365 Finance",
+  "reportUrl": "https://example.com/report"
+}

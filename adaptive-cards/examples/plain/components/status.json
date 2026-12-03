@@ -1,0 +1,9 @@
+{
+  "type": "TextBlock",
+  "text": "● Needs your decision",
+  "color": "Warning",
+  "weight": "Bolder",
+  "size": "Small",
+  "spacing": "Small",
+  "wrap": true
+}

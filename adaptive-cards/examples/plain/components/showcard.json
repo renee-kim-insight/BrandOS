@@ -1,0 +1,30 @@
+{
+  "type": "Action.ShowCard",
+  "title": "Add a comment",
+  "card": {
+    "type": "AdaptiveCard",
+    "body": [
+      {
+        "type": "Input.Text",
+        "id": "comment",
+        "label": "Comment",
+        "isMultiline": true
+      }
+    ],
+    "actions": [
+      {
+        "type": "Action.Submit",
+        "title": "Send",
+        "data": {
+          "msteams": {
+            "type": "messageBack",
+            "text": "send",
+            "displayText": "Send"
+          },
+          "actionId": "send"
+        },
+        "style": "positive"
+      }
+    ]
+  }
+}

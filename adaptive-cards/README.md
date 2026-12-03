@@ -8,14 +8,15 @@ Brand-themed Adaptive Card components and complete reply examples for agents tha
 | Copilot Studio agent | Message, Question or Ask with Adaptive Card node | Everything. Topics read `actionId` from submit data |
 | Declarative agent with an API plugin | `response_semantics.static_template`, filled with `${}` expressions | One column, `Action.OpenUrl` only, image and link domains in `validDomains` |
 
-**Works on its own.** Download just this folder: it has everything it needs (Node 18+), including an example brand in `examples/northwind.brand.json`. To make a `brand.json` for your own brand, use the BrandOS app tools in `apps/` or write one by hand from the example.
+**Works on its own.** Download just this folder: it has everything it needs (Node 18+). Two example brands come with it in `examples/`: `insight.brand.json` (Insight) and `plain.brand.json` (unbranded). To make a `brand.json` for another brand, copy one of them, or use the BrandOS app tools in `apps/`.
 
 ## Build a brand
 
 ```
 cd adaptive-cards
 npm install
-node build.mjs --brand examples/northwind.brand.json
+node build.mjs                                   # both example brands
+node build.mjs --brand path/to/brand.json        # your brand
 ```
 
 Options:
@@ -37,7 +38,7 @@ backgrounds/      The welcome card in each background treatment
 palette.json      The gradient stops used
 ```
 
-`examples/northwind/` is the committed demo. The Check workflow fails if it is out of date with the source.
+`examples/insight/` and `examples/plain/` are the committed demos, listed in `examples/brands.json`. The Check workflow fails if they are out of date with the source.
 
 ## What Teams lets a card brand
 

@@ -2,9 +2,9 @@
 
 Brand-themed PowerPoint decks for agents. An agent writes a short outline (JSON or Markdown); `brandos_slides` turns it into a 16:9 `.pptx` in the brand, from the same `brand.json` that `apps/`, `adaptive-cards/` and `docs/` use.
 
-**Works on its own.** Download just this folder: it has everything it needs (Python 3.10+), including an example brand in `examples/northwind.brand.json`. To make a `brand.json` for your own brand, use the BrandOS app tools in `apps/` or write one by hand from the example.
+**Works on its own.** Download just this folder: it has everything it needs (Python 3.10+). Two example brands come with it in `examples/`: `insight.brand.json` (Insight) and `plain.brand.json` (unbranded). To make a `brand.json` for another brand, copy one of them, or use the BrandOS app tools in `apps/`.
 
-![Northwind example deck](examples/northwind/preview.png)
+![Insight example deck](examples/insight/preview.png)
 
 ## Install
 
@@ -25,7 +25,7 @@ From an agent's code:
 from brandos_slides import BrandDeck, load_brand
 
 deck = BrandDeck(load_brand("brand.json"))
-deck.title("Q3 revenue review", "Finance reporting agent", meta="Northwind · October 2026")
+deck.title("Q3 revenue review", "Finance reporting agent", meta="Insight · October 2026")
 deck.stats("Q3 at a glance", [("$11.6M", "Revenue"), ("+3.8%", "vs Q2"), ("4", "Regions")])
 deck.bullets("What changed", ["Ontario renewals closed early", "Pricing held"], lead="Ontario carried the quarter.")
 deck.notes("Mention the Alberta renewal.")
@@ -108,6 +108,6 @@ Titles on content slides don't animate, so Morph can carry them. All effects are
 
 ## Examples
 
-`python examples/build.py` (from this folder) rebuilds `examples/northwind/q3-review.pptx` (from `deck.json`) and `rollout-update.pptx` (from `deck.md`).
+`python examples/build.py` (from this folder) rebuilds three decks for each brand in `examples/brands.json`, into `examples/insight/` and `examples/plain/`: `showcase.pptx` (every layout and background, from `examples/showcase.py`), `q3-review.pptx` (from `deck.json`) and `rollout-update.pptx` (from `deck.md`).
 
 `brandos_slides/brand.py` is shared with `docs/` and must stay identical; the Check workflow compares them.

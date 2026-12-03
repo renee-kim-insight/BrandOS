@@ -332,7 +332,7 @@ export function buildCards() {
     { id: "form", name: "Missing details", note: "The agent needs input before it can continue. Labels, a required field and choices.",
       card: shell({ title: "A few details first", subtitle: "Statement of work agent",
         status: ["needs", "Waiting on you"],
-        body: [text("I need these before I draft the SOW for Northwind.", { spacing: "Large" }), { type: "Input.Text", id: "code", label: "Project code", isRequired: true, errorMessage: "Enter the project code, for example ATL-104.", placeholder: "ATL-104" }, { type: "Input.ChoiceSet", id: "type", label: "Engagement type", style: "expanded", value: "fixed", choices: [{ title: "Fixed fee", value: "fixed" }, { title: "Time and materials", value: "tm" }] }, { type: "Input.Date", id: "start", label: "Start date" }],
+        body: [text("I need these before I draft the statement of work.", { spacing: "Large" }), { type: "Input.Text", id: "code", label: "Project code", isRequired: true, errorMessage: "Enter the project code, for example ATL-104.", placeholder: "ATL-104" }, { type: "Input.ChoiceSet", id: "type", label: "Engagement type", style: "expanded", value: "fixed", choices: [{ title: "Fixed fee", value: "fixed" }, { title: "Time and materials", value: "tm" }] }, { type: "Input.Date", id: "start", label: "Start date" }],
         foot: "Statement of work agent · Draft goes to your OneDrive",
         actions: [act("Draft the SOW", { style: "positive" })] }) },
     { id: "feedback", name: "Feedback", note: "After a task. Short, optional, one submit.",

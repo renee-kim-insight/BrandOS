@@ -1,5 +1,5 @@
 [
-  {"type": "title", "title": "Q3 revenue review", "subtitle": "Finance reporting agent", "meta": "Northwind · October 2026"},
+  {"type": "title", "title": "Q3 revenue review", "subtitle": "Finance reporting agent", "meta": "{brand} · October 2026"},
   {"type": "agenda", "title": "What we'll cover", "eyebrow": "Agenda", "items": [["Where we landed", "Revenue, growth and what moved"], ["By region", "Four regions, one standout"], ["What's next", "Risks and next steps"]]},
   {"type": "section", "title": "Where we landed", "subtitle": "Revenue, growth and what moved"},
   {"type": "stats", "title": "Q3 at a glance", "eyebrow": "Numbers", "items": [["$11.6M", "Revenue"], ["+3.8%", "vs Q2"], ["4", "Regions"]], "caption": "All four regions closed their books on Sep 30."},
@@ -11,5 +11,5 @@
   {"type": "cards", "title": "Risks and next steps", "eyebrow": "What's next", "items": [["Alberta renewal", "Still in legal review. May land in Q4."], ["FX swing", "US contracts moved 1.2% with the dollar."], ["Forecast rerun", "Finance reruns it on Friday with the confirmed list."]], "eyebrows": ["Risk", "Risk", "Next step"]},
   {"type": "timeline", "title": "Close the year", "eyebrow": "Plan", "items": [["Oct 10", "Confirm renewals", "Finance checks the Ontario list."], ["Oct 17", "Rerun forecast", "With the confirmed renewals."], ["Nov 1", "Q4 targets", "Set by region with sales leads."]]},
   {"type": "quote", "title": "Customer voice", "text": "Renewing was the easiest call we made this year.", "attribution": "Operations lead, Ontario client"},
-  {"type": "closing", "title": "Questions?", "subtitle": "The full report is in the Finance workspace", "contact": ["Finance reporting agent · Northwind"]}
+  {"type": "closing", "title": "Questions?", "subtitle": "The full report is in the Finance workspace", "contact": ["Finance reporting agent · {brand}"]}
 ]
