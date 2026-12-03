@@ -8,12 +8,14 @@ Brand-themed Adaptive Card components and complete reply examples for agents tha
 | Copilot Studio agent | Message, Question or Ask with Adaptive Card node | Everything. Topics read `actionId` from submit data |
 | Declarative agent with an API plugin | `response_semantics.static_template`, filled with `${}` expressions | One column, `Action.OpenUrl` only, image and link domains in `validDomains` |
 
+**Works on its own.** Download just this folder: it has everything it needs (Node 18+), including an example brand in `examples/northwind.brand.json`. To make a `brand.json` for your own brand, use the BrandOS app tools in `apps/` or write one by hand from the example.
+
 ## Build a brand
 
 ```
 cd adaptive-cards
 npm install
-node build.mjs --brand ../apps/brand/examples/northwind.brand.json
+node build.mjs --brand examples/northwind.brand.json
 ```
 
 Options:

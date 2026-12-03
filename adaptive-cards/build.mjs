@@ -10,7 +10,7 @@ import { buildCards } from "./src/cards.mjs"
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const args = process.argv.slice(2)
 const opt = (name, fallback) => { const i = args.indexOf("--" + name); return i >= 0 ? args[i + 1] : fallback }
-const brandPath = path.resolve(opt("brand", path.join(HERE, "../apps/brand/examples/northwind.brand.json")))
+const brandPath = path.resolve(opt("brand", path.join(HERE, "examples/northwind.brand.json")))
 const brand = JSON.parse(fs.readFileSync(brandPath, "utf8"))
 const slug = brand.slug || brand.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")
 const outDir = path.resolve(opt("out", path.join(HERE, "examples", slug)))

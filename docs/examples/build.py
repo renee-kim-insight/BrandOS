@@ -6,7 +6,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 from brandos_docs import BrandDocument, load_brand  # noqa: E402
 
-brand = load_brand(HERE.parent.parent / "apps/brand/examples/northwind.brand.json")
+brand = load_brand(HERE / "northwind.brand.json")
 out = HERE / "northwind"
 
 report = BrandDocument(brand, "Q3 revenue by region", "Finance reporting agent", meta="Northwind · Data as of Sep 30, 2026")

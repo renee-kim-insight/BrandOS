@@ -2,6 +2,8 @@
 
 Brand-themed Word documents for agents. An agent writes Markdown as usual; `brandos_docs` turns it into a `.docx` in the brand, from the same `brand.json` that `apps/` and `adaptive-cards/` use.
 
+**Works on its own.** Download just this folder: it has everything it needs (Python 3.10+), including an example brand in `examples/northwind.brand.json`. To make a `brand.json` for your own brand, use the BrandOS app tools in `apps/` or write one by hand from the example.
+
 ![Northwind example report, proposal and memo](examples/northwind/preview.png)
 
 ## Install

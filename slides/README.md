@@ -2,6 +2,8 @@
 
 Brand-themed PowerPoint decks for agents. An agent writes a short outline (JSON or Markdown); `brandos_slides` turns it into a 16:9 `.pptx` in the brand, from the same `brand.json` that `apps/`, `adaptive-cards/` and `docs/` use.
 
+**Works on its own.** Download just this folder: it has everything it needs (Python 3.10+), including an example brand in `examples/northwind.brand.json`. To make a `brand.json` for your own brand, use the BrandOS app tools in `apps/` or write one by hand from the example.
+
 ![Northwind example deck](examples/northwind/preview.png)
 
 ## Install
