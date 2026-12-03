@@ -50,7 +50,7 @@ deck.save("q3.pptx")
 | Stats | `stats(title, [(value, label)], caption)` | Two to four headline numbers, each in its own box |
 | Big number | `big_number(value, label, detail, background)` | The one figure to remember, on the dark glow |
 | Rings | `rings(title, [(0 to 1, label, detail)])` | Shares of a whole, as native doughnut charts |
-| Timeline | `timeline(title, [(when, what, detail)])` | A plan or history, up to five steps |
+| Timeline | `timeline(title, [(when, what, detail)], current)` | A plan or history, up to five steps; `current` marks the step in progress |
 | Table | `table(title, headers, rows, numeric, caption)` | Up to seven rows |
 | Chart | `chart(title, categories, {series: values}, kind, number_format, lead, points)` | Native, editable column, bar or line charts, optionally with words on the left |
 | Gallery | `gallery(title, images, alts, caption)` | Three to six photos |

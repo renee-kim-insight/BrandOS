@@ -860,25 +860,53 @@ class BrandDeck:
             self._enter(s, card, track, arc, pct, tx)
         return self._done(s)
 
-    def timeline(self, title: str, items: list[tuple[str, str, str]], kicker: str | None = None, background: str = "white"):
-        """A plan or a history: (when, what, detail), left to right on one line, up to five."""
+    def timeline(self, title: str, items: list[tuple[str, str, str]], kicker: str | None = None, background: str = "white",
+                 current: int | None = None):
+        """A plan or a history: (when, what, detail), left to right, up to five. current (0 based) marks where
+        things stand: the line fills up to it, its panel is filled with the brand colour and marked Now, and
+        later steps go quieter. Without current, every step is shown the same."""
         b = self.brand
         s, t = self._slide(title, background)
         strong, muted, acc = self._on(s._dark)
-        self._heading(s, t, kicker)
+        self._heading(s, t)
         items = items[:5]
         n = len(items)
-        cw = int(CW / n)
-        ly = TOP + Inches(1.5)
-        line = self._rule(s, X, ly, X + CW, ly, mix(WHITE, b.ink, 0.5) if s._dark else b.line, 1.5)
-        self._enter(s, line)
+        cw = int((CW - GUT * (n - 1)) / n)
+        ly = TOP + Inches(0.75)
+        d = Inches(0.26)
+        track = mix(WHITE, b.ink, 0.6) if s._dark else mix(b.line, WHITE, 0.2)
+        fill = WHITE if s._dark else b.deep[0]
+        line = self._rule(s, X + d // 2, ly, X + CW - d // 2, ly, track, 2)
+        done = None
+        if current is not None and current > 0:
+            done = self._rule(s, X + d // 2, ly, X + min(current, n - 1) * (cw + GUT) + d // 2, ly, fill, 3)
+        self._enter(s, line, done)
+        py = ly + Inches(0.5)
         for i, (when, head, detail) in enumerate(items):
-            x = X + i * cw
-            wl = self._text(s, x, ly - Inches(1.15), cw - GUT, Inches(0.8), [(when, {"size": 32, "weight": "bold", "colour": acc, "after": 0})], anchor=MSO_ANCHOR.BOTTOM)
-            dot = self._dot(s, x + Inches(0.12), ly, Inches(0.24), WHITE if s._dark else b.deep[i % 3])
-            tx = self._text(s, x, ly + Inches(0.45), cw - GUT, BOTTOM - ly - Inches(0.45),
-                            [(head, {"size": 23, "weight": "semibold", "colour": strong, "after": 6}), (detail, {"size": 17, "colour": muted, "after": 0, "line": 1.2})])
-            self._enter(s, wl, dot, tx)
+            x = X + i * (cw + GUT)
+            past = current is None or i <= current
+            now = current == i
+            wl = self._text(s, x, TOP, cw, Inches(0.45), [(when, {"size": 17, "weight": "semibold", "colour": acc if past else muted, "after": 0})])
+            if now:
+                halo = self._box(s, x - Inches(0.08), ly - d // 2 - Inches(0.08), d + Inches(0.16), d + Inches(0.16), fill, alpha=22, shape=MSO_SHAPE.OVAL)
+            else:
+                halo = None
+            dot = self._box(s, x, ly - d // 2, d, d, fill if past else (WHITE if not s._dark else self._fill_of(background)),
+                            line=None if past else track, shape=MSO_SHAPE.OVAL)
+            if not past:
+                dot.line.width = Pt(2)
+            if now:
+                panel = self._box(s, x, py, cw, BOTTOM - py, b.deep[0] if not s._dark else WHITE)
+                on_s, on_m = (WHITE, mix(WHITE, b.deep[0], 0.2)) if not s._dark else (b.ink, b.muted)
+                tag = self._text(s, x + PAD, py + PAD, cw - 2 * PAD, Inches(0.35), [("Now", {"size": 14, "weight": "semibold", "colour": on_m, "after": 0})])
+            else:
+                panel = self._panel(s, x, py, cw, BOTTOM - py)
+                on_s, on_m = (strong, muted) if past else (muted, muted)
+                tag = None
+            tx = self._text(s, x + PAD, py + PAD + (Inches(0.45) if now else 0), cw - 2 * PAD, BOTTOM - py - 2 * PAD,
+                            [(head, {"size": 22, "weight": "bold" if now else "semibold", "colour": on_s, "after": 8}),
+                             (detail, {"size": 16, "colour": on_m, "after": 0, "line": 1.2})])
+            self._enter(s, wl, halo, dot, panel, tag, tx)
         return self._done(s)
 
     def table(self, title: str, headers: list[str], rows: list[list], numeric: list[int] | None = None,
