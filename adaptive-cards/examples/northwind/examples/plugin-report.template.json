@@ -27,13 +27,13 @@
           "items": [
             {
               "type": "Image",
-              "url": "https://YOUR-CDN/brandos/insight-logo-light.png",
+              "url": "https://YOUR-CDN/brandos/logo-light.png",
               "altText": "Northwind",
               "width": "32px",
               "themedUrls": [
                 {
                   "theme": "Dark",
-                  "url": "https://YOUR-CDN/brandos/insight-logo-dark.png"
+                  "url": "https://YOUR-CDN/brandos/logo-dark.png"
                 }
               ]
             }

@@ -27,7 +27,7 @@
               "items": [
                 {
                   "type": "Image",
-                  "url": "https://YOUR-CDN/brandos/insight-logo-dark.png",
+                  "url": "https://YOUR-CDN/brandos/logo-dark.png",
                   "altText": "Northwind",
                   "width": "32px"
                 }

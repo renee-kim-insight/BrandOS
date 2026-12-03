@@ -7,8 +7,8 @@ export function buildCards() {
     track: "https://YOUR-CDN/brandos/progress-track.png",
     banner: "https://YOUR-CDN/brandos/bg-gradient.png",
     bg: Object.fromEntries(["gradient", "primary", "secondary", "accent", "blend", "mesh", "night"].map((k) => [k, `https://YOUR-CDN/brandos/bg-${k}.png`])),
-    logo: "https://YOUR-CDN/brandos/insight-logo-light.png",
-    logoDark: "https://YOUR-CDN/brandos/insight-logo-dark.png",
+    logo: "https://YOUR-CDN/brandos/logo-light.png",
+    logoDark: "https://YOUR-CDN/brandos/logo-dark.png",
   };
 
   // ---------- building blocks ----------
