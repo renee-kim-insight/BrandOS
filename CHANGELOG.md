@@ -4,7 +4,7 @@ BrandOS uses semantic versioning: patch (1.0.x) for fixes and rule changes, mino
 
 ## 1.7.0
 
-BrandOS now covers more than apps. The repository has one folder per output.
+BrandOS now covers more than apps. The repository has one folder per output, all themed from the same `brand.json`.
 
 ### Changed
 
@@ -13,8 +13,9 @@ BrandOS now covers more than apps. The repository has one folder per output.
 ### Added
 
 - **`adaptive-cards/`**: brand-themed Adaptive Card components and complete replies for Foundry agents, Copilot Studio agents and declarative agents with API plugins, in Teams and Microsoft 365 Copilot. `node build.mjs --brand <brand.json>` builds a gallery previewed in Teams light and dark, plus the card JSON, text fallbacks and a plugin template. Includes brand surfaces (colour bands, colour stat tiles, header on colour, seven backgrounds), a five-level text hierarchy, status and lead lines, and host support for every component.
-- **`slides/` and `docs/`**: placeholders for what comes next.
-- The Check workflow builds the Adaptive Cards example and fails if it is out of date.
+- **`docs/`**: `brandos_docs`, a Python library and command that turns an agent's Markdown into a brand-themed Word document: a cover band, real heading styles, branded tables, callouts, key facts, stat tiles, headers, footers and page numbers. Example report and memo for Northwind.
+- **`slides/`**: `brandos_slides`, a Python library and command that turns a JSON or Markdown outline into a 16:9 brand-themed PowerPoint deck: title, section, bullets, two columns, stats, table, native chart, quote, image and closing slides, with speaker notes. Brand colours and fonts are also written into the theme. Example decks for Northwind.
+- The Check workflow builds the Adaptive Cards example and fails if it is out of date, builds the docs and slides examples, and checks that their shared `brand.py` copies match.
 
 ## 1.6.0
 

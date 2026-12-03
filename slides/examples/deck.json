@@ -1,0 +1,11 @@
+[
+  {"type": "title", "title": "Q3 revenue review", "subtitle": "Finance reporting agent", "meta": "Northwind · October 2026"},
+  {"type": "section", "title": "Where we landed", "subtitle": "Revenue, growth and what moved"},
+  {"type": "stats", "title": "Q3 at a glance", "items": [["$11.6M", "Revenue"], ["+3.8%", "vs Q2"], ["4", "Regions"]], "caption": "All four regions closed their books on Sep 30."},
+  {"type": "bullets", "title": "What changed", "lead": "Ontario carried the quarter.", "points": ["Ontario renewals closed two weeks early", "Alberta lost one mid-size account", "Pricing held across all regions"], "notes": "Mention that one Alberta renewal is still in legal review."},
+  {"type": "table", "title": "Revenue by region", "headers": ["Region", "Revenue", "vs Q2"], "rows": [["Ontario", "$4.2M", "+6.1%"], ["Quebec", "$2.9M", "+2.4%"], ["Alberta", "$1.8M", "−0.7%"], ["BC", "$2.7M", "+4.0%"]], "numeric": [1, 2]},
+  {"type": "chart", "title": "Revenue by region, Q2 and Q3", "categories": ["Ontario", "Quebec", "Alberta", "BC"], "series": {"Q2": [3.96, 2.83, 1.81, 2.6], "Q3": [4.2, 2.9, 1.8, 2.7]}, "number_format": "$0.0\"M\""},
+  {"type": "two_column", "title": "Risks and next steps", "left": ["Risks", ["Alberta renewal in legal review", "FX swing on US contracts"]], "right": ["Next steps", ["Confirm the renewal list with Finance", "Rerun the forecast on Friday"]]},
+  {"type": "quote", "title": "Customer voice", "text": "Renewing was the easiest call we made this year.", "attribution": "Operations lead, Ontario client"},
+  {"type": "closing", "title": "Questions?", "subtitle": "The full report is in the Finance workspace"}
+]
