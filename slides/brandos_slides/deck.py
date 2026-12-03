@@ -490,7 +490,7 @@ class BrandDeck:
     # =====================================================================
     # Openers and dividers
     # =====================================================================
-    def title(self, title: str, subtitle: str = "", meta: str = "", background: str = "white", image=None, alt: str = ""):
+    def title(self, title: str, subtitle: str = "", meta: str = "", background: str = "aura", image=None, alt: str = ""):
         """The opening slide. A kicker, a large Bold title and a meta line on the left; with an image (or
         image=True for a placeholder), the photo fills the right side."""
         s, t = self._slide(title, background)
@@ -769,7 +769,7 @@ class BrandDeck:
             self._enter(s, self._text(s, X, TOP + h + Inches(0.35), Inches(9), Inches(0.8), [(caption, {"size": 16, "colour": muted})]))
         return self._done(s)
 
-    def big_number(self, value: str, label: str, detail: str = "", background: str = "ink", title: str | None = None):
+    def big_number(self, value: str, label: str, detail: str = "", background: str = "glow", title: str | None = None):
         """One number that carries the slide: the value very large in Bold, a Demi Bold label, one line."""
         s, t = self._slide(title or f"{value} {label}", background)
         strong, muted, acc = self._on(s._dark)
@@ -798,41 +798,42 @@ class BrandDeck:
         return self._done(s)
 
     def rings(self, title: str, items: list[tuple[float, str, str]], kicker: str | None = None, background: str = "white"):
-        """Two to four shares of a whole as rings: (value from 0 to 1, label, detail). Native, editable
-        doughnut charts in the deep brand colours."""
+        """Two to four shares of a whole as rings: (value from 0 to 1, label, detail). Drawn as shapes (a
+        track and an arc in the deep brand colours), so they look the same in every viewer."""
         b = self.brand
         s, t = self._slide(title, background)
         strong, muted, acc = self._on(s._dark)
         self._heading(s, t, kicker)
         items = items[:4]
         cw = int((CW - GUT * (len(items) - 1)) / len(items))
-        d = Inches(2.3)
+        d = Inches(2.2)
+        thick = 0.13  # ring thickness, as a share of the diameter
         for i, (v, label, detail) in enumerate(items):
+            v = max(0.0, min(1.0, v))
             x = X + i * (cw + GUT)
             card = self._panel(s, x, TOP, cw, BOTTOM - TOP)
-            data = CategoryChartData()
-            data.categories = ["value", "rest"]
-            data.add_series(label, (v, 1 - v))
-            cx = x + (cw - d) // 2
-            gf = s.shapes.add_chart(XL_CHART_TYPE.DOUGHNUT, cx, TOP + PAD, d, d, data)
-            ch = gf.chart
-            ch.has_title = False
-            ch.has_legend = False
-            hole = ch.plots[0]._element.find(qn("c:holeSize"))
-            if hole is None:
-                hole = etree.SubElement(ch.plots[0]._element, qn("c:holeSize"))
-            hole.set("val", "80")
-            pts = ch.plots[0].series[0].points
-            for k, colour in ((0, b.deep[i % 3]), (1, mix(b.primary, WHITE, 0.88))):
-                pts[k].format.fill.solid()
-                pts[k].format.fill.fore_color.rgb = _rgb(colour)
-                pts[k].format.line.fill.background()
-            self._alt(gf, f"{label}: {round(v * 100)}%")
-            pct = self._text(s, cx, TOP + PAD, d, d, [(f"{round(v * 100)}%", {"size": 34, "weight": "bold", "colour": strong, "align": PP_ALIGN.CENTER, "after": 0})], anchor=MSO_ANCHOR.MIDDLE)
-            tx = self._text(s, x + PAD, TOP + PAD + d + Inches(0.3), cw - 2 * PAD, Inches(1.4),
+            cx, cy = x + (cw - d) // 2, TOP + PAD + Inches(0.1)
+            track = self._box(s, cx, cy, d, d, WHITE if s._dark else mix(b.primary, WHITE, 0.88), alpha=16 if s._dark else None, shape=MSO_SHAPE.DONUT)
+            track.adjustments[0] = thick
+            arc = None
+            if v > 0:
+                colour = WHITE if s._dark else b.deep[i % 3]
+                if v >= 0.999:
+                    arc = self._box(s, cx, cy, d, d, colour, shape=MSO_SHAPE.DONUT)
+                    arc.adjustments[0] = thick
+                else:
+                    arc = self._box(s, cx, cy, d, d, colour, shape=MSO_SHAPE.BLOCK_ARC)
+                    start = 270.0
+                    end = (start + v * 360) % 360
+                    arc.adjustments[0] = start * 0.6   # angles are stored in 60000ths of a degree
+                    arc.adjustments[1] = end * 0.6
+                    arc.adjustments[2] = thick
+                self._alt(arc, f"{label}: {round(v * 100)}%")
+            pct = self._text(s, cx, cy, d, d, [(f"{round(v * 100)}%", {"size": 30, "weight": "bold", "colour": strong, "align": PP_ALIGN.CENTER, "after": 0})], anchor=MSO_ANCHOR.MIDDLE)
+            tx = self._text(s, x + PAD, cy + d + Inches(0.35), cw - 2 * PAD, Inches(1.3),
                             [(label, {"size": 19, "weight": "semibold", "colour": strong, "align": PP_ALIGN.CENTER, "after": 4}),
                              (detail, {"size": 15, "colour": muted, "align": PP_ALIGN.CENTER, "after": 0})])
-            self._enter(s, card, gf, pct, tx)
+            self._enter(s, card, track, arc, pct, tx)
         return self._done(s)
 
     def timeline(self, title: str, items: list[tuple[str, str, str]], kicker: str | None = None, background: str = "white"):
@@ -1086,7 +1087,7 @@ class BrandDeck:
         self._enter(s, q)
         return self._done(s)
 
-    def closing(self, title: str = "Thank you", subtitle: str = "", background: str = "primary",
+    def closing(self, title: str = "Thank you", subtitle: str = "", background: str = "glow",
                 contact: list[str] | None = None, image=None, alt: str = ""):
         """The last slide: a large Bold title, one line, and how to reach the people behind the deck."""
         s, t = self._slide(title, background)
