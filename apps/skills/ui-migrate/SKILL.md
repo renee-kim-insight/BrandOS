@@ -131,7 +131,7 @@ Every app uses the same measurements, set once in `brandos-ui.css`. Pages change
 | `--page-gutter` | 16 to 32px | Left and right page margin: slim, but never tighter than the card corners |
 | `--measure` | 72ch | Longest line of running text (leads, descriptions, prose) |
 | `--page-top` | 48px | Nav bar to page title |
-| `--section-gap` | 64px | Between sections (`bos-page` sets it) |
+| `--section-gap` | 64px, or 48px with `data-density="content"` | Between sections, and the only space between them (`bos-page` sets it). 64px for landing and welcome pages; 48px for dashboards, lists and resource pages |
 | `--block-gap` | 24px | Section title to its content, and between cards |
 | `--pad-card` / `--pad-tile` / `--pad-row` | 24px / 24px / 16px 20px | Inside surfaces, tiles and glass panels, rows and queue items |
 | `--radius-control` / `--radius-card` / `--radius-row` / `--radius-inner` | pill / 24px / 18px / 14px | Buttons and inputs, cards and tables, rows, anything inside a card |
@@ -152,7 +152,7 @@ Ask: what is the first thing a person does on this page? Then pick the pattern t
 
 | The page is for | Pattern | Looks like | Avoid |
 |---|---|---|---|
-| Acting on what needs attention (a work queue, "up next", approvals) | `bos-hero-compact` then `bos-queue` | Greeting or title in `bos-h1`, one line saying how many things need them, then the queue full width with the first item solid | A giant greeting beside the queue with empty space; a stat strip |
+| Acting on what needs attention (a work queue, "up next", approvals) | `bos-hero-compact` then `bos-queue` | Greeting or title in `bos-h1`, one line saying how many things need them, then the queue full width with the first item solid | A giant greeting beside the queue with empty space; a row of stat boxes |
 | Seeing how things stand (metrics, an estate, a portfolio) | `bos-hero-overview` then `bos-stats` | Title and one-sentence summary left, the page's actions right, then 3 to 5 numbers that change what someone does | Numbers that are just counts of static things |
 | Finding something (a library, a knowledge base, a directory) | `bos-hero-search` | Centred title and lead, a wide `bos-search-xl`, ways in as `bos-suggestions` (stages, categories, recent searches) | Putting the search in a side card; stats about how much content exists |
 | Asking an assistant | `bos-hero-chat` | Centred greeting, a full-width `bos-composer`, suggested prompts as `bos-suggestions` that wrap to show the whole question | Side-by-side greeting and composer; truncated suggestions; counts of assistants or prompts |
@@ -273,7 +273,7 @@ Use these when a page part matches. They are the most common improvements, not a
 - One primary button per view. Everything else is secondary, outline, ghost or glass.
 - Colour budget: about 90% neutrals (the brand's greys and text colours), brand colour for the few things that need attention: the one primary button, the active nav item, the focus ring, and the user's own status (current level, main progress). Progress bars, secondary buttons, links, icons, tags and chips stay neutral. The backdrop and shell are neutral with only faint brand colour. Squint test: on any page the eye should land on one coloured thing first.
 - Solid for what matters, glass for the rest. In each section, the single most important thing (the next step, the user's level, a key form) is a solid `bos-surface` with a soft shadow. Secondary items next to it (lists of rows, the nav, floating controls, secondary buttons) are glass and turn solid when hovered if they are clickable. Repeating cards in a grid are outlined `bos-tile`s. Dense app screens with many panels can use the frost tiers instead. Floating menus and dialogs are the most opaque surfaces so text behind never shows through. Text must pass contrast on every surface.
-- Choose the top of each page by what it is for (see "Choosing the top of a page"). Do not give every home page the same hero, and do not add a stat strip, a side card or a band just because another page has one.
+- Choose the top of each page by what it is for (see "Choosing the top of a page"). Do not give every home page the same hero, and do not add stat boxes, a side card or a band just because another page has one.
 - Type: one font family. Headings use `--font-heading`, which is the body font at a heavier weight. A brand only gets a separate heading font when its brand.json sets `typography.headings` to `"display"`. Never set font-family by hand.
 - Brand colour in small doses beyond the colour budget: one `bos-band` per page for the closing call to action, and charms for badges, avatars and icon frames. No other gradients.
 - Hover only on things you can click: buttons, links, nav and menu items, and cards that are links as a whole. Static cards and rows get no hover lift, shadow, colour change or pointer cursor. A card that is clickable as a whole must be a real link or button so it works with the keyboard.
@@ -304,7 +304,7 @@ Use these when a page part matches. They are the most common improvements, not a
 - Built in: one visible focus ring, text contrast checked per brand, less motion and less transparency when the person's device asks for it, 44px touch targets, and outcome colours that never carry meaning alone.
 - `<html>` needs `class="style-glass"` (the installer adds it). Without it, component states such as a checked box fall back to unstyled.
 - You still do: a label for every field (`<label for>` or `aria-label`), a name for every icon-only button, `tabindex="0"` and a label on anything that scrolls on its own, and a different icon for each notice tone so success and error differ by more than colour.
-- A title sits 32px above its content inside `bos-page`; sections sit 64px apart. Do not add margins to change this.
+- A title sits 32px above its content inside `bos-page`; sections sit exactly `--section-gap` apart (64px, or 48px on content pages); stats that follow a title or hero sit one block gap (24px) below it. Inside `bos-page`, sections, bands and stats drop their own margins, so never add margins to a section, band or stats block to change this. If a gap looks doubled, look for a hand-set margin.
 - A page title says what the page holds. The primary action sits in the page header, once, not in the nav bar as well.
 
 ## Framework notes

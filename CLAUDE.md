@@ -2,4 +2,5 @@ BrandOS has one folder per output. Work inside the folder for the task and read 
 
 - Apps: read apps/AGENTS.md.
 - Adaptive Cards for agents: read adaptive-cards/README.md.
-- slides/ and docs/ are placeholders for now.
+- Word documents: read docs/README.md.
+- PowerPoint decks: read slides/README.md.

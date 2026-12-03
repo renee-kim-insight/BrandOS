@@ -350,7 +350,7 @@ const PARTS = [
   ["Glass nav", "Sticky, floats over the page. Content blurs through it."],
   ["Hero", "Display heading, a lead line, one primary and one glass button."],
   ["Featured surface", "Solid, with a soft shadow. The single most important thing."],
-  ["Stat strip", "Big numbers, medium weight, divided by hairlines."],
+  ["Stat boxes", "Big numbers, medium weight, each in its own box."],
   ["Featured + glass rows", "One solid item beside secondary items in glass."],
   ["Tiles", "Repeating cards. Outlined glass, solid on hover."],
   ["Table", "Ranked or tabular data. The user's own row is tinted."],
@@ -780,7 +780,7 @@ function Patterns() {
           </div>
         </Specimen>
 
-        <Specimen label="bos-stats" note="Big numbers in medium weight, with hairline dividers." className="gd-span-2">
+        <Specimen label="bos-stats" note="Big numbers in medium weight, each in its own box." className="gd-span-2">
           <div className="bos-stats" style={{ marginTop: 0 }}>
             <div>
               <div className="bos-stat">32</div>
@@ -848,7 +848,7 @@ const HEROES: { id: string; name: string; cls: string; when: string; avoid: stri
     name: "Work queue",
     cls: "bos-hero-compact + bos-queue",
     when: "The page is for acting on what needs attention: tasks, approvals, what's up next.",
-    avoid: "A giant greeting beside the queue with empty space, or a stat strip.",
+    avoid: "A giant greeting beside the queue with empty space, or a row of stat boxes.",
     demo: (
       <>
         <div className="bos-hero-compact" style={{ paddingTop: 8 }}>
@@ -1279,7 +1279,7 @@ function Heroes() {
           ["--page-max", "1680px", "Width of every page and the nav bar"],
           ["--page-gutter", "12 to 24px", "Left and right page margin, kept slim"],
           ["--page-top", "48px", "Nav bar to the page title"],
-          ["--section-gap", "64px", "Between sections"],
+          ["--section-gap", "64px or 48px", "Between sections, and nothing else adds to it. 48px with data-density=\"content\""],
           ["--block-gap", "24px", "Section title to content, and between cards"],
           ["--pad-card", "28px", "Inside solid surfaces"],
           ["--pad-tile", "24px", "Inside tiles and glass panels"],
@@ -1295,6 +1295,48 @@ function Heroes() {
             <span>{d}</span>
           </div>
         ))}
+      </div>
+
+      <h4 className="bos-h3 gd-sub-sm">Page rhythm: the section gap is the only gap</h4>
+      <p className="bos-lead gd-intro" style={{ marginBottom: 20 }}>
+        Inside <code>bos-page</code>, sections, bands and stats drop their own margins, so every section is exactly <code>--section-gap</code> apart. Stats that follow a title or hero sit one block gap below it. Use 64px for landing pages and <code>data-density="content"</code> (48px) for dashboards, lists and resource pages.
+      </p>
+      <div className="gd-browser">
+        <div className="gd-browser-bar" aria-hidden="true"><span /><span /><span /></div>
+        <div className="gd-browser-page">
+          <div className="gd-browser-glow" aria-hidden="true" />
+          <div className="bos-page" data-density="content" data-rhythm-demo style={{ paddingTop: 36, paddingInline: "var(--page-gutter)" }}>
+            <div className="bos-hero-overview">
+              <div>
+                <h3 className="bos-h1">Agent store</h3>
+                <p className="bos-lead">Find an agent, see who built it, and share your own.</p>
+              </div>
+            </div>
+            <div className="bos-stats">
+              <div><div className="bos-figure-value" style={{ fontSize: 32 }}>42</div><small>Agents live</small></div>
+              <div><div className="bos-figure-value" style={{ fontSize: 32 }}>1,280</div><small>People using them</small></div>
+              <div><div className="bos-figure-value" style={{ fontSize: 32 }}>9</div><small>Teams building</small></div>
+            </div>
+            <section className="bos-section">
+              <h3 className="bos-section-title">Popular this month</h3>
+              <div className="bos-grid-3">
+                <div className="bos-tile"><strong>Proposal writer</strong><p>Drafts a first proposal from a call summary.</p></div>
+                <div className="bos-tile"><strong>Contract checker</strong><p>Flags clauses that differ from the standard terms.</p></div>
+                <div className="bos-tile"><strong>Meeting recap</strong><p>Turns a Teams call into actions and owners.</p></div>
+              </div>
+            </section>
+            <section className="bos-section">
+              <h3 className="bos-section-title">New this week</h3>
+              <div className="bos-rows">
+                <a className="bos-row" href="#layout"><span>Licence finder</span><span className="bos-row-chevron" aria-hidden="true">→</span></a>
+              </div>
+            </section>
+            <div className="bos-band">
+              <div><h3 className="bos-h2">Built an agent?</h3><p>Share it with the store in five minutes.</p></div>
+              <button type="button" className="bos-btn-glass">Share an agent</button>
+            </div>
+          </div>
+        </div>
       </div>
     </Section>
   )

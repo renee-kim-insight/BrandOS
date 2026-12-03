@@ -155,8 +155,12 @@
   padding-bottom: var(--section-gap);
 }
 .bos-page > * { margin-block: 0; min-width: 0; }
+/* Content-heavy pages (dashboards, lists, resource pages) use a tighter rhythm; landing pages keep 64px. */
+.bos-page[data-density="content"] { --section-gap: 48px; }
 /* A title belongs to what follows it: half a section gap, not a whole one. */
 .bos-page > .bos-page-header + * { margin-top: calc(var(--space-6) - var(--section-gap)); }
+/* The page gap is the only space between sections: see "Page rhythm" near the end of this file, which
+   zeroes the margins BrandOS components carry when they stand on their own. */
 :where(.bos-page > section:not([class*="bos-"])),
 .bos-stack {
   display: flex;
@@ -945,7 +949,7 @@ a.bos-brand:hover { opacity: 0.75; }
 
 /* ==========================================================================
    Editorial layout (1.2.0)
-   A page reads as: glass nav, a hero with a big heading, a stat strip, then sections. Each section
+   A page reads as: glass nav, a hero with a big heading, stat boxes, then sections. Each section
    has one solid featured surface (the most important thing) and secondary items in glass.
    Brand colour appears as one gradient band per page and in small charm shapes.
    ========================================================================== */
@@ -1069,19 +1073,22 @@ button.bos-tile:hover {
   gap: var(--space-3);
 }
 
-/* ---------- Stat strip ---------- */
-/* Dividers are drawn on each item's left and top edge and clipped at the strip's edge, so any number
-   of stats wraps cleanly at any width. */
+/* ---------- Stat boxes ---------- */
+/* Each number sits in its own box, side by side, wrapping cleanly at any width. Never a strip of
+   numbers divided by hairlines. */
 .bos-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-4);
   margin-top: var(--space-8);
-  border-block: 1px solid var(--border);
-  overflow: hidden;
 }
 .bos-stats > * {
-  padding: var(--space-5);
-  box-shadow: -1px 0 0 var(--border), 0 -1px 0 var(--border);
+  padding: var(--pad-tile);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--frost-medium);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 /* Inside a page or a stack the gap already separates it; a margin on top would double the space. */
 :is(.bos-page, .bos-stack, .bos-main, .bos-bento) > .bos-stats { margin-top: 0; }
@@ -2599,6 +2606,22 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
 .bos-person .bos-chip-meta { align-self: center; }
 
 /* ==========================================================================
+   Page rhythm (1.9.0): inside .bos-page, --section-gap is the only space between sections.
+   Sections, bands, stats and page headers carry their own margins for use outside a page; here those
+   would stack on top of the page gap (a section after a section was 112px away, stats after a hero
+   128px). Kept at the end so it wins over each component's own margin.
+   ========================================================================== */
+.bos-page > :is(.bos-section, .bos-band, .bos-stats, .bos-page-header, .bos-panel, .bos-surface, .bos-bento,
+  .bos-grid-2, .bos-grid-3, .bos-rows, .bos-table-wrap, .bos-feature, .bos-hero, .bos-hero-grid) {
+  margin-block: 0;
+}
+.bos-page > .bos-page-header { padding-top: 0; }
+/* Stats that follow a page title or hero belong to it: one block gap below, not a section gap. */
+.bos-page > :is(.bos-page-header, .bos-hero, .bos-hero-compact, .bos-hero-overview, .bos-hero-split, .bos-record-header) + .bos-stats {
+  margin-top: calc(var(--block-gap) - var(--section-gap));
+}
+
+/* ==========================================================================
    Phones (1.5.0): the same design, sized for a small screen.
    Tighter spacing and padding so content gets the width, two stats per row, full-width actions,
    and decorative icons dropped where they would sit alone on a line.
@@ -2615,6 +2638,7 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
     --pad-row: 14px 16px;
     --text-panel: 1.3125rem;
   }
+  .bos-page[data-density="content"] { --section-gap: 40px; }
   .bos-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-6); }
   .bos-stats > * { padding: var(--space-4); }
   .bos-inner { padding: 14px 16px; }
