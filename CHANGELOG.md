@@ -2,6 +2,20 @@
 
 BrandOS uses semantic versioning: patch (1.0.x) for fixes and rule changes, minor (1.x.0) for new features, major (x.0.0) for breaking changes.
 
+## 1.7.0
+
+BrandOS now covers more than apps. The repository has one folder per output.
+
+### Changed
+
+- **New layout.** Everything that was at the top level (the CLI, kits, preview, skills, brand examples and the app guide) moved into `apps/`. Run commands as `node path/to/brandos/apps/cli/brandos.mjs <command>`, and copy the `apps` folder into a project where you used to copy the whole repository. Nothing inside it changed.
+
+### Added
+
+- **`adaptive-cards/`**: brand-themed Adaptive Card components and complete replies for Foundry agents, Copilot Studio agents and declarative agents with API plugins, in Teams and Microsoft 365 Copilot. `node build.mjs --brand <brand.json>` builds a gallery previewed in Teams light and dark, plus the card JSON, text fallbacks and a plugin template. Includes brand surfaces (colour bands, colour stat tiles, header on colour, seven backgrounds), a five-level text hierarchy, status and lead lines, and host support for every component.
+- **`slides/` and `docs/`**: placeholders for what comes next.
+- The Check workflow builds the Adaptive Cards example and fails if it is out of date.
+
 ## 1.6.0
 
 From a full audit of spacing, type, colour, accessibility and tooling (see `AUDIT.md`). Update if you installed 1.5.0 or 1.5.1.

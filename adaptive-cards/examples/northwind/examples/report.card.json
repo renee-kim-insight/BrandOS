@@ -1,0 +1,373 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "msteams": {
+    "width": "Full"
+  },
+  "fallbackText": "**Q3 revenue by region**\n\nFinance reporting agent · Data as of Sep 30\n\n$11.6M\n\nQ3 revenue, up 3.8% on Q2\n\nOntario grew fastest, Alberta dipped slightly.\n\nBy region\n\n| Region | Revenue | vs Q2 |\n\n| Ontario | $4.2M | +6.1% |\n\n| Quebec | $2.9M | +2.4% |\n\n| Alberta | $1.8M | −0.7% |\n\n| BC | $2.7M | +4.0% |\n\nReport: Regional revenue\n\nData date: Sep 30, 2026\n\nSource: Dynamics 365 Finance\n\nFinance reporting agent · Refreshed 8:00 AM",
+  "speak": "Q3 revenue by region. Finance reporting agent. $11.6M. Q3 revenue, up 3.8% on Q2. Ontario grew fastest, Alberta dipped slightly.",
+  "body": [
+    {
+      "type": "Container",
+      "bleed": true,
+      "spacing": "None",
+      "items": [
+        {
+          "type": "Image",
+          "url": "https://YOUR-CDN/brandos/gradient-bar.png",
+          "size": "Stretch",
+          "height": "6px",
+          "altText": ""
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Medium",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Top",
+          "items": [
+            {
+              "type": "Image",
+              "url": "https://YOUR-CDN/brandos/logo-light.png",
+              "altText": "Northwind",
+              "width": "32px",
+              "themedUrls": [
+                {
+                  "theme": "Dark",
+                  "url": "https://YOUR-CDN/brandos/logo-dark.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Q3 revenue by region",
+              "style": "heading",
+              "weight": "Bolder",
+              "size": "Large",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "Finance reporting agent",
+              "isSubtle": true,
+              "size": "Small",
+              "spacing": "None",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "● Data as of Sep 30",
+              "color": "Good",
+              "weight": "Bolder",
+              "size": "Small",
+              "spacing": "Small",
+              "wrap": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Container",
+      "spacing": "Large",
+      "roundedCorners": true,
+      "backgroundImage": {
+        "url": "https://YOUR-CDN/brandos/bg-gradient.png",
+        "fillMode": "Cover"
+      },
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "$11.6M",
+          "wrap": true,
+          "color": "Light",
+          "size": "ExtraLarge",
+          "weight": "Bolder"
+        },
+        {
+          "type": "TextBlock",
+          "text": "Q3 revenue, up 3.8% on Q2",
+          "wrap": true,
+          "color": "Light",
+          "spacing": "None"
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Ontario grew fastest, Alberta dipped slightly.",
+      "wrap": true,
+      "spacing": "Medium"
+    },
+    {
+      "type": "TextBlock",
+      "text": "By region",
+      "wrap": true,
+      "weight": "Bolder",
+      "size": "Default",
+      "spacing": "Large",
+      "style": "heading"
+    },
+    {
+      "type": "Table",
+      "spacing": "Medium",
+      "firstRowAsHeader": true,
+      "showGridLines": true,
+      "gridStyle": "default",
+      "columns": [
+        {
+          "width": 1,
+          "horizontalCellContentAlignment": "Left"
+        },
+        {
+          "width": 1,
+          "horizontalCellContentAlignment": "Right"
+        },
+        {
+          "width": 1,
+          "horizontalCellContentAlignment": "Right"
+        }
+      ],
+      "rows": [
+        {
+          "type": "TableRow",
+          "style": "emphasis",
+          "cells": [
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "Region",
+                  "wrap": true,
+                  "weight": "Bolder"
+                }
+              ]
+            },
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "Revenue",
+                  "wrap": true,
+                  "weight": "Bolder"
+                }
+              ]
+            },
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "vs Q2",
+                  "wrap": true,
+                  "weight": "Bolder"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "TableRow",
+          "cells": [
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "Ontario",
+                  "wrap": true
+                }
+              ]
+            },
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "$4.2M",
+                  "wrap": true
+                }
+              ]
+            },
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "+6.1%",
+                  "wrap": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "TableRow",
+          "cells": [
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "Quebec",
+                  "wrap": true
+                }
+              ]
+            },
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "$2.9M",
+                  "wrap": true
+                }
+              ]
+            },
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "+2.4%",
+                  "wrap": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "TableRow",
+          "cells": [
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "Alberta",
+                  "wrap": true
+                }
+              ]
+            },
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "$1.8M",
+                  "wrap": true
+                }
+              ]
+            },
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "−0.7%",
+                  "wrap": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "TableRow",
+          "cells": [
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "BC",
+                  "wrap": true
+                }
+              ]
+            },
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "$2.7M",
+                  "wrap": true
+                }
+              ]
+            },
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "+4.0%",
+                  "wrap": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "FactSet",
+      "spacing": "Large",
+      "facts": [
+        {
+          "title": "Report",
+          "value": "Regional revenue"
+        },
+        {
+          "title": "Data date",
+          "value": "Sep 30, 2026"
+        },
+        {
+          "title": "Source",
+          "value": "Dynamics 365 Finance"
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Finance reporting agent · Refreshed 8:00 AM",
+      "wrap": true,
+      "isSubtle": true,
+      "size": "Small",
+      "separator": true,
+      "spacing": "Large"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open report",
+      "url": "https://example.com/report",
+      "style": "positive"
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Break down by product",
+      "data": {
+        "msteams": {
+          "type": "messageBack",
+          "text": "break down by product",
+          "displayText": "Break down by product"
+        },
+        "actionId": "break_down_by_product"
+      }
+    }
+  ]
+}

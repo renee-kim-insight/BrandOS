@@ -1,0 +1,71 @@
+{
+  "type": "ColumnSet",
+  "columns": [
+    {
+      "type": "Column",
+      "width": "stretch",
+      "items": [
+        {
+          "type": "Container",
+          "spacing": "None",
+          "roundedCorners": true,
+          "backgroundImage": {
+            "url": "https://YOUR-CDN/brandos/bg-primary.png",
+            "fillMode": "Cover"
+          },
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "412",
+              "wrap": true,
+              "color": "Light",
+              "size": "ExtraLarge",
+              "weight": "Bolder"
+            },
+            {
+              "type": "TextBlock",
+              "text": "Tickets",
+              "wrap": true,
+              "color": "Light",
+              "size": "Small",
+              "spacing": "None"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Column",
+      "width": "stretch",
+      "items": [
+        {
+          "type": "Container",
+          "spacing": "None",
+          "roundedCorners": true,
+          "backgroundImage": {
+            "url": "https://YOUR-CDN/brandos/bg-secondary.png",
+            "fillMode": "Cover"
+          },
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "96%",
+              "wrap": true,
+              "color": "Light",
+              "size": "ExtraLarge",
+              "weight": "Bolder"
+            },
+            {
+              "type": "TextBlock",
+              "text": "Resolved",
+              "wrap": true,
+              "color": "Light",
+              "size": "Small",
+              "spacing": "None"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "type": "ColumnSet",
+    "spacing": "Small",
+    "columns": [
+      {
+        "type": "Column",
+        "width": "20px",
+        "items": [
+          {
+            "type": "TextBlock",
+            "text": "✓",
+            "wrap": true,
+            "color": "Good",
+            "weight": "Bolder",
+            "isSubtle": false
+          }
+        ]
+      },
+      {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+          {
+            "type": "TextBlock",
+            "text": "Read the contract",
+            "wrap": true,
+            "isSubtle": false,
+            "weight": "Default"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "ColumnSet",
+    "spacing": "Small",
+    "columns": [
+      {
+        "type": "Column",
+        "width": "20px",
+        "items": [
+          {
+            "type": "TextBlock",
+            "text": "●",
+            "wrap": true,
+            "color": "Accent",
+            "weight": "Bolder",
+            "isSubtle": false
+          }
+        ]
+      },
+      {
+        "type": "Column",
+        "width": "stretch",
+        "items": [
+          {
+            "type": "TextBlock",
+            "text": "Check the clauses",
+            "wrap": true,
+            "isSubtle": false,
+            "weight": "Bolder"
+          }
+        ]
+      }
+    ]
+  }
+]

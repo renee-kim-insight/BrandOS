@@ -1,0 +1,16 @@
+[
+  {
+    "type": "TextBlock",
+    "text": "Next steps",
+    "wrap": true,
+    "weight": "Bolder",
+    "size": "Default",
+    "spacing": "Large",
+    "style": "heading"
+  },
+  {
+    "type": "TextBlock",
+    "text": "- Confirm the renewal list with Finance\n- Rerun the forecast on Friday\n- Share the [report](https://example.com/report)",
+    "wrap": true
+  }
+]

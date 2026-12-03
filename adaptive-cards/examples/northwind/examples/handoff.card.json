@@ -1,0 +1,135 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "msteams": {
+    "width": "Full"
+  },
+  "fallbackText": "**Passing this to Legal**\n\nContract review agent · With Legal\n\nPriya Shah in Legal Ops will take it from here.\n\nClause 9.1 changes the liability cap, which needs a lawyer's sign off. I sent her the contract and my notes. She usually replies within one business day.\n\nCase: LEG-4471\n\nAssigned to: Priya Shah, Legal Ops\n\nContract review agent · Handed off 9:12 AM",
+  "speak": "Passing this to Legal. Contract review agent. Priya Shah in Legal Ops will take it from here.. Clause 9.1 changes the liability cap, which needs a lawyer's sign off. I sent her the contract and my notes. She usually replies within one business day.",
+  "body": [
+    {
+      "type": "Container",
+      "bleed": true,
+      "spacing": "None",
+      "items": [
+        {
+          "type": "Image",
+          "url": "https://YOUR-CDN/brandos/gradient-bar.png",
+          "size": "Stretch",
+          "height": "6px",
+          "altText": ""
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Medium",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Top",
+          "items": [
+            {
+              "type": "Image",
+              "url": "https://YOUR-CDN/brandos/logo-light.png",
+              "altText": "Northwind",
+              "width": "32px",
+              "themedUrls": [
+                {
+                  "theme": "Dark",
+                  "url": "https://YOUR-CDN/brandos/logo-dark.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Passing this to Legal",
+              "style": "heading",
+              "weight": "Bolder",
+              "size": "Large",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "Contract review agent",
+              "isSubtle": true,
+              "size": "Small",
+              "spacing": "None",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "● With Legal",
+              "color": "Accent",
+              "weight": "Bolder",
+              "size": "Small",
+              "spacing": "Small",
+              "wrap": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Priya Shah in Legal Ops will take it from here.",
+      "wrap": true,
+      "size": "Medium",
+      "weight": "Bolder",
+      "spacing": "Large"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Clause 9.1 changes the liability cap, which needs a lawyer's sign off. I sent her the contract and my notes. She usually replies within one business day.",
+      "wrap": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "FactSet",
+      "spacing": "Large",
+      "facts": [
+        {
+          "title": "Case",
+          "value": "LEG-4471"
+        },
+        {
+          "title": "Assigned to",
+          "value": "Priya Shah, Legal Ops"
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Contract review agent · Handed off 9:12 AM",
+      "wrap": true,
+      "isSubtle": true,
+      "size": "Small",
+      "separator": true,
+      "spacing": "Large"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Open the case",
+      "data": {
+        "msteams": {
+          "type": "messageBack",
+          "text": "open the case",
+          "displayText": "Open the case"
+        },
+        "actionId": "open_the_case"
+      },
+      "style": "positive"
+    }
+  ]
+}

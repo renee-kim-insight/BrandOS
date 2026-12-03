@@ -1,0 +1,154 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "msteams": {
+    "width": "Full"
+  },
+  "fallbackText": "**Travel policy: client dinners**\n\nHR policy agent\n\nUp to $95 per person, including tax and tip.\n\nThis applies when a client attends the dinner.\n\nWhat you need\n\n1. The itemized receipt\n2. The names of everyone who attended\n3. The client and project code\n\nSources\n\n1. [Travel and expense policy, section 4.3](https://example.com/policy)  \n2. [Expense FAQ, updated Nov 2026](https://example.com/faq)\n\nHR policy agent · Answers come from Northwind policy pages only",
+  "speak": "Travel policy: client dinners. HR policy agent. Up to $95 per person, including tax and tip.. This applies when a client attends the dinner.. What you need",
+  "body": [
+    {
+      "type": "Container",
+      "bleed": true,
+      "spacing": "None",
+      "items": [
+        {
+          "type": "Image",
+          "url": "https://YOUR-CDN/brandos/gradient-bar.png",
+          "size": "Stretch",
+          "height": "6px",
+          "altText": ""
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Medium",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Top",
+          "items": [
+            {
+              "type": "Image",
+              "url": "https://YOUR-CDN/brandos/logo-light.png",
+              "altText": "Northwind",
+              "width": "32px",
+              "themedUrls": [
+                {
+                  "theme": "Dark",
+                  "url": "https://YOUR-CDN/brandos/logo-dark.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Travel policy: client dinners",
+              "style": "heading",
+              "weight": "Bolder",
+              "size": "Large",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "HR policy agent",
+              "isSubtle": true,
+              "size": "Small",
+              "spacing": "None",
+              "wrap": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Up to $95 per person, including tax and tip.",
+      "wrap": true,
+      "size": "Medium",
+      "weight": "Bolder",
+      "spacing": "Large"
+    },
+    {
+      "type": "TextBlock",
+      "text": "This applies when a client attends the dinner.",
+      "wrap": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "TextBlock",
+      "text": "What you need",
+      "wrap": true,
+      "weight": "Bolder",
+      "size": "Default",
+      "spacing": "Large",
+      "style": "heading"
+    },
+    {
+      "type": "TextBlock",
+      "text": "1. The itemized receipt\n2. The names of everyone who attended\n3. The client and project code",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Sources",
+      "wrap": true,
+      "weight": "Bolder",
+      "size": "Default",
+      "spacing": "Large",
+      "style": "heading"
+    },
+    {
+      "type": "TextBlock",
+      "text": "1. [Travel and expense policy, section 4.3](https://example.com/policy)  \n2. [Expense FAQ, updated Nov 2026](https://example.com/faq)",
+      "wrap": true,
+      "isSubtle": true,
+      "size": "Small"
+    },
+    {
+      "type": "TextBlock",
+      "text": "HR policy agent · Answers come from Northwind policy pages only",
+      "wrap": true,
+      "isSubtle": true,
+      "size": "Small",
+      "separator": true,
+      "spacing": "Large"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Start an expense",
+      "data": {
+        "msteams": {
+          "type": "messageBack",
+          "text": "start an expense",
+          "displayText": "Start an expense"
+        },
+        "actionId": "start_an_expense"
+      },
+      "style": "positive"
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Ask a follow up",
+      "data": {
+        "msteams": {
+          "type": "messageBack",
+          "text": "ask a follow up",
+          "displayText": "Ask a follow up"
+        },
+        "actionId": "ask_a_follow_up"
+      }
+    }
+  ]
+}

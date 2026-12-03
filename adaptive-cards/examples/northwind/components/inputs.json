@@ -1,0 +1,8 @@
+{
+  "type": "Input.Text",
+  "id": "project",
+  "label": "Project code",
+  "isRequired": true,
+  "errorMessage": "Enter the project code, for example ATL-104.",
+  "placeholder": "ATL-104"
+}

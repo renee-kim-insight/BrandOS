@@ -1,6 +1,6 @@
 name: Check
 
-# Runs on every push to main, and by hand. It answers four questions:
+# Runs on every push to main, and by hand. The apps job answers four questions:
 # do the example brands still produce a passing theme, does the kit typecheck,
 # is the plain CSS kit up to date with the React kit, and does the guide build.
 on:
@@ -14,6 +14,9 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,8 +35,25 @@ jobs:
           done
       - name: Typecheck
         run: npx tsc -b
-        working-directory: preview/app
+        working-directory: apps/preview/app
       - name: CSS kit is up to date with the React kit
         run: |
           bash scripts/build-kits.sh
           git diff --exit-code -- kits/css || (echo "kits/css is stale. Run scripts/build-kits.sh and commit the result." && exit 1)
+
+  adaptive-cards:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: adaptive-cards
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm ci
+      - name: Example gallery is up to date
+        run: |
+          node build.mjs
+          git diff --exit-code -- examples || (echo "adaptive-cards/examples is stale. Run node build.mjs in adaptive-cards and commit the result." && exit 1)

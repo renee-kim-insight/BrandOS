@@ -1,0 +1,332 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "msteams": {
+    "width": "Full"
+  },
+  "fallbackText": "**Service desk, week 48**\n\nOps digest · Nov 23 to 29\n\n412\n\nTickets\n\n96%\n\nResolved\n\n3.1h\n\nMedian time\n\nMost common\n\n| Category | Tickets |\n\n| Password reset | 118 |\n\n| VPN access | 64 |\n\n| Teams audio | 41 |\n\nData date: Nov 29, 2026\n\nSource: ServiceNow\n\nOps digest · Every Monday 8:00 AM",
+  "speak": "Service desk, week 48. Ops digest · Nov 23 to 29. 412. Tickets. 96%",
+  "body": [
+    {
+      "type": "Container",
+      "bleed": true,
+      "spacing": "None",
+      "backgroundImage": {
+        "url": "https://YOUR-CDN/brandos/bg-blend.png",
+        "fillMode": "Cover"
+      },
+      "items": [
+        {
+          "type": "ColumnSet",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "auto",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "https://YOUR-CDN/brandos/logo-dark.png",
+                  "altText": "Northwind",
+                  "width": "32px"
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "stretch",
+              "verticalContentAlignment": "Center",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "Service desk, week 48",
+                  "wrap": true,
+                  "color": "Light",
+                  "size": "Large",
+                  "weight": "Bolder",
+                  "style": "heading"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "Ops digest · Nov 23 to 29",
+                  "wrap": true,
+                  "color": "Light",
+                  "size": "Small",
+                  "spacing": "None"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Large",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "Container",
+              "spacing": "None",
+              "roundedCorners": true,
+              "backgroundImage": {
+                "url": "https://YOUR-CDN/brandos/bg-primary.png",
+                "fillMode": "Cover"
+              },
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "412",
+                  "wrap": true,
+                  "color": "Light",
+                  "size": "ExtraLarge",
+                  "weight": "Bolder"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "Tickets",
+                  "wrap": true,
+                  "color": "Light",
+                  "size": "Small",
+                  "spacing": "None"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "Container",
+              "spacing": "None",
+              "roundedCorners": true,
+              "backgroundImage": {
+                "url": "https://YOUR-CDN/brandos/bg-secondary.png",
+                "fillMode": "Cover"
+              },
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "96%",
+                  "wrap": true,
+                  "color": "Light",
+                  "size": "ExtraLarge",
+                  "weight": "Bolder"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "Resolved",
+                  "wrap": true,
+                  "color": "Light",
+                  "size": "Small",
+                  "spacing": "None"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "Container",
+              "spacing": "None",
+              "roundedCorners": true,
+              "backgroundImage": {
+                "url": "https://YOUR-CDN/brandos/bg-accent.png",
+                "fillMode": "Cover"
+              },
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "3.1h",
+                  "wrap": true,
+                  "color": "Light",
+                  "size": "ExtraLarge",
+                  "weight": "Bolder"
+                },
+                {
+                  "type": "TextBlock",
+                  "text": "Median time",
+                  "wrap": true,
+                  "color": "Light",
+                  "size": "Small",
+                  "spacing": "None"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Most common",
+      "wrap": true,
+      "weight": "Bolder",
+      "size": "Default",
+      "spacing": "Large",
+      "style": "heading"
+    },
+    {
+      "type": "Table",
+      "spacing": "Medium",
+      "firstRowAsHeader": true,
+      "showGridLines": true,
+      "gridStyle": "default",
+      "columns": [
+        {
+          "width": 1,
+          "horizontalCellContentAlignment": "Left"
+        },
+        {
+          "width": 1,
+          "horizontalCellContentAlignment": "Right"
+        }
+      ],
+      "rows": [
+        {
+          "type": "TableRow",
+          "style": "emphasis",
+          "cells": [
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "Category",
+                  "wrap": true,
+                  "weight": "Bolder"
+                }
+              ]
+            },
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "Tickets",
+                  "wrap": true,
+                  "weight": "Bolder"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "TableRow",
+          "cells": [
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "Password reset",
+                  "wrap": true
+                }
+              ]
+            },
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "118",
+                  "wrap": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "TableRow",
+          "cells": [
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "VPN access",
+                  "wrap": true
+                }
+              ]
+            },
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "64",
+                  "wrap": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "TableRow",
+          "cells": [
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "Teams audio",
+                  "wrap": true
+                }
+              ]
+            },
+            {
+              "type": "TableCell",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "41",
+                  "wrap": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "FactSet",
+      "spacing": "Large",
+      "facts": [
+        {
+          "title": "Data date",
+          "value": "Nov 29, 2026"
+        },
+        {
+          "title": "Source",
+          "value": "ServiceNow"
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Ops digest · Every Monday 8:00 AM",
+      "wrap": true,
+      "isSubtle": true,
+      "size": "Small",
+      "separator": true,
+      "spacing": "Large"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open dashboard",
+      "url": "https://example.com/dash",
+      "style": "positive"
+    }
+  ]
+}
