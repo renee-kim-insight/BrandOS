@@ -724,9 +724,13 @@ class BrandDeck:
         top0 = TOP + Inches(0.3)
         for k, (head, body) in enumerate(steps):
             x = X + k * (cw + aw)
-            # Light to dark: the process builds toward the last step.
-            shade = mix(b.deep[0], WHITE, (n - 1 - k) * 0.62 / max(n - 1, 1))
-            on = WHITE if contrast(WHITE, shade) >= 4.5 else b.deep[0]
+            # Light to dark: the process builds toward the last step. The lightest block is only as light as
+            # white text and icons allow (4.5:1), so they stay white on every step.
+            lightest = 0.0
+            while lightest < 0.8 and contrast(WHITE, mix(b.deep[0], WHITE, lightest + 0.02)) >= 4.5:
+                lightest += 0.02
+            shade = mix(b.deep[0], WHITE, (n - 1 - k) * lightest / max(n - 1, 1))
+            on = WHITE
             blk = self._box(s, x, top0, cw, bh, shade, radius=Inches(0.14))
             if icons and k < len(icons):
                 inner = self._icon(s, icons[k], x + Inches(0.32), top0 + Inches(0.3), Inches(0.5), on)
