@@ -1,0 +1,175 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "msteams": {
+    "width": "Full"
+  },
+  "fallbackText": "**Translation ready**\n\nSupplier agreement, Groupe Laurent · Ready to download\n\nTranslated 4,812 words, French to English.\n\nTwo terms had no glossary match, so I kept the original in brackets.\n\nCheck two terms\n\n**force majeure** in 9.1 and **clause pénale** in 12.3.\n\nLanguage pair: French → English\n\nWords: 4,812\n\nGlossary: Insight legal v4\n\nFile: Supplier-agreement-EN.docx\n\nTranslation agent · Dec 3, 2026 9:10 AM",
+  "speak": "Translation ready. Supplier agreement, Groupe Laurent. Translated 4,812 words, French to English.. Two terms had no glossary match, so I kept the original in brackets.. Check two terms",
+  "body": [
+    {
+      "type": "Container",
+      "bleed": true,
+      "spacing": "None",
+      "items": [
+        {
+          "type": "Image",
+          "url": "https://YOUR-CDN/brandos/gradient-bar.png",
+          "size": "Stretch",
+          "height": "6px",
+          "altText": ""
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Medium",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Top",
+          "items": [
+            {
+              "type": "Image",
+              "url": "https://YOUR-CDN/brandos/logo-light.png",
+              "altText": "Insight",
+              "width": "32px",
+              "themedUrls": [
+                {
+                  "theme": "Dark",
+                  "url": "https://YOUR-CDN/brandos/logo-dark.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Translation ready",
+              "style": "heading",
+              "weight": "Bolder",
+              "size": "Large",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "Supplier agreement, Groupe Laurent",
+              "isSubtle": true,
+              "size": "Small",
+              "spacing": "None",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "● Ready to download",
+              "color": "Good",
+              "weight": "Bolder",
+              "size": "Small",
+              "spacing": "Small",
+              "wrap": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Translated 4,812 words, French to English.",
+      "wrap": true,
+      "size": "Medium",
+      "weight": "Bolder",
+      "spacing": "Large"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Two terms had no glossary match, so I kept the original in brackets.",
+      "wrap": true,
+      "spacing": "Small"
+    },
+    {
+      "type": "Container",
+      "style": "warning",
+      "spacing": "Large",
+      "roundedCorners": true,
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "Check two terms",
+          "wrap": true,
+          "weight": "Bolder"
+        },
+        {
+          "type": "TextBlock",
+          "text": "**force majeure** in 9.1 and **clause pénale** in 12.3.",
+          "wrap": true,
+          "spacing": "Small"
+        }
+      ]
+    },
+    {
+      "type": "FactSet",
+      "spacing": "Large",
+      "facts": [
+        {
+          "title": "Language pair",
+          "value": "French → English"
+        },
+        {
+          "title": "Words",
+          "value": "4,812"
+        },
+        {
+          "title": "Glossary",
+          "value": "Insight legal v4"
+        },
+        {
+          "title": "File",
+          "value": "Supplier-agreement-EN.docx"
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Translation agent · Dec 3, 2026 9:10 AM",
+      "wrap": true,
+      "isSubtle": true,
+      "size": "Small",
+      "separator": true,
+      "spacing": "Large"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Download",
+      "data": {
+        "msteams": {
+          "type": "messageBack",
+          "text": "download",
+          "displayText": "Download"
+        },
+        "actionId": "download"
+      },
+      "style": "positive"
+    },
+    {
+      "type": "Action.Submit",
+      "title": "Translate another",
+      "data": {
+        "msteams": {
+          "type": "messageBack",
+          "text": "translate another",
+          "displayText": "Translate another"
+        },
+        "actionId": "translate_another"
+      }
+    }
+  ]
+}

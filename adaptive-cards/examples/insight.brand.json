@@ -1,0 +1,28 @@
+{
+  "name": "Insight",
+  "slug": "insight",
+  "version": "1.0.0",
+  "colors": {
+    "primary": "#5F2376",
+    "secondary": "#D40784",
+    "accents": [
+      "#347AB6",
+      "#BE0072"
+    ],
+    "success": "#487197",
+    "warning": "#D40684",
+    "danger": "#D30C55"
+  },
+  "fonts": {
+    "sans": {
+      "family": "Greycliff CF",
+      "source": "local"
+    }
+  },
+  "sources": [
+    {
+      "type": "manual",
+      "note": "Insight brand: Harmony, Hunger, Vision and Hustle; Greycliff CF (licensed, not included)"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$comment": "The example brands this folder builds. gradient is optional: the brand's signature gradient, when it has one.",
+  "brands": [
+    {
+      "file": "insight.brand.json",
+      "gradient": [
+        "#5F2376",
+        "#BE0072",
+        "#D40784",
+        "#347AB6"
+      ]
+    },
+    {
+      "file": "plain.brand.json"
+    }
+  ]
+}

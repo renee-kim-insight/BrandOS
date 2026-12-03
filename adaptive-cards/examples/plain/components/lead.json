@@ -1,0 +1,8 @@
+{
+  "type": "TextBlock",
+  "text": "$11.6M in Q3, up 3.8% on Q2.",
+  "wrap": true,
+  "size": "Medium",
+  "weight": "Bolder",
+  "spacing": "Large"
+}

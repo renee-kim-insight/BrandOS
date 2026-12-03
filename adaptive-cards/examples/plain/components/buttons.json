@@ -1,0 +1,40 @@
+[
+  {
+    "type": "Action.Submit",
+    "title": "Download",
+    "data": {
+      "msteams": {
+        "type": "messageBack",
+        "text": "download",
+        "displayText": "Download"
+      },
+      "actionId": "download"
+    },
+    "style": "positive"
+  },
+  {
+    "type": "Action.Submit",
+    "title": "Translate another",
+    "data": {
+      "msteams": {
+        "type": "messageBack",
+        "text": "translate another",
+        "displayText": "Translate another"
+      },
+      "actionId": "translate_another"
+    }
+  },
+  {
+    "type": "Action.Submit",
+    "title": "Delete",
+    "data": {
+      "msteams": {
+        "type": "messageBack",
+        "text": "delete",
+        "displayText": "Delete"
+      },
+      "actionId": "delete"
+    },
+    "style": "destructive"
+  }
+]

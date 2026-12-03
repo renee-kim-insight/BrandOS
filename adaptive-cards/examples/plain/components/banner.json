@@ -1,0 +1,13 @@
+{
+  "type": "Container",
+  "bleed": true,
+  "spacing": "None",
+  "items": [
+    {
+      "type": "Image",
+      "url": "https://YOUR-CDN/brandos/bg-gradient.png",
+      "size": "Stretch",
+      "altText": ""
+    }
+  ]
+}

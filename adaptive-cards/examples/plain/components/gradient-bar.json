@@ -1,0 +1,14 @@
+{
+  "type": "Container",
+  "bleed": true,
+  "spacing": "None",
+  "items": [
+    {
+      "type": "Image",
+      "url": "https://YOUR-CDN/brandos/gradient-bar.png",
+      "size": "Stretch",
+      "height": "6px",
+      "altText": ""
+    }
+  ]
+}
