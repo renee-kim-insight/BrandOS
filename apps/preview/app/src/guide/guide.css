@@ -829,7 +829,7 @@ code {
     radial-gradient(60% 80% at 100% 0%, var(--backdrop-2) 0%, transparent 60%),
     radial-gradient(50% 70% at 85% 10%, color-mix(in oklab, var(--primary) 20%, transparent) 0%, transparent 65%);
 }
-.gd-browser .bos-band {
+.gd-browser :not(.bos-page) > .bos-band {
   margin-top: 40px;
 }
 

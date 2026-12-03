@@ -32,6 +32,7 @@ Then do a short manual pass the script cannot do:
 - Tab through each main page: focus is visible everywhere and the order makes sense.
 - Switch to dark mode, if the app supports it: nothing is unreadable.
 - Check the logo is the supplied file, at or above its minimum size.
+- Check spacing: sections are evenly spaced (the page's `--section-gap`, 64px or 48px), and stats sit close under the title or hero. A bigger gap anywhere means a hand-set margin is stacking on top of the page gap; remove it.
 - Read button labels and error messages: they say what happens and how to fix problems.
 
 Report to the person in plain language: what passed, what was fixed, and anything left with a reason.

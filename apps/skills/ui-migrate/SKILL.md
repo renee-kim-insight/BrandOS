@@ -131,7 +131,7 @@ Every app uses the same measurements, set once in `brandos-ui.css`. Pages change
 | `--page-gutter` | 16 to 32px | Left and right page margin: slim, but never tighter than the card corners |
 | `--measure` | 72ch | Longest line of running text (leads, descriptions, prose) |
 | `--page-top` | 48px | Nav bar to page title |
-| `--section-gap` | 64px | Between sections (`bos-page` sets it) |
+| `--section-gap` | 64px, or 48px with `data-density="content"` | Between sections, and the only space between them (`bos-page` sets it). 64px for landing and welcome pages; 48px for dashboards, lists and resource pages |
 | `--block-gap` | 24px | Section title to its content, and between cards |
 | `--pad-card` / `--pad-tile` / `--pad-row` | 24px / 24px / 16px 20px | Inside surfaces, tiles and glass panels, rows and queue items |
 | `--radius-control` / `--radius-card` / `--radius-row` / `--radius-inner` | pill / 24px / 18px / 14px | Buttons and inputs, cards and tables, rows, anything inside a card |
@@ -304,7 +304,7 @@ Use these when a page part matches. They are the most common improvements, not a
 - Built in: one visible focus ring, text contrast checked per brand, less motion and less transparency when the person's device asks for it, 44px touch targets, and outcome colours that never carry meaning alone.
 - `<html>` needs `class="style-glass"` (the installer adds it). Without it, component states such as a checked box fall back to unstyled.
 - You still do: a label for every field (`<label for>` or `aria-label`), a name for every icon-only button, `tabindex="0"` and a label on anything that scrolls on its own, and a different icon for each notice tone so success and error differ by more than colour.
-- A title sits 32px above its content inside `bos-page`; sections sit 64px apart. Do not add margins to change this.
+- A title sits 32px above its content inside `bos-page`; sections sit exactly `--section-gap` apart (64px, or 48px on content pages); stats that follow a title or hero sit one block gap (24px) below it. Inside `bos-page`, sections, bands and stats drop their own margins, so never add margins to a section, band or stats block to change this. If a gap looks doubled, look for a hand-set margin.
 - A page title says what the page holds. The primary action sits in the page header, once, not in the nav bar as well.
 
 ## Framework notes
