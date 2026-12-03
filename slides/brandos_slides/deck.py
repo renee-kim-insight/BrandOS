@@ -64,9 +64,10 @@ def icon_names() -> list[str]:
 
 
 class BrandDeck:
-    def __init__(self, brand: Brand, footer: str | None = None, animate: bool = True, transition: str | None = "fade"):
+    def __init__(self, brand: Brand, footer: str | None = None, animate: bool = True, transition: str | None = "morph"):
         """footer: the running label at the top right (defaults to the title of the first slide).
-        animate: content enters in reading order. transition: "fade", "push" or None."""
+        animate: content enters in reading order. transition: "morph" (falls back to a fade where Morph isn't
+        available), "fade", "push" or None."""
         self.brand = brand
         self.label = footer
         self.animate = animate
@@ -234,7 +235,6 @@ class BrandDeck:
         """The title, at the same place on every content slide. (kicker is accepted for older outlines and
         not shown: small all-caps labels above titles read as template filler.)"""
         self._place_title(t, colour=self._on(s._dark)[0], width=width, left=left)
-        self._enter(s, t)
 
     def _chrome(self, s, dark: bool) -> None:
         """Running elements: the gradient hairline along the top edge (the same one as the document header
@@ -410,16 +410,36 @@ class BrandDeck:
 
     # ---------- motion ----------
     def _transition(self, s) -> None:
+        """Between slides. "morph" (the default) uses PowerPoint's Morph, so the logo, header and title glide
+        from slide to slide like an app changing pages; versions without Morph fall back to a fade."""
         if not self.transition_kind:
             return
         sld = s._element
+        anchor = sld.find(qn("p:clrMapOvr"))
+        if self.transition_kind == "morph":
+            MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
+            P159 = "http://schemas.microsoft.com/office/powerpoint/2015/09/main"
+            ac = etree.Element(f"{{{MC}}}AlternateContent", nsmap={"mc": MC})
+            ch = etree.SubElement(ac, f"{{{MC}}}Choice", nsmap={"p159": P159})
+            ch.set("Requires", "p159")
+            tr = etree.SubElement(ch, qn("p:transition"))
+            tr.set("spd", "slow")
+            etree.SubElement(tr, f"{{{P159}}}morph").set("option", "byObject")
+            fb = etree.SubElement(ac, f"{{{MC}}}Fallback")
+            tr2 = etree.SubElement(fb, qn("p:transition"))
+            tr2.set("spd", "med")
+            etree.SubElement(tr2, qn("p:fade"))
+            anchor.addnext(ac)
+            return
         tr = etree.Element(qn("p:transition"))
         tr.set("spd", "med")
         etree.SubElement(tr, qn({"fade": "p:fade", "push": "p:push"}.get(self.transition_kind, "p:fade")))
-        sld.find(qn("p:clrMapOvr")).addnext(tr)
+        anchor.addnext(tr)
 
-    def _enter(self, s, *shapes) -> None:
-        """Queue shapes to enter together, after the group before them."""
+    def _enter(self, s, *shapes, fx: str = "float") -> None:
+        """Queue shapes to enter together, after the group before them. fx: "float" (fade and rise, the
+        default), "fade", "wipe-left" (draws left to right), "wipe-up" (rises from the bottom), "wheel"
+        (sweeps clockwise) or "zoom" (scales up gently)."""
         flat = []
         for sh in shapes:
             if isinstance(sh, tuple):
@@ -427,12 +447,12 @@ class BrandDeck:
             elif sh is not None:
                 flat.append(sh)
         if flat:
-            s._groups.append(flat)
+            s._groups.append((flat, fx))
 
     def _timing(self, s) -> None:
         """Entrance animations: each group floats up and fades in, 120ms after the one before, starting on
         its own when the slide appears. Written as PowerPoint's own Float In effect, so people can edit it."""
-        groups = [g for g in getattr(s, "_groups", []) if g]
+        groups = [g for g in getattr(s, "_groups", []) if g and g[0]]
         if not self.animate or not groups:
             return
         ids = iter(range(3, 100_000))
@@ -454,11 +474,17 @@ class BrandDeck:
         inner = sub(sub(sub(click, "childTnLst"), "par"), "cTn", id=next(ids), fill="hold")
         sub(sub(inner, "stCondLst"), "cond", delay=0)
         effects = sub(inner, "childTnLst")
-        for gi, group in enumerate(groups):
+        # (presetID, subtype, filter, duration ms) for each effect, as PowerPoint writes them, so they show by
+        # name in the Animation pane.
+        FX = {"float": (42, 0, "fade", 550), "fade": (10, 0, "fade", 700), "wipe-left": (22, 8, "wipe(left)", 650),
+              "wipe-up": (22, 4, "wipe(down)", 700), "wheel": (21, 1, "wheel(1)", 900), "zoom": (53, 16, "fade", 650)}
+        t0 = 100
+        for gi, (group, fx) in enumerate(groups):
+            preset, subtype, filt, dur = FX.get(fx, FX["float"])
             for shp in group:
                 spid = shp.shape_id
-                ctn = sub(sub(effects, "par"), "cTn", id=next(ids), presetID=42, presetClass="entr", presetSubtype=0, fill="hold", nodeType="withEffect")
-                sub(sub(ctn, "stCondLst"), "cond", delay=100 + gi * 120)
+                ctn = sub(sub(effects, "par"), "cTn", id=next(ids), presetID=preset, presetClass="entr", presetSubtype=subtype, fill="hold", nodeType="withEffect")
+                sub(sub(ctn, "stCondLst"), "cond", delay=t0)
                 kids = sub(ctn, "childTnLst")
                 st = sub(kids, "set")
                 bh = sub(st, "cBhvr")
@@ -466,22 +492,28 @@ class BrandDeck:
                 sub(sub(bh, "tgtEl"), "spTgt", spid=spid)
                 sub(sub(bh, "attrNameLst"), "attrName").text = "style.visibility"
                 sub(sub(st, "to"), "strVal", val="visible")
-                bh = sub(sub(kids, "animEffect", transition="in", filter="fade"), "cBhvr")
-                sub(bh, "cTn", id=next(ids), dur=550)
+                bh = sub(sub(kids, "animEffect", transition="in", filter=filt), "cBhvr")
+                sub(bh, "cTn", id=next(ids), dur=dur)
                 sub(sub(bh, "tgtEl"), "spTgt", spid=spid)
-                for attr, frm in (("ppt_x", "#ppt_x"), ("ppt_y", "#ppt_y+0.025")):
+                moves = {"float": (("ppt_x", "#ppt_x"), ("ppt_y", "#ppt_y+0.025")),
+                         "zoom": (("ppt_w", "#ppt_w*0.9"), ("ppt_h", "#ppt_h*0.9"))}.get(fx, ())
+                for attr, frm in moves:
                     an = sub(kids, "anim", calcmode="lin", valueType="num")
                     bh = sub(an, "cBhvr")
-                    sub(bh, "cTn", id=next(ids), dur=550, decel=100000, fill="hold")
+                    sub(bh, "cTn", id=next(ids), dur=dur, decel=100000, fill="hold")
                     sub(sub(bh, "tgtEl"), "spTgt", spid=spid)
                     sub(sub(bh, "attrNameLst"), "attrName").text = attr
                     tav = sub(an, "tavLst")
                     sub(sub(sub(tav, "tav", tm=0), "val"), "strVal", val=frm)
                     sub(sub(sub(tav, "tav", tm=100000), "val"), "strVal", val=f"#{attr}")
+            # The next group starts a beat later; lines and arcs get a little longer so they read as drawn.
+            t0 += 220 if fx in ("wipe-left", "wheel", "wipe-up") else 120
         sub(sub(sub(seq, "prevCondLst"), "cond", evt="onPrev", delay=0), "tgtEl").append(etree.Element(qn("p:sldTgt")))
         sub(sub(sub(seq, "nextCondLst"), "cond", evt="onNext", delay=0), "tgtEl").append(etree.Element(qn("p:sldTgt")))
         sld = s._element
-        anchor = sld.find(qn("p:transition"))
+        anchor = sld.find("{http://schemas.openxmlformats.org/markup-compatibility/2006}AlternateContent")
+        if anchor is None:
+            anchor = sld.find(qn("p:transition"))
         if anchor is None:
             anchor = sld.find(qn("p:clrMapOvr"))
         anchor.addnext(timing)
@@ -533,7 +565,7 @@ class BrandDeck:
             n = self._text(s, x, y + Inches(0.18), Inches(1.0), rh, [(f"{k + 1:02d}", {"size": 28, "weight": "bold", "colour": acc, "after": 0, "line": 1.0})])
             tx = self._text(s, x + Inches(1.1), y + Inches(0.2), cw - Inches(1.1), rh - Inches(0.25),
                             [(label, {"size": 22, "weight": "semibold", "colour": strong, "after": 3})] + ([(detail, {"size": 15, "colour": muted, "after": 0})] if detail else []))
-            self._enter(s, ln, n, tx)
+            self._enter(s, ln, fx="wipe-left"); self._enter(s, n, tx)
         return self._done(s)
 
     def section(self, title: str, subtitle: str = "", background: str = "primary", image=None, alt: str = ""):
@@ -549,7 +581,7 @@ class BrandDeck:
         num = self._text(s, X, Inches(1.35), Inches(4), Inches(1.6), [(f"{self._sections:02d}", {"size": 96, "weight": "bold", "colour": tone, "after": 0, "line": 1.0})])
         self._place_title(t, top=Inches(4.05), size=60 if not image else 50, colour=strong, width=width, height=Inches(1.6), anchor=MSO_ANCHOR.BOTTOM, line=0.95)
         sub = self._text(s, X, Inches(5.85), width, Inches(0.8), [(subtitle, {"size": 20, "colour": muted, "after": 0})]) if subtitle else None
-        self._enter(s, num)
+        self._enter(s, num, fx="fade")
         self._enter(s, t)
         self._enter(s, sub)
         return self._done(s)
@@ -566,7 +598,7 @@ class BrandDeck:
         p.line_spacing = 1.05
         self._runs(p, text, 50, strong, "medium", strong=acc if s._dark else self.brand.deep[0])
         self._enter(s, k)
-        self._enter(s, t)
+        self._enter(s, t, fx="fade")
         return self._done(s)
 
     # =====================================================================
@@ -598,7 +630,7 @@ class BrandDeck:
             else:
                 mk = self._box(s, X + Inches(0.02), y + rh // 2 - Inches(0.05), Inches(0.1), Inches(0.1), acc, radius=0, shape=MSO_SHAPE.RECTANGLE)
             tx = self._text(s, X + Inches(0.55), y, width - Inches(0.55), rh, [(p, {"size": 19, "colour": strong, "after": 0})], anchor=MSO_ANCHOR.MIDDLE)
-            self._enter(s, ln, mk, tx)
+            self._enter(s, ln, fx="wipe-left"); self._enter(s, mk, tx)
             y += rh
         return self._done(s)
 
@@ -705,7 +737,7 @@ class BrandDeck:
             tx = self._text(s, x, y + Inches(1.85), cw, BOTTOM - y - Inches(1.85),
                             [(head, {"size": 24, "weight": "semibold", "colour": strong, "after": 8}),
                              (body, {"size": 17, "colour": muted, "after": 0, "line": 1.2})])
-            self._enter(s, ln, num, tx)
+            self._enter(s, ln, fx="wipe-left"); self._enter(s, num, tx)
         return self._done(s)
 
     def process(self, title: str, steps: list[tuple[str, str]], kicker: str | None = None, icons: list[str] | None = None,
@@ -742,7 +774,7 @@ class BrandDeck:
             tx = self._text(s, x, top0 + bh + Inches(0.4), cw, BOTTOM - top0 - bh - Inches(0.4),
                             [(head, {"size": 22, "weight": "semibold", "colour": strong, "after": 6}),
                              (body, {"size": 16, "colour": muted, "after": 0, "line": 1.2})])
-            self._enter(s, blk, inner, lbl, tx, arrow)
+            self._enter(s, blk, inner, lbl, fx="wipe-left"); self._enter(s, tx); self._enter(s, arrow, fx="fade")
         return self._done(s)
 
     def two_column(self, title: str, left: tuple[str, list[str]], right: tuple[str, list[str]], kicker: str | None = None,
@@ -802,7 +834,7 @@ class BrandDeck:
         lb = self._text(s, X, Inches(4.65), Inches(9), Inches(1.6),
                         [(label, {"size": 30, "weight": "semibold", "colour": strong, "after": 8})]
                         + ([(detail, {"size": 18, "colour": muted, "after": 0})] if detail else []))
-        self._enter(s, t)
+        self._enter(s, t, fx="zoom")
         self._enter(s, lb)
         return self._done(s)
 
@@ -817,7 +849,7 @@ class BrandDeck:
         v = self._text(s, X, TOP, lw, Inches(1.3), [(value, {"size": 72, "weight": "bold", "colour": b.deep[0], "after": 0, "line": 0.95})])
         lb = self._text(s, X, TOP + Inches(1.35), lw - GUT, Inches(2.4),
                         [(label, {"size": 20, "weight": "semibold", "colour": strong, "after": 8})] + ([(detail, {"size": 16, "colour": muted, "after": 0})] if detail else []))
-        self._enter(s, v, lb)
+        self._enter(s, v, fx="zoom"); self._enter(s, lb)
         self._chart_on(s, X + lw + GUT, TOP, CW - lw - GUT, BOTTOM - TOP, categories, series, kind, number_format)
         return self._done(s)
 
@@ -857,7 +889,7 @@ class BrandDeck:
             tx = self._text(s, x + PAD, cy + d + Inches(0.35), cw - 2 * PAD, Inches(1.3),
                             [(label, {"size": 19, "weight": "semibold", "colour": strong, "align": PP_ALIGN.CENTER, "after": 4}),
                              (detail, {"size": 15, "colour": muted, "align": PP_ALIGN.CENTER, "after": 0})])
-            self._enter(s, card, track, arc, pct, tx)
+            self._enter(s, card, track, tx); self._enter(s, arc, fx="wheel"); self._enter(s, pct, fx="fade")
         return self._done(s)
 
     def timeline(self, title: str, items: list[tuple[str, str, str]], kicker: str | None = None, background: str = "white",
@@ -880,7 +912,7 @@ class BrandDeck:
         done = None
         if current is not None and current > 0:
             done = self._rule(s, X + d // 2, ly, X + min(current, n - 1) * (cw + GUT) + d // 2, ly, fill, 3)
-        self._enter(s, line, done)
+        self._enter(s, line, fx="wipe-left"); self._enter(s, done, fx="wipe-left")
         py = ly + Inches(0.5)
         for i, (when, head, detail) in enumerate(items):
             x = X + i * (cw + GUT)
@@ -997,7 +1029,9 @@ class BrandDeck:
         if kind != "line":
             ch.plots[0].gap_width = 70
             ch.plots[0].overlap = -10
-        self._enter(s, card, gf)
+        # The panel floats in, then the chart draws: columns rise from the bottom, lines run left to right.
+        self._enter(s, card)
+        self._enter(s, gf, fx="wipe-left" if kind == "line" else "wipe-up")
 
     def chart(self, title: str, categories: list[str], series: dict[str, list[float]], kind: str = "column",
               number_format: str = "General", caption: str | None = None, kicker: str | None = None,
@@ -1046,7 +1080,7 @@ class BrandDeck:
             h = int((bh - GUT) / 2)
             frames = [(X + (i % 3) * (w + GUT), TOP + (i // 3) * (h + GUT), w, h) for i in range(n)]
         for (x, y, w, h), img, alt in zip(frames, images, alts):
-            self._enter(s, self._photo(s, img, x, y, w, h, alt))
+            self._enter(s, self._photo(s, img, x, y, w, h, alt), fx="fade")
         if caption:
             self._enter(s, self._text(s, X, BOTTOM - Inches(0.35), CW, Inches(0.4), [(caption, {"size": 14, "colour": b.muted})]))
         return self._done(s)
@@ -1068,7 +1102,7 @@ class BrandDeck:
         sp = s.shapes._spTree
         sp.remove(t._element)
         sp.append(t._element)
-        self._enter(s, k, t)
+        self._enter(s, k, t, fx="fade")
         self._enter(s, cp)
         return self._done(s)
 

@@ -73,7 +73,20 @@ Every photo layout takes a JPG or PNG path and alt text, or `image=True` for a p
 
 ## Motion
 
-Slides fade into each other, and content rises in on its own in reading order, a beat apart (PowerPoint's Float In effect, 0.6s, 120ms between groups), so people can edit it in the Animation pane. `BrandDeck(brand, animate=False)` gives a static deck; `transition=None` removes the fades, `transition="push"` pushes instead.
+- **Between slides:** PowerPoint's Morph, so the logo, header and titles glide from slide to slide like an app changing pages. PowerPoint versions without Morph fall back to a fade. `transition="fade"`, `"push"` or `None` to change it.
+- **On each slide:** content builds by itself (no clicks), in reading order, a beat apart, with motion that fits it:
+
+| What | Motion |
+|---|---|
+| Panels, cards, text | Float in (fade and a short rise) |
+| Rules in agendas, points and numbered columns; timelines | Draw left to right, then their text floats in |
+| Rings | The panel floats in, the arc sweeps clockwise, the number fades in |
+| Process | Each step wipes in from the left, in order |
+| Charts | The panel floats in; columns rise from the bottom, lines draw left to right |
+| Big numbers and the number beside a chart | Scale up gently |
+| Photos, galleries and statements | Fade |
+
+Titles on content slides don't animate, so Morph can carry them. All effects are PowerPoint's own, so people can change them in the Animation pane. `BrandDeck(brand, animate=False)` gives a static deck.
 
 ## How the brand shows up
 
