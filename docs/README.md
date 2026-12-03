@@ -33,7 +33,7 @@ doc.markdown(agent_markdown)
 doc.save("q3-revenue.docx")
 ```
 
-Options: `page="letter"` or `"a4"`, `cover=` one of `aura` (default), `bar`, `gradient`, `primary`, `secondary`, `accent`, `blend`, `night`, and `meta=` for the line under the title. Pass `gradient=[...]` to `load_brand` (or `--gradient`) when the brand has a signature gradient, and `fonts_dir=` (or `--fonts`) to use the brand font's real weights.
+Options: `page="letter"` or `"a4"`, `cover=` one of `aura` (default), `glow`, `bar`, flat `primary`, `secondary`, `accent`, `ink`, `paper`, `gradient`, or `blend`, `night`, and `meta=` for the line under the title. Pass `gradient=[...]` to `load_brand` (or `--gradient`) when the brand has a signature gradient, and `fonts_dir=` (or `--fonts`) to use the brand font's real weights.
 
 ## What it renders
 

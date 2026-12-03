@@ -2,25 +2,39 @@
 
 BrandOS uses semantic versioning: patch (1.0.x) for fixes and rule changes, minor (1.x.0) for new features, major (x.0.0) for breaking changes.
 
-## 1.8.0
+## 2.0.0
 
-BrandOS now makes Word documents and PowerPoint decks. Both read the same `brand.json` as apps and Adaptive Cards, and both follow the BrandOS app's look: a soft brand aura, large Medium titles, an eyebrow in the brand colour, white or tinted surfaces and open tables.
+BrandOS now covers everything an agent produces: apps, Teams and Copilot replies, Word documents and PowerPoint decks, all themed from one `brand.json` and recognisably the same brand at a glance. It is a major version because decks and app pages change how they look, and a few slide options were renamed (see Update notes).
 
 ### Added
 
 - **`docs/`**: `brandos_docs`, a Python library and command that turns an agent's Markdown into a brand-themed Word document.
-  - Cover with the brand aura, logo, eyebrow, title and meta line; a gradient bar and logo in the header from page two; title and Page X of Y in every footer.
-  - Components: headings, lead line, lists, open tables (with column widths, status pills, total rows and a highlighted column for comparisons), callouts, key facts, stat boxes, key takeaways, cards, steps and timelines, checklists, progress bars, pull quotes, sign-off, dividers and images with alt text.
-  - Callouts and status pills use brand colours only: `success`, `warning` and `danger` from `brand.json` when set, otherwise the primary, accent and secondary.
-  - Business spacing: Word's Moderate margins, 1.15 line spacing, more space above headings than below, the same gap around every boxed block, and short blocks kept on one page.
-  - With `fonts_dir` (or `--fonts`), the brand font's real weights are used, and fonts whose licence allows it are embedded in the file.
+  - A cover with the brand aura, glow or a flat brand band, the logo, title and meta line; a gradient hairline and logo in the header from page two; the title and Page X of Y in every footer.
+  - Components: headings, lead line, lists, open tables (column widths, status pills, total rows, a highlighted column for comparisons), callouts, key facts, stat boxes, key takeaways, cards, steps and timelines, checklists, progress bars, pull quotes, sign-off, dividers and images with alt text.
+  - Brand colours only: callouts and status pills use `success`, `warning` and `danger` from `brand.json` when set, otherwise the primary, accent and secondary.
+  - Business spacing: Word's Moderate margins, 1.15 line spacing, more space above headings than below, one gap around every boxed block, and short blocks kept on one page.
+  - With `fonts_dir` (or `--fonts`), the brand font's real weights are used and, where the licence allows, embedded in the file.
   - Example report, memo and proposal for Northwind.
-- **`slides/`**: `brandos_slides`, a Python library and command that turns a JSON or Markdown outline into a 16:9 brand-themed PowerPoint deck: title, section, bullets, two columns, stats, table, native chart, quote, image and closing slides, with speaker notes. Slides sit on the brand aura with featured cards and glass rows, as in the app. Brand colours and fonts are also written into the theme. Example decks for Northwind.
+- **`slides/`**: `brandos_slides`, a Python library and command that turns a JSON or Markdown outline into a 16:9 brand-themed PowerPoint deck.
+  - 23 layouts: title, agenda, section, statement, points, split, cards, icon grid, numbered columns, process, two columns (with a highlighted answer), stats, big number, number and chart, rings, timeline (with progress and a current step), table, chart, gallery, full-bleed photo, team, image, quote and closing.
+  - One grid and a clear type hierarchy, each font weight with one job: Bold titles and numbers, Demi Bold headings, Regular body, Medium labels. No small all-caps labels above titles.
+  - Backgrounds: three light auras and three dark glows that vary in size, position and strength and rotate through a deck, plain light and dark, and paper, primary, secondary, accent and gradient. Flat fills are real PowerPoint backgrounds.
+  - 52 bundled Lucide icons (ISC licence), recoloured to the brand, in badges, stats, cards and process steps.
+  - Photo layouts take any JPG or PNG, cropped to fill, or `image=True` for a placeholder to fill in later.
+  - Motion: Morph between slides (a fade where Morph isn't available) and entrance effects that fit each layout: rules and timelines draw, rings sweep, columns rise, process steps wipe in order, big numbers scale up. All PowerPoint's own effects, editable in the Animation pane; `animate=False` turns them off.
+  - Brand colours and fonts are written into the theme, so slides people add by hand are on brand too. Example decks for Northwind.
+- `brand.json` `colors.success`, `colors.warning` and `colors.danger` now drive document callouts and status pills.
 - The Check workflow builds the docs and slides examples and checks that their shared `brand.py` copies match.
 
 ### Changed
 
-- **Stat boxes, not stat strips.** Headline numbers in the app kit (`.bos-stats`) are now separate boxes with a gap between them, not one row divided by hairlines. Docs and slides follow the same rule. The app guide and the `ui-migrate` skill were updated to match.
+- **Stat boxes, not stat strips.** Headline numbers in the app kit (`.bos-stats`) are separate boxes with a gap between them, never one row divided by hairlines. Documents and decks follow the same rule; the app guide and the `ui-migrate` skill were updated.
+- **Page rhythm in apps.** Inside `.bos-page`, `--section-gap` is now the only space between sections: sections, bands, stats and page headers drop their own margins there, so sections are exactly 64px apart (they were up to 112px), and stats sit one block gap under a title or hero (they were up to 128px). New `data-density="content"` on `.bos-page` for a 48px rhythm on dashboards, lists and resource pages. Documented in the guide, `ui-migrate` and `brand-audit`.
+
+### Update notes
+
+- **Apps:** run `brandos install <app>` again. Pages get tighter, even spacing between sections; remove any margins you added to sections, bands or stats to work around the old gaps.
+- **Slides:** outlines written for the 1.8 previews still work. `eyebrow` and `eyebrows` are accepted (labels above titles are no longer shown; card labels become `labels`), and title, big number and closing slides now default to the aura and glow.
 
 ## 1.7.0
 

@@ -90,7 +90,7 @@ Titles on content slides don't animate, so Morph can carry them. All effects are
 
 ## How the brand shows up
 
-- The same signatures as BrandOS apps, documents and Adaptive Cards: the gradient hairline along the top of every slide, the aura and its dark glow, a strong Bold title with clear steps down through Greycliff's weights, white panels with soft shadows, hairline rules, and boxes for numbers.
+- The same signatures as BrandOS apps, documents and Adaptive Cards: the gradient hairline along the top of every slide, the aura and its dark glow, a strong Bold title with clear steps down through the brand font's weights, white panels with soft shadows, hairline rules, and boxes for numbers.
 - The logo top left (the on-dark version on dark slides), the deck name top right and the slide number bottom right.
 - Content slides on the aura; sections, big numbers and the close on the glow, so a deck alternates light and dark. Each dark slide moves the light.
 - Chart series and timeline dots in the deep brand colours, always in the same order.
