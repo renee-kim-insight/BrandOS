@@ -1,0 +1,5 @@
+{
+  "type": "Action.OpenUrl",
+  "title": "Open report",
+  "url": "https://example.com/report"
+}

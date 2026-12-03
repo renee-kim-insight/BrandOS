@@ -1,0 +1,53 @@
+{
+  "type": "Container",
+  "bleed": true,
+  "spacing": "None",
+  "backgroundImage": {
+    "url": "https://YOUR-CDN/brandos/bg-blend.png",
+    "fillMode": "Cover"
+  },
+  "items": [
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "Image",
+              "url": "https://YOUR-CDN/brandos/insight-logo-dark.png",
+              "altText": "Northwind",
+              "width": "32px"
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Service desk, week 48",
+              "wrap": true,
+              "color": "Light",
+              "size": "Large",
+              "weight": "Bolder",
+              "style": "heading"
+            },
+            {
+              "type": "TextBlock",
+              "text": "Ops digest · Nov 23 to 29",
+              "wrap": true,
+              "color": "Light",
+              "size": "Small",
+              "spacing": "None"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,486 @@
+<title>BrandOS Adaptive Cards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?__FONTQ__family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: one column of sections; each component is a spec row (rule on the left, Teams previews on the right). Page chrome uses BrandOS tokens; card previews use Teams' own theme. */
+:root {
+  --bg: #F9F6F4; --surface: #FFFFFF; --fg: __NIGHT__; --muted: #715F55; --border: #EAE0DA;
+  --primary: __C3__; --band1: __C1__; --band2: __C2__; --band4: __C4__;
+  --chip: #F3ECE8; --code-bg: #FBF9F8;
+  --ui: "__FONT__", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --grad: linear-gradient(90deg, __C1__, __C2__ 40%, __C3__ 62%, __C4__);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #151012; --surface: #1F191A; --fg: #F4EDE9; --muted: #B5A59C; --border: #3A3032;
+  --primary: __TEXT_ON_DARK__; --chip: #2A2224; --code-bg: #191415; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #151012; --surface: #1F191A; --fg: #F4EDE9; --muted: #B5A59C; --border: #3A3032;
+  --primary: __TEXT_ON_DARK__; --chip: #2A2224; --code-bg: #191415; color-scheme: dark; }
+body[data-mode="light"] { --bg: #F9F6F4; --surface: #FFFFFF; --fg: __NIGHT__; --muted: #715F55; --border: #EAE0DA; --primary: __C3__; --chip: #F3ECE8; --code-bg: #FBF9F8; color-scheme: light; }
+body[data-mode="dark"] { --bg: #151012; --surface: #1F191A; --fg: #F4EDE9; --muted: #B5A59C; --border: #3A3032; --primary: __TEXT_ON_DARK__; --chip: #2A2224; --code-bg: #191415; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--ui); font-size: 16px; line-height: 1.5; letter-spacing: -0.01em; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 768px) { .wrap { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); } }
+h1, h2, h3 { margin: 0; text-wrap: balance; letter-spacing: -0.03em; }
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; font-weight: 700; }
+h2 { font-size: 28px; line-height: 36px; font-weight: 600; }
+h3 { font-size: 18px; line-height: 24px; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--primary); }
+code, pre { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--primary); }
+.muted { color: var(--muted); }
+
+.topbar { height: 6px; background: var(--grad); }
+header.hero .wrap { padding-block: 40px 32px; display: flex; flex-direction: column; gap: 12px; }
+header.hero p.lead { font-size: 18px; line-height: 28px; max-width: 70ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 12px; }
+.seg { display: inline-flex; background: var(--chip); border-radius: 999px; padding: 4px; gap: 4px; }
+.seg button { font: inherit; font-size: 14px; font-weight: 600; border: 0; background: transparent; color: var(--fg); padding: 6px 16px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--primary); color: #fff; }
+.seg button:focus-visible, .btn:focus-visible, summary:focus-visible, nav.toc a:focus-visible { outline: 2px solid var(--band1); outline-offset: 2px; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+nav.toc a { font-size: 14px; font-weight: 500; text-decoration: none; color: var(--fg); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; background: var(--surface); }
+nav.toc a:hover { border-color: var(--primary); }
+
+section.block { border-top: 1px solid var(--border); }
+section.block > .wrap { padding-block: 40px; display: flex; flex-direction: column; gap: 32px; }
+.head { display: flex; flex-direction: column; gap: 8px; max-width: 75ch; }
+
+/* standard */
+.std { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.std .item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.std .item b { font-weight: 600; }
+.std .item p { font-size: 15px; line-height: 22px; }
+.swatches { display: flex; gap: 6px; margin-top: 4px; }
+.swatches i { width: 28px; height: 28px; border-radius: 6px; display: block; }
+
+/* spec rows */
+.group-title { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.spec { display: grid; gap: 24px; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); padding: 24px 0; border-top: 1px solid var(--border); }
+.spec:first-of-type { border-top: 0; }
+.spec .info { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.spec .info p { font-size: 15px; line-height: 22px; }
+.label { font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.pill { border-radius: 999px; padding: 1px 10px; background: var(--chip); color: var(--fg); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .spec { grid-template-columns: 1fr; } }
+
+/* previews */
+.previews { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; min-width: 0; }
+body[data-mode="light"] .previews, body[data-mode="dark"] .previews { grid-template-columns: 1fr; }
+body[data-mode="light"] .frame.dark, body[data-mode="dark"] .frame.light { display: none; }
+@media (max-width: 1000px) { .previews { grid-template-columns: 1fr; } }
+.frame { border-radius: 12px; padding: 16px; min-width: 0; border: 1px solid var(--border); }
+.frame.light { background: #F5F5F5; }
+.frame.dark { background: #1F1F1F; border-color: #333; }
+.frame .who { display: flex; align-items: center; gap: 8px; font-family: "Segoe UI", system-ui, sans-serif; font-size: 12px; margin-bottom: 8px; letter-spacing: 0; }
+.frame.light .who { color: #616161; } .frame.dark .who { color: #ADADAD; }
+.frame .who b { font-weight: 600; } .frame.light .who b { color: #242424; } .frame.dark .who b { color: #fff; }
+.avatar { width: 24px; height: 24px; border-radius: 6px; background: var(--grad); display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 12px; }
+.theme-tag { margin-left: auto; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.cardhost { border-radius: 6px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 0 1px rgba(0,0,0,.1); }
+.frame.dark .cardhost { box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+
+/* Adaptive Card renderer skin (Teams look) */
+.cardhost .ac-adaptiveCard { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; letter-spacing: 0; }
+.cardhost a { color: inherit; text-decoration: underline; }
+.frame.light .cardhost a { color: #5B5FC7; } .frame.dark .cardhost a { color: #7F85F5; }
+.cardhost p { margin: 0; }
+.cardhost img[alt=""] { object-fit: fill; width: 100% !important; max-width: 100% !important; } .cardhost ul, .cardhost ol { margin: 0; padding-left: 20px; }
+.cardhost .ac-pushButton { font-family: inherit; font-size: 14px; font-weight: 600; border-radius: 4px; padding: 5px 12px; min-height: 32px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 0 1 auto !important; }
+.frame.light .ac-pushButton { background: #fff; color: #242424; border: 1px solid #D1D1D1; }
+.frame.light .ac-pushButton:hover { background: #F5F5F5; }
+.frame.light .ac-pushButton.style-positive { background: #5B5FC7; color: #fff; border-color: #5B5FC7; }
+.frame.light .ac-pushButton.style-destructive { color: #C4314B; }
+.frame.dark .ac-pushButton { background: #292929; color: #fff; border: 1px solid #666; }
+.frame.dark .ac-pushButton:hover { background: #3D3D3D; }
+.frame.dark .ac-pushButton.style-positive { background: #7F85F5; color: #1F1F1F; border-color: #7F85F5; }
+.frame.dark .ac-pushButton.style-destructive { color: #F9526B; }
+.cardhost .ac-pushButton.expanded { text-decoration: none; }
+.frame.light .ac-pushButton.expanded { background: #EBEBEB; } .frame.dark .ac-pushButton.expanded { background: #3D3D3D; }
+.cardhost .ac-input { font-family: inherit; font-size: 14px; }
+.cardhost .ac-textInput, .cardhost .ac-dateInput, .cardhost select.ac-input { border-radius: 4px; padding: 5px 8px; min-height: 32px; width: 100%; }
+.frame.light .ac-textInput, .frame.light .ac-dateInput, .frame.light select.ac-input { background: #fff; color: #242424; border: 1px solid #D1D1D1; border-bottom-color: #616161; }
+.frame.dark .ac-textInput, .frame.dark .ac-dateInput, .frame.dark select.ac-input { background: #1F1F1F; color: #fff; border: 1px solid #666; border-bottom-color: #ADADAD; color-scheme: dark; }
+.frame.light .ac-input input[type=radio], .frame.light .ac-input input[type=checkbox] { accent-color: #5B5FC7; }
+.frame.dark .ac-input input[type=radio], .frame.dark .ac-input input[type=checkbox] { accent-color: #7F85F5; }
+.cardhost textarea.ac-textInput { min-height: 64px; }
+
+/* JSON and fallback */
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+details.code { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-width: 0; }
+details.code summary { cursor: pointer; padding: 10px 14px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; list-style: none; }
+details.code summary::-webkit-details-marker { display: none; }
+details.code summary::before { content: "▸"; color: var(--muted); }
+details.code[open] summary::before { content: "▾"; }
+details.code .body { position: relative; border-top: 1px solid var(--border); }
+details.code pre { margin: 0; padding: 14px; max-height: 420px; overflow: auto; background: var(--code-bg); border-radius: 0 0 10px 10px; white-space: pre; }
+details.code pre.fallback { white-space: pre-wrap; font-family: var(--ui); font-size: 14px; letter-spacing: 0; }
+.btn { font: inherit; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 3px 12px; border: 1px solid var(--primary); color: var(--primary); background: transparent; cursor: pointer; margin-left: auto; }
+.btn:hover { background: var(--primary); color: #fff; }
+
+.examples { display: grid; gap: 40px; }
+.example { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.example .top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; }
+.example .top p { font-size: 15px; color: var(--muted); flex: 1 1 300px; }
+.example .codes { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+@media (max-width: 860px) { .example .codes { grid-template-columns: 1fr; } }
+
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+table.levers { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 15px; line-height: 22px; }
+.levers th, .levers td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.levers tr:last-child td { border-bottom: 0; }
+.levers th { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.levers td:first-child { font-weight: 600; white-space: nowrap; }
+.levers td:nth-child(2) { white-space: nowrap; }
+.yes, .no, .some { font-size: 13px; font-weight: 600; border-radius: 999px; padding: 2px 10px; }
+.yes { background: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary); }
+.no { background: var(--chip); color: var(--muted); }
+.some { background: color-mix(in srgb, var(--band4) 18%, transparent); color: var(--fg); }
+.hosts { display: flex; flex-wrap: wrap; gap: 6px; }
+.host { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 10px; border: 1px solid var(--border); background: var(--surface); cursor: default; }
+.host.h-yes::before { content: "✓ "; color: var(--primary); }
+.host.h-no { color: var(--muted); text-decoration: line-through; }
+.host.h-avoid::before, .host.h-adapt::before, .host.h-unknown::before { content: "! "; color: #B8860B; }
+.hostnote { font-size: 13px; color: var(--muted); line-height: 19px; }
+.bggrid { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
+.bgitem { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.bgitem .top { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.bgitem > p { font-size: 15px; color: var(--muted); }
+.ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.ladder > div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.ladder b { font-size: 16px; font-weight: 600; } .ladder span:last-child { color: var(--muted); }
+.lv { width: 24px; height: 24px; border-radius: 999px; background: var(--primary); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.compare { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; }
+.compare > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.compare .previews { grid-template-columns: 1fr !important; }
+@media (max-width: 860px) { .compare { grid-template-columns: 1fr; } }
+.changes { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; font-size: 15px; line-height: 22px; }
+.changes b { font-weight: 600; }
+.rules { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.rules .item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; min-width: 0; }
+.rules ul { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 22px; }
+footer.end .wrap { padding-block: 32px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); }
+.loadmsg { font-size: 14px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="topbar" aria-hidden="true"></div>
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">BrandOS · Foundry and Copilot agents</span>
+  <h1>BrandOS Adaptive Cards</h1>
+  <p class="lead">The __BRAND__ card experience for every agent you build, in Azure AI Foundry or Copilot (Copilot Studio and declarative agents). Every Adaptive Card element, branded to the BrandOS standard, then put together into real agent replies. Previews use Teams' own font and theme, because that is what people see. The brand comes through the gradient bar, the logo, the structure and the built-in accent styles.</p>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Preview theme">
+      <button type="button" data-mode="both" aria-pressed="true">Light and dark</button>
+      <button type="button" data-mode="light" aria-pressed="false">Teams light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Teams dark</button>
+    </div>
+    <nav class="toc" aria-label="Contents"><a href="#standard">Standard</a><a href="#hosts">Where it runs</a><a href="#levers">Brand levers</a><a href="#hierarchy">Hierarchy</a><a href="#backgrounds">Backgrounds</a><a href="#components">Components</a><a href="#examples">Examples</a><a href="#delivery">Delivery rules</a></nav>
+  </div>
+  <p class="loadmsg" id="loadmsg">Loading the card previews…</p>
+</div></header>
+
+<main>
+<section class="block" id="standard"><div class="wrap">
+  <div class="head"><span class="eyebrow">The standard</span><h2>What every card has</h2>
+    <p class="muted">From the BrandOS Adaptive Cards pattern. Greetings, errors and status messages included.</p></div>
+  <div class="std">
+    <div class="item"><span class="label">Envelope</span><b>Schema 1.5, full width</b><p><code>version: "1.5"</code> and <code>msteams.width: "Full"</code>. <code>fallbackText</code> and <code>speak</code> carry the full text.</p></div>
+    <div class="item"><span class="label">Brand frame</span><b>Gradient bar, header, footer</b><p>A 6px gradient image, then the logo with a title and subtitle. A subtle footer closes the card.</p>
+      <div class="swatches" aria-label="Gradient stops"><i style="background:__C1__" title="__C1__"></i><i style="background:__C2__" title="__C2__"></i><i style="background:__C3__" title="__C3__"></i><i style="background:__C4__" title="__C4__"></i></div></div>
+    <div class="item"><span class="label">Body</span><b>Markdown, converted</b><p>Pipe tables become native Tables. Headings become bold text. Key facts go in a FactSet.</p></div>
+    <div class="item"><span class="label">Size guard</span><b>About 26 KB at most</b><p>Over the limit, drop the logo first. Still over, send the Markdown text instead. Every example below shows its size.</p></div>
+    <div class="item"><span class="label">What Teams controls</span><b>No hex colours, no fonts</b><p>Teams sets the font and the theme. Cards pick colour names (Accent, Good, Warning, Attention) and Teams decides how they look.</p></div>
+    <div class="item"><span class="label">Separate activity</span><b>File consent after the card</b><p>A file consent card is its own activity, sent after the branded card, never inside it.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="hosts"><div class="wrap">
+  <div class="head"><span class="eyebrow">Where it runs</span><h2>One card system, three kinds of agent</h2>
+    <p class="muted">The cards look the same everywhere. What changes is how each kind of agent sends them and which parts it can use. Every component and example below shows its support for all three.</p></div>
+  <div class="tablewrap"><table class="levers">
+    <thead><tr><th>Agent</th><th>How it sends the card</th><th>Schema</th><th>Buttons and input</th><th>What to change</th></tr></thead>
+    <tbody>
+      <tr><td>Foundry agent</td><td>Activity host, as an <code>application/vnd.microsoft.card.adaptive</code> attachment with the full text fallback</td><td>1.5</td><td>Everything. Menu buttons use <code>messageBack</code>.</td><td>Nothing. This is the reference build.</td></tr>
+      <tr><td>Copilot Studio agent</td><td>Message or Question node with an Adaptive Card, or Ask with Adaptive Card to collect input</td><td>1.5 in Teams, 1.6 in web chat</td><td>Everything. Topics read <code>actionId</code> from the submit data; <code>messageBack</code> only matters in Teams.</td><td>Paste the card JSON into the node. Keep a text message next to it as the fallback.</td></tr>
+      <tr><td>Declarative agent with an API plugin</td><td><code>response_semantics.static_template</code> in the plugin manifest, filled from the API with <code>${}</code> expressions</td><td>1.5</td><td>Only <code>Action.OpenUrl</code> is documented. No inputs.</td><td>One column. Add the image and link domains to <code>validDomains</code>, or Copilot won't show them.</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="block" id="levers"><div class="wrap">
+  <div class="head"><span class="eyebrow">Brand levers</span><h2>Where __BRAND__ branding can and can't reach</h2>
+    <p class="muted">Checked against Microsoft's current Teams and Copilot card documentation. Teams ignores a card's own host config, so fonts and hex colours never reach the screen. Images, icons and structure do.</p></div>
+  <div class="tablewrap"><table class="levers">
+    <thead><tr><th>Lever</th><th>Branded?</th><th>How we use it</th></tr></thead>
+    <tbody>
+      <tr><td>Fonts</td><td><span class="no">No</span></td><td>Teams always uses its own font. The brand font only reaches people inside images.</td></tr>
+      <tr><td>Text, container, table and button colours</td><td><span class="no">No hex</span></td><td>Named colours only (Accent, Good, Warning, Attention), and Teams picks the shade. Used for meaning, never decoration.</td></tr>
+      <tr><td>Gradient bar</td><td><span class="yes">Yes, exact</span></td><td>A 6px stretched image of __C1__ → __C2__ → __C3__ → __C4__ on every card.</td></tr>
+      <tr><td>Logo</td><td><span class="yes">Yes, exact</span></td><td>Image with themedUrls, so light and dark each get the right version.</td></tr>
+      <tr><td>Backgrounds and bands</td><td><span class="yes">Yes, exact</span></td><td>Seven brand surfaces as images: banners, Container backgrounds, colour stat tiles and a header on colour. Text on them is color Light. No words baked in.</td></tr>
+      <tr><td>Progress bar</td><td><span class="yes">Yes, exact</span></td><td>The done part is the gradient image, so progress is in brand colours.</td></tr>
+      <tr><td>Agent icon and avatar</td><td><span class="yes">Yes, exact</span></td><td>In the app manifest: a 192px full-bleed colour icon on a flat brand background, a 32px outline icon, and <code>accentColor</code>. The avatar beside every reply comes from here, so it is the most visible brand mark. Not part of the card JSON.</td></tr>
+      <tr><td>Copilot Studio web chat on your own sites</td><td><span class="yes">Yes, fonts and hex</span></td><td>When a Copilot Studio agent is embedded in a page we host, Web Chat's own style options and card host config apply, so the brand font and hex colours work there. Teams and Microsoft 365 Copilot still use their own.</td></tr>
+      <tr><td>Charts</td><td><span class="some">Named palette</span></td><td>Teams chart colours are palette names, not hex. Pick the palette names closest to your brand colours, in the same order everywhere.</td></tr>
+      <tr><td>Structure, voice and hierarchy</td><td><span class="yes">Yes</span></td><td>The same frame, five text levels, status words and plain copy on every agent. This is what makes cards recognisably __BRAND__.</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="block" id="hierarchy"><div class="wrap">
+  <div class="head"><span class="eyebrow">Hierarchy</span><h2>Five levels, read in order</h2>
+    <p class="muted">Teams gives cards only a few sizes and two weights, so hierarchy comes from using each one for a single job, putting the answer first, and grouping with space. Same report, before and after.</p></div>
+  <div class="ladder">
+    <div><span class="lv">1</span><b>Title</b><span>Large, Bolder, heading style</span></div>
+    <div><span class="lv">2</span><b>Lead</b><span>Medium, Bolder, the answer in one line</span></div>
+    <div><span class="lv">3</span><b>Section</b><span>Default, Bolder, Large space above</span></div>
+    <div><span class="lv">4</span><b>Body</b><span>Default</span></div>
+    <div><span class="lv">5</span><b>Metadata</b><span>Small, subtle: subtitle, footer, captions</span></div>
+  </div>
+  <div class="compare">
+    <div><div class="label">Before: everything at body weight, the number buried in a sentence</div><div id="cmp-before"></div></div>
+    <div><div class="label">After: status, lead, a section heading, space between groups</div><div id="cmp-after"></div></div>
+  </div>
+  <ul class="changes">
+    <li><b>Status line</b> under the subtitle tells people the state before they read anything.</li>
+    <li><b>Lead line</b> puts the number or outcome first, in Medium Bolder. The sentence after it gives detail.</li>
+    <li><b>Title up a step</b> to Large with the heading style, subtitle down to Small, so the two stop competing.</li>
+    <li><b>Large spacing between groups</b>, Small within a group. Sections read as blocks without extra lines.</li>
+    <li><b>One emphasis per card</b>: a lead, or a callout, or stat tiles. Errors use a plain "How to fix it" box instead of a second red block.</li>
+  </ul>
+</div></section>
+
+<section class="block" id="backgrounds"><div class="wrap">
+  <div class="head"><span class="eyebrow">Backgrounds</span><h2>Brand colour, as surfaces</h2>
+    <p class="muted">Teams won't take a hex colour, but it will show an image. So every BrandOS background is a small image used as a banner or a Container background, with text set to Light, which Teams draws white in both themes. Each one is dark enough for white text. Same welcome card, eight treatments.</p></div>
+  <div class="bggrid" id="bg-list"></div>
+</div></section>
+
+<section class="block" id="components"><div class="wrap">
+  <div class="head"><span class="eyebrow">Components</span><h2>Each element, branded</h2>
+    <p class="muted">The building blocks, one at a time, with the rule that keeps them consistent. Open JSON to copy the element.</p></div>
+  <div id="component-list"></div>
+</div></section>
+
+<section class="block" id="examples"><div class="wrap">
+  <div class="head"><span class="eyebrow">Examples</span><h2>Components together</h2>
+    <p class="muted">Complete replies built from the components. Each one is the full card JSON with its text fallback, ready to send.</p></div>
+  <div class="examples" id="example-list"></div>
+</div></section>
+
+<section class="block" id="delivery"><div class="wrap">
+  <div class="head"><span class="eyebrow">Delivery rules</span><h2>Getting the card to the person</h2>
+    <p class="muted">From the Adaptive Cards with text fallback pattern. The card is optional; the text is the answer.</p></div>
+  <div class="rules">
+    <div class="item"><h3>Text first</h3><ul>
+      <li>Build one channel-neutral envelope: complete <code>text</code> plus optional <code>adaptive_card</code>.</li>
+      <li>Attach the card only when the host supports <code>application/vnd.microsoft.card.adaptive</code>.</li>
+      <li>Foundry: send through an Activity host, never as JSON inside a text response.</li>
+      <li>Copilot Studio: send the card from a Message, Question or Ask with Adaptive Card node, with a text message beside it.</li>
+      <li>If the attachment fails, send the full text fallback.</li></ul></div>
+    <div class="item"><h3>Actions are promises</h3><ul>
+      <li>Every button is a real capability. No dead actions; offer an approved fallback instead.</li>
+      <li>Every button carries an <code>actionId</code>. In Teams, menu buttons also use <code>messageBack</code>, so a click takes the same route as typing it.</li>
+      <li>Clause or detail views use <code>Action.ShowCard</code>, with no model call.</li>
+      <li>Treat submit data as untrusted and validate it like typed text.</li></ul></div>
+    <div class="item"><h3>Values come from code</h3><ul>
+      <li>Links, figures and source URLs come from deterministic code and an allow-list, never from the model.</li>
+      <li>OpenUrl actions use HTTPS. For plugins, every image and link domain is in <code>validDomains</code>.</li>
+      <li>No secrets or confidential document content in card JSON. Keep SharePoint permission trimming.</li></ul></div>
+    <div class="item"><h3>Welcome and testing</h3><ul>
+      <li>Send the welcome once, from the member-added <code>conversationUpdate</code>. A text command reopens it.</li>
+      <li>Test card JSON and text fallback separately, with parity checks between them.</li>
+      <li>Accept in Teams and in Microsoft 365 Copilot separately, on the deployed version.</li></ul></div>
+  </div>
+</div></section>
+</main>
+<footer class="end"><div class="wrap">BrandOS Adaptive Cards · Previews use a Teams-like host config drawn with the Adaptive Cards renderer 3.0.4, so final rendering can differ slightly. The logo is a placeholder mark; replace the <code>YOUR-CDN</code> URLs with the hosted gradient bar and light and dark logo files.</div></footer>
+
+<script>/* Adaptive Cards renderer, MIT licence, inlined by build.mjs */
+__RENDERER__
+</script>
+<script>
+window.BRANDOS_CARDS = __CARDS__;
+</script>
+<script>
+(function () {
+  const { ASSET, components, examples } = window.BRANDOS_CARDS;
+  const svgUri = (s) => "data:image/svg+xml," + encodeURIComponent(s).replace(/'/g, "%27");
+  const BAR = svgUri("<svg xmlns='http://www.w3.org/2000/svg' width='2400' height='6' preserveAspectRatio='none' viewBox='0 0 600 6'><defs><linearGradient id='g'><stop offset='0' stop-color='__C1__'/><stop offset='.4' stop-color='__C2__'/><stop offset='.62' stop-color='__C3__'/><stop offset='1' stop-color='__C4__'/></linearGradient></defs><rect width='600' height='6' fill='url(#g)'/></svg>");
+  const S = (inner, defs = "") => `<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='240' viewBox='0 0 1200 240' preserveAspectRatio='xMidYMid slice'><defs>${defs}</defs>${inner}</svg>`;
+  const arcs = (o) => `<circle cx='1030' cy='250' r='190' fill='none' stroke='#fff' stroke-opacity='${o}' stroke-width='2'/><circle cx='1030' cy='250' r='130' fill='none' stroke='#fff' stroke-opacity='${o * .8}' stroke-width='2'/>`;
+  const rg = (id, cx, cy, r, col, op) => `<radialGradient id='${id}' cx='${cx}' cy='${cy}' r='${r}'><stop offset='0' stop-color='${col}' stop-opacity='${op}'/><stop offset='1' stop-color='${col}' stop-opacity='0'/></radialGradient>`;
+  const BG = {
+    primary: svgUri(S(`<rect width='1200' height='240' fill='__C1__'/><rect width='1200' height='240' fill='url(#a)'/><rect width='1200' height='240' fill='url(#b)'/>${arcs(.14)}`, rg("a", ".88", ".1", ".7", "__C2__", ".75") + rg("b", ".05", "1", ".5", "__P_DEEP__", ".8"))),
+    secondary: svgUri(S(`<rect width='1200' height='240' fill='url(#l)'/><rect width='1200' height='240' fill='url(#a)'/>${arcs(.2)}`, "<linearGradient id='l' x1='0' y1='0' x2='1' y2='.3'><stop offset='0' stop-color='__S_DEEP__'/><stop offset='1' stop-color='__S_MID__'/></linearGradient>" + rg("a", ".8", "0", ".6", "__C1__", ".45"))),
+    accent: svgUri(S(`<rect width='1200' height='240' fill='url(#l)'/><rect width='1200' height='240' fill='url(#a)'/>${arcs(.18)}`, "<linearGradient id='l' x1='0' y1='0' x2='1' y2='.4'><stop offset='0' stop-color='__A_DEEP__'/><stop offset='1' stop-color='__A_MID__'/></linearGradient>" + rg("a", ".9", ".05", ".6", "__C1__", ".55"))),
+    blend: svgUri(S(`<rect width='1200' height='240' fill='url(#l)'/>${arcs(.16)}`, "<linearGradient id='l' x1='0' y1='0' x2='1' y2='.3'><stop offset='0' stop-color='__C1__'/><stop offset='1' stop-color='__A_MID__'/></linearGradient>")),
+    mesh: svgUri(S(`<rect width='1200' height='240' fill='__P_DARK__'/><rect width='1200' height='240' fill='url(#a)'/><rect width='1200' height='240' fill='url(#b)'/><rect width='1200' height='240' fill='url(#c)'/>`, rg("a", ".12", ".95", ".55", "__S_MID__", ".9") + rg("b", ".92", ".05", ".55", "__A_MID__", ".95") + rg("c", ".55", ".4", ".35", "__PS_MIX__", ".6"))),
+    night: svgUri(S(`<rect width='1200' height='240' fill='__NIGHT__'/><rect width='1200' height='240' fill='url(#a)'/><rect width='1200' height='240' fill='url(#b)'/>${arcs(.12)}`, rg("a", ".9", "1", ".55", "__C3__", ".45") + rg("b", "1", "0", ".45", "__C4__", ".4"))),
+  };
+  const BANNER = svgUri(`<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='240' viewBox='0 0 1200 240'><defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='.4'><stop offset='0' stop-color='__C1__'/><stop offset='.42' stop-color='__C2__'/><stop offset='.64' stop-color='__C3__'/><stop offset='1' stop-color='__C4__'/></linearGradient><radialGradient id='r' cx='.85' cy='.2' r='.6'><stop offset='0' stop-color='#fff' stop-opacity='.28'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient></defs><rect width='1200' height='240' fill='url(#b)'/><rect width='1200' height='240' fill='url(#r)'/><circle cx='1030' cy='250' r='190' fill='none' stroke='#fff' stroke-opacity='.18' stroke-width='2'/><circle cx='1030' cy='250' r='130' fill='none' stroke='#fff' stroke-opacity='.14' stroke-width='2'/></svg>`);
+  const TRACK = svgUri("<svg xmlns='http://www.w3.org/2000/svg' width='2400' height='8' preserveAspectRatio='none' viewBox='0 0 600 8'><rect width='600' height='8' fill='#8A8A8A' fill-opacity='.3'/></svg>");
+  const mark = (bg, fg) => svgUri(`<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><defs><linearGradient id='m' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='__C1__'/><stop offset='.55' stop-color='__C3__'/><stop offset='1' stop-color='__C4__'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='${bg}'/><text x='32' y='44' font-family='Arial, Helvetica, sans-serif' font-size='32' font-weight='700' text-anchor='middle' fill='${fg}'>__LETTER__</text></svg>`);
+  const LOGO = { light: mark("url(#m)", "#fff"), dark: mark("#fff", "__C3__") };
+
+  const base = (dark) => {
+    const fg = dark ? { default: "#FFFFFF", subtle: "#ADADAD" } : { default: "#242424", subtle: "#616161" };
+    const col = (d, s) => ({ default: d, subtle: s || d });
+    const fcs = {
+      default: col(fg.default, fg.subtle), dark: col(fg.default, fg.subtle), light: col("#FFFFFF", "#F3E9F1"),
+      accent: col(dark ? "#7F85F5" : "#5B5FC7"), good: col(dark ? "#92C353" : "#237B4B"),
+      warning: col(dark ? "#FFAA44" : "#835B00"), attention: col(dark ? "#F9526B" : "#C4314B"),
+    };
+    const style = (bg) => ({ backgroundColor: bg, foregroundColors: fcs });
+    return {
+      fontFamily: "'Segoe UI', system-ui, -apple-system, sans-serif",
+      supportsInteractivity: true,
+      spacing: { small: 8, default: 12, medium: 16, large: 20, extraLarge: 24, padding: 16 },
+      separator: { lineThickness: 1, lineColor: dark ? "#3D3D3D" : "#E0E0E0" },
+      fontTypes: { default: { fontFamily: "'Segoe UI', system-ui, sans-serif", fontSizes: { small: 12, default: 14, medium: 16, large: 20, extraLarge: 24 }, fontWeights: { lighter: 300, default: 400, bolder: 600 } },
+        monospace: { fontFamily: "Consolas, monospace", fontSizes: { small: 12, default: 14, medium: 16, large: 20, extraLarge: 24 }, fontWeights: { lighter: 300, default: 400, bolder: 600 } } },
+      containerStyles: {
+        default: style(dark ? "#292929" : "#FFFFFF"), emphasis: style(dark ? "#3A3A3A" : "#F0F0F0"),
+        accent: style(dark ? "#2F2F4A" : "#E8EBFA"), good: style(dark ? "#1F3320" : "#E7F2DA"),
+        warning: style(dark ? "#3D3214" : "#FBF6D9"), attention: style(dark ? "#3E1F25" : "#FCF4F6"),
+      },
+      imageSizes: { small: 32, medium: 52, large: 100 },
+      actions: { maxActions: 5, spacing: "Default", buttonSpacing: 8, showCard: { actionMode: "Inline", inlineTopMargin: 12 }, actionsOrientation: "Horizontal", actionAlignment: "Left" },
+      inputs: { label: { inputSpacing: "Small", requiredInputs: { suffix: " *", suffixColor: "Attention" }, optionalInputs: {} }, errorMessage: { size: "Small", spacing: "Small" } },
+      factSet: { title: { color: "Default", size: "Default", isSubtle: true, weight: "Default", wrap: true, maxWidth: 160 }, value: { color: "Default", size: "Default", weight: "Default", wrap: true }, spacing: 12 },
+      table: { cellSpacing: 8 },
+    };
+  };
+
+  function md(src) {
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const inline = (s) => esc(s)
+      .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|\W)_([^_]+)_(?=\W|$)/g, "$1<em>$2</em>");
+    const lines = src.split("\n"); let out = "", list = null;
+    for (const raw of lines) {
+      const line = raw.replace(/ {2}$/, "");
+      const ul = /^- (.*)/.exec(line), ol = /^\d+\. (.*)/.exec(line);
+      const kind = ul ? "ul" : ol ? "ol" : null;
+      if (list && kind !== list) { out += `</${list}>`; list = null; }
+      if (kind) { if (!list) { out += `<${kind}>`; list = kind; } out += `<li>${inline((ul || ol)[1])}</li>`; }
+      else out += (out && !out.endsWith(">") ? "<br>" : (out ? "<br>" : "")) + inline(line);
+    }
+    if (list) out += `</${list}>`;
+    return `<p>${out}</p>`;
+  }
+
+  if (window.AdaptiveCards) AdaptiveCards.AdaptiveCard.onProcessMarkdown = (text, r) => { r.outputHtml = md(text); r.didProcess = true; };
+
+  function forPreview(card, dark) {
+    let s = JSON.stringify(card); Object.keys(BG).forEach((k) => { s = s.split(ASSET.bg[k]).join(BG[k]); }); s = s.split(ASSET.bg.gradient).join(BANNER).split(ASSET.bar).join(BAR).split(ASSET.track).join(TRACK)
+      .split(ASSET.logoDark).join(LOGO.dark).split(ASSET.logo).join(dark ? LOGO.dark : LOGO.light);
+    return JSON.parse(s);
+  }
+
+  function render(host, card, dark) {
+    if (!window.AdaptiveCards) { host.textContent = "The card renderer could not load. The JSON below is unaffected."; return; }
+    const ac = new AdaptiveCards.AdaptiveCard();
+    ac.hostConfig = new AdaptiveCards.HostConfig(base(dark));
+    ac.onExecuteAction = () => {};
+    try { ac.parse(forPreview(card, dark)); host.appendChild(ac.render()); }
+    catch (e) { host.textContent = "Could not render: " + e.message; }
+  }
+
+  function frames(card, id) {
+    const box = document.createElement("div"); box.className = "previews";
+    [["light", false, "Teams light"], ["dark", true, "Teams dark"]].forEach(([cls, dark, label]) => {
+      const f = document.createElement("div"); f.className = "frame " + cls;
+      f.innerHTML = `<div class="who"><span class="avatar" aria-hidden="true">__LETTER__</span><b>__BRAND__ Agent</b><span>9:10 AM</span><span class="theme-tag">${label}</span></div>`;
+      const h = document.createElement("div"); h.className = "cardhost"; f.appendChild(h);
+      box.appendChild(f); render(h, card, dark);
+    });
+    return box;
+  }
+
+  const HOSTNAMES = { foundry: "Foundry", studio: "Copilot Studio", plugin: "Copilot plugin" };
+  function hostChips(h) {
+    const wrap = document.createElement("div"); wrap.style.display = "flex"; wrap.style.flexDirection = "column"; wrap.style.gap = "6px";
+    const row = document.createElement("div"); row.className = "hosts";
+    const notes = [];
+    Object.keys(HOSTNAMES).forEach((k) => {
+      const [state, note] = (h && h[k]) || ["yes", ""];
+      const s = document.createElement("span"); s.className = "host h-" + state; s.textContent = HOSTNAMES[k];
+      s.title = note || "Supported"; row.appendChild(s);
+      if (note && state !== "yes") notes.push(HOSTNAMES[k] + ": " + note);
+    });
+    wrap.appendChild(row);
+    if (notes.length) { const n = document.createElement("div"); n.className = "hostnote"; n.textContent = notes.join(" "); wrap.appendChild(n); }
+    return wrap;
+  }
+  const kb = (o) => (new Blob([JSON.stringify(o)]).size / 1024).toFixed(1);
+  function codeBlock(title, content, cls) {
+    const d = document.createElement("details"); d.className = "code";
+    const s = document.createElement("summary"); s.textContent = title;
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "Copy";
+    s.appendChild(b);
+    const body = document.createElement("div"); body.className = "body";
+    const pre = document.createElement("pre"); if (cls) pre.className = cls; pre.textContent = content; pre.tabIndex = 0;
+    body.appendChild(pre); d.append(s, body);
+    b.addEventListener("click", (e) => {
+      e.preventDefault(); e.stopPropagation(); d.open = true;
+      const done = () => { b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1500); };
+      const sel = () => { const r = document.createRange(); r.selectNodeContents(pre); const w = getSelection(); w.removeAllRanges(); w.addRange(r); b.textContent = "Selected, press Ctrl+C"; };
+      try { navigator.clipboard.writeText(content).then(done, sel); } catch (_) { sel(); }
+    });
+    return d;
+  }
+
+  // Components
+  const cl = document.getElementById("component-list"); let group = null;
+  components.forEach((c) => {
+    if (c.group !== group) { group = c.group; const g = document.createElement("div"); g.className = "group-title"; g.textContent = group; cl.appendChild(g); }
+    const row = document.createElement("div"); row.className = "spec"; row.id = "c-" + c.id;
+    const info = document.createElement("div"); info.className = "info";
+    info.innerHTML = `<h3>${c.name}</h3><div><div class="label">Use for</div><p>${c.use}</p></div><div><div class="label">BrandOS rule</div><p>${c.rule}</p></div>`;
+    info.appendChild(hostChips(c.hosts));
+    info.appendChild(codeBlock("JSON", JSON.stringify(c.snippet, null, 2)));
+    const right = document.createElement("div"); right.style.minWidth = "0"; right.appendChild(frames(c.card));
+    row.append(info, right); cl.appendChild(row);
+  });
+
+  // Examples
+  const el = document.getElementById("example-list");
+  examples.forEach((x) => {
+    const wrap = document.createElement("article"); wrap.className = "example"; wrap.id = "e-" + x.id;
+    const size = kb(x.card);
+    wrap.innerHTML = `<div class="top"><h3>${x.name}</h3><p>${x.note}</p><span class="meta"><span class="pill">${size} KB of 26 KB</span><span class="pill">${(n => n + (n === 1 ? " action" : " actions"))(x.card.actions ? x.card.actions.length : 0)}</span></span></div>`;
+    wrap.appendChild(hostChips(x.hosts));
+    wrap.appendChild(frames(x.card));
+    const codes = document.createElement("div"); codes.className = "codes";
+    if (x.template) codes.append(codeBlock("Template JSON (static_template)", JSON.stringify(x.template, null, 2)), codeBlock("Sample API response", JSON.stringify(x.sample, null, 2)));
+    else codes.append(codeBlock("Card JSON", JSON.stringify(x.card, null, 2)), codeBlock("Text fallback", x.card.fallbackText, "fallback"));
+    wrap.appendChild(codes); el.appendChild(wrap);
+  });
+
+  // Background experiments
+  const bl = document.getElementById("bg-list");
+  window.BRANDOS_CARDS.backgrounds.forEach((x) => {
+    const w = document.createElement("article"); w.className = "bgitem"; w.id = x.id;
+    w.innerHTML = `<div class="top"><h3>${x.name}</h3><span class="pill">${x.file}</span></div><p>${x.note}</p>`;
+    w.appendChild(frames(x.card)); w.appendChild(codeBlock("Card JSON", JSON.stringify(x.card, null, 2))); bl.appendChild(w);
+  });
+
+  // Before and after
+  document.getElementById("cmp-before").appendChild(frames(window.BRANDOS_CARDS.compare.before));
+  document.getElementById("cmp-after").appendChild(frames(window.BRANDOS_CARDS.compare.after));
+
+  // Theme switch for previews
+  const btns = document.querySelectorAll(".seg button");
+  const setMode = (m) => { document.body.dataset.mode = m; btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === m))); try { localStorage.setItem("acMode", m); } catch (_) {} };
+  btns.forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+  let saved = "both"; try { saved = localStorage.getItem("acMode") || "both"; } catch (_) {}
+  setMode(saved);
+  document.getElementById("loadmsg").hidden = true;
+})();
+</script>

@@ -1,0 +1,132 @@
+{
+  "type": "Table",
+  "spacing": "Medium",
+  "firstRowAsHeader": true,
+  "showGridLines": true,
+  "gridStyle": "default",
+  "columns": [
+    {
+      "width": 1,
+      "horizontalCellContentAlignment": "Left"
+    },
+    {
+      "width": 1,
+      "horizontalCellContentAlignment": "Right"
+    },
+    {
+      "width": 1,
+      "horizontalCellContentAlignment": "Right"
+    }
+  ],
+  "rows": [
+    {
+      "type": "TableRow",
+      "style": "emphasis",
+      "cells": [
+        {
+          "type": "TableCell",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Region",
+              "wrap": true,
+              "weight": "Bolder"
+            }
+          ]
+        },
+        {
+          "type": "TableCell",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Revenue",
+              "wrap": true,
+              "weight": "Bolder"
+            }
+          ]
+        },
+        {
+          "type": "TableCell",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Change",
+              "wrap": true,
+              "weight": "Bolder"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TableRow",
+      "cells": [
+        {
+          "type": "TableCell",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Ontario",
+              "wrap": true
+            }
+          ]
+        },
+        {
+          "type": "TableCell",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "$4.2M",
+              "wrap": true
+            }
+          ]
+        },
+        {
+          "type": "TableCell",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "+6%",
+              "wrap": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TableRow",
+      "cells": [
+        {
+          "type": "TableCell",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Quebec",
+              "wrap": true
+            }
+          ]
+        },
+        {
+          "type": "TableCell",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "$2.9M",
+              "wrap": true
+            }
+          ]
+        },
+        {
+          "type": "TableCell",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "+2%",
+              "wrap": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

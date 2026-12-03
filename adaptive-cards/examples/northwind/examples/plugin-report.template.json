@@ -1,0 +1,120 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "Container",
+      "bleed": true,
+      "spacing": "None",
+      "items": [
+        {
+          "type": "Image",
+          "url": "https://YOUR-CDN/brandos/gradient-bar.png",
+          "size": "Stretch",
+          "height": "6px",
+          "altText": ""
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Medium",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+            {
+              "type": "Image",
+              "url": "https://YOUR-CDN/brandos/insight-logo-light.png",
+              "altText": "Northwind",
+              "width": "32px",
+              "themedUrls": [
+                {
+                  "theme": "Dark",
+                  "url": "https://YOUR-CDN/brandos/insight-logo-dark.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "${reportName}",
+              "style": "heading",
+              "weight": "Bolder",
+              "size": "Large",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "Finance reporting agent",
+              "isSubtle": true,
+              "size": "Small",
+              "spacing": "None",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "● Data as of ${dataDate}",
+              "color": "Good",
+              "weight": "Bolder",
+              "size": "Small",
+              "spacing": "Small",
+              "wrap": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "${formatNumber(total, 1)}M in ${period}, ${change} on the last quarter.",
+      "size": "Medium",
+      "weight": "Bolder",
+      "spacing": "Large",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "By region",
+      "weight": "Bolder",
+      "size": "Default",
+      "style": "heading",
+      "spacing": "Large",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "spacing": "Small",
+      "facts": [
+        {
+          "$data": "${regions}",
+          "title": "${name}",
+          "value": "${revenue} (${change})"
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Source: ${source}",
+      "isSubtle": true,
+      "size": "Small",
+      "separator": true,
+      "spacing": "Large",
+      "wrap": true
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.OpenUrl",
+      "title": "Open report",
+      "url": "${reportUrl}"
+    }
+  ]
+}

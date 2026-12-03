@@ -1,0 +1,10 @@
+{
+  "brand": "Northwind",
+  "gradient": [
+    "#0F766E",
+    "#0D7D97",
+    "#0A7AAC",
+    "#B85510"
+  ],
+  "note": "Every colour here carries white text at 4.7:1 or more."
+}

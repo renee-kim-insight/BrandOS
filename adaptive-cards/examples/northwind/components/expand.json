@@ -1,0 +1,12 @@
+{
+  "type": "Container",
+  "id": "details",
+  "isVisible": false,
+  "items": [
+    {
+      "type": "TextBlock",
+      "text": "Model: Azure AI Translator · Glossary v4 · 2.1 s",
+      "wrap": true
+    }
+  ]
+}

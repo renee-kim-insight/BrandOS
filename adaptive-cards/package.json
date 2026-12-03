@@ -1,0 +1,13 @@
+{
+  "name": "brandos-adaptive-cards",
+  "version": "1.7.0",
+  "private": true,
+  "description": "Brand-themed Adaptive Card components and examples for Foundry and Copilot agents in Teams and Microsoft 365 Copilot.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "adaptivecards": "3.0.4"
+  }
+}

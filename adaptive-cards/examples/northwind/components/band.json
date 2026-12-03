@@ -1,0 +1,26 @@
+{
+  "type": "Container",
+  "spacing": "Large",
+  "roundedCorners": true,
+  "backgroundImage": {
+    "url": "https://YOUR-CDN/brandos/bg-primary.png",
+    "fillMode": "Cover"
+  },
+  "items": [
+    {
+      "type": "TextBlock",
+      "text": "$41,250 CAD",
+      "wrap": true,
+      "color": "Light",
+      "size": "ExtraLarge",
+      "weight": "Bolder"
+    },
+    {
+      "type": "TextBlock",
+      "text": "25 Surface Laptop 7 licences",
+      "wrap": true,
+      "color": "Light",
+      "spacing": "None"
+    }
+  ]
+}

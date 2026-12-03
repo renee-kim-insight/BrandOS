@@ -1,0 +1,67 @@
+{
+  "type": "Container",
+  "spacing": "Large",
+  "items": [
+    {
+      "type": "ColumnSet",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Translating pages",
+              "wrap": true
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "auto",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "3 of 5",
+              "wrap": true,
+              "weight": "Bolder"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Small",
+      "columns": [
+        {
+          "type": "Column",
+          "width": 3,
+          "items": [
+            {
+              "type": "Image",
+              "url": "https://YOUR-CDN/brandos/gradient-bar.png",
+              "size": "Stretch",
+              "height": "8px",
+              "altText": ""
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": 2,
+          "spacing": "None",
+          "items": [
+            {
+              "type": "Image",
+              "url": "https://YOUR-CDN/brandos/progress-track.png",
+              "size": "Stretch",
+              "height": "8px",
+              "altText": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

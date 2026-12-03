@@ -1,0 +1,57 @@
+{
+  "type": "ColumnSet",
+  "spacing": "Medium",
+  "columns": [
+    {
+      "type": "Column",
+      "width": "auto",
+      "verticalContentAlignment": "Top",
+      "items": [
+        {
+          "type": "Image",
+          "url": "https://YOUR-CDN/brandos/insight-logo-light.png",
+          "altText": "Northwind",
+          "width": "32px",
+          "themedUrls": [
+            {
+              "theme": "Dark",
+              "url": "https://YOUR-CDN/brandos/insight-logo-dark.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Column",
+      "width": "stretch",
+      "verticalContentAlignment": "Center",
+      "items": [
+        {
+          "type": "TextBlock",
+          "text": "Translation ready",
+          "style": "heading",
+          "weight": "Bolder",
+          "size": "Large",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "Supplier agreement, Groupe Laurent",
+          "isSubtle": true,
+          "size": "Small",
+          "spacing": "None",
+          "wrap": true
+        },
+        {
+          "type": "TextBlock",
+          "text": "● Ready to download",
+          "color": "Good",
+          "weight": "Bolder",
+          "size": "Small",
+          "spacing": "Small",
+          "wrap": true
+        }
+      ]
+    }
+  ]
+}

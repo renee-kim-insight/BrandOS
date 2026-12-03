@@ -1,0 +1,143 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "msteams": {
+    "width": "Full"
+  },
+  "fallbackText": "**A few details first**\n\nStatement of work agent · Waiting on you\n\nI need these before I draft the SOW for Northwind.\n\nProject code\n\nEngagement type\n\nStart date\n\nStatement of work agent · Draft goes to your OneDrive",
+  "speak": "A few details first. Statement of work agent. I need these before I draft the SOW for Northwind.. Project code. Engagement type",
+  "body": [
+    {
+      "type": "Container",
+      "bleed": true,
+      "spacing": "None",
+      "items": [
+        {
+          "type": "Image",
+          "url": "https://YOUR-CDN/brandos/gradient-bar.png",
+          "size": "Stretch",
+          "height": "6px",
+          "altText": ""
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Medium",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Top",
+          "items": [
+            {
+              "type": "Image",
+              "url": "https://YOUR-CDN/brandos/insight-logo-light.png",
+              "altText": "Northwind",
+              "width": "32px",
+              "themedUrls": [
+                {
+                  "theme": "Dark",
+                  "url": "https://YOUR-CDN/brandos/insight-logo-dark.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "A few details first",
+              "style": "heading",
+              "weight": "Bolder",
+              "size": "Large",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "Statement of work agent",
+              "isSubtle": true,
+              "size": "Small",
+              "spacing": "None",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "● Waiting on you",
+              "color": "Warning",
+              "weight": "Bolder",
+              "size": "Small",
+              "spacing": "Small",
+              "wrap": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "I need these before I draft the SOW for Northwind.",
+      "wrap": true,
+      "spacing": "Large"
+    },
+    {
+      "type": "Input.Text",
+      "id": "code",
+      "label": "Project code",
+      "isRequired": true,
+      "errorMessage": "Enter the project code, for example ATL-104.",
+      "placeholder": "ATL-104"
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "type",
+      "label": "Engagement type",
+      "style": "expanded",
+      "value": "fixed",
+      "choices": [
+        {
+          "title": "Fixed fee",
+          "value": "fixed"
+        },
+        {
+          "title": "Time and materials",
+          "value": "tm"
+        }
+      ]
+    },
+    {
+      "type": "Input.Date",
+      "id": "start",
+      "label": "Start date"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Statement of work agent · Draft goes to your OneDrive",
+      "wrap": true,
+      "isSubtle": true,
+      "size": "Small",
+      "separator": true,
+      "spacing": "Large"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Draft the SOW",
+      "data": {
+        "msteams": {
+          "type": "messageBack",
+          "text": "draft the sow",
+          "displayText": "Draft the SOW"
+        },
+        "actionId": "draft_the_sow"
+      },
+      "style": "positive"
+    }
+  ]
+}
