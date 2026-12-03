@@ -34,28 +34,47 @@ deck.save("q3.pptx")
 
 | Type | Method | Use for |
 |---|---|---|
-| Title | `title(title, subtitle, meta, background)` | The first slide, on a brand surface |
-| Section | `section(title, subtitle, background)` | Numbered section openers |
-| Bullets | `bullets(title, points, lead)` | Up to five points, with an optional lead line |
+| Title | `title(title, subtitle, meta, background, image)` | The first slide; with a photo, it fills the right side |
+| Agenda | `agenda(title, items, eyebrow)` | Numbered rows; strings or (label, detail) pairs, up to eight |
+| Section | `section(title, subtitle, background, image)` | Numbered section openers, on the dark glow by default |
+| Split | `split(title, body, points, image, side)` | Words on one side, a photo bleeding off the other |
+| Bullets | `bullets(title, points, lead, eyebrow, image)` | Up to five points as glass rows, optionally beside a photo |
+| Cards | `cards(title, [(head, body)], eyebrows, background)` | Two to four options or pillars; four go two by two |
 | Two columns | `two_column(title, (head, points), (head, points))` | Comparisons, risks and next steps |
-| Stats | `stats(title, [(value, label)], caption)` | Two to four headline numbers |
+| Stats | `stats(title, [(value, label)], caption)` | Two to four headline numbers, each in its own box |
+| Big number | `big_number(value, label, detail, background)` | The one figure to remember, on the dark glow |
+| Rings | `rings(title, [(0 to 1, label, detail)])` | Shares of a whole, as native doughnut charts |
+| Timeline | `timeline(title, [(when, what, detail)])` | A plan or history, up to five steps |
 | Table | `table(title, headers, rows, numeric, caption)` | Up to seven rows |
-| Chart | `chart(title, categories, {series: values}, kind, number_format)` | Native, editable column, bar or line charts |
-| Quote | `quote(text, attribution, title)` | One pull quote |
-| Image | `image(title, path, alt, caption)` | A picture with alt text |
-| Closing | `closing(title, subtitle, background)` | The last slide |
+| Chart | `chart(title, categories, {series: values}, kind, number_format, lead, points)` | Native, editable column, bar or line charts, optionally with words on the left |
+| Gallery | `gallery(title, images, alts, caption)` | Three to six photos |
+| Photo | `photo(title, image, alt, caption, eyebrow)` | A full-bleed photo with the title over a dark fade |
+| Image | `image(title, path, alt, caption)` | A chart image, screenshot or diagram with its whole frame showing |
+| Quote | `quote(text, attribution, title, image)` | One pull quote, optionally beside a photo |
+| Closing | `closing(title, subtitle, background, contact, image)` | The last slide |
+
+Content slides also take `eyebrow=`, the short brand-coloured label above the title.
 
 `outline([...])` takes the same types as a list of dicts with a `type` key and an optional `notes` key; see `examples/deck.json`.
 
-Markdown outline (`examples/deck.md`): the first `#` is the title slide and the line after it the subtitle; later `#` lines are sections; each `##` is a content slide. A list becomes a bullets slide (a plain sentence above it becomes the lead), a pipe table becomes a table slide, a `> quote - who` line a quote slide, and `Notes:` lines speaker notes.
+Markdown outline (`examples/deck.md`): the first `#` is the title slide and the line after it the subtitle; later `#` lines are sections; each `##` is a content slide. A list becomes a bullets slide (a plain sentence above it becomes the lead), a pipe table a table slide, a `> quote - who` line a quote slide, an image line `![alt](photo.jpg)` on its own a photo slide (with a list, the photo sits beside it), and `Notes:` lines speaker notes.
 
-Backgrounds: `aura` (default, like the BrandOS app), `gradient`, `primary`, `secondary`, `accent`, `blend`, `night`. Pass `fonts_dir=` to `load_brand` (or `--fonts`) to use the brand font's real weights.
+Backgrounds: `aura` (content slides, like the BrandOS app), `glow` (its dark counterpart: sections, big numbers, closing), and `gradient`, `primary`, `secondary`, `accent`, `blend`, `night` for bolder openers. Pass `fonts_dir=` to `load_brand` (or `--fonts`) to use the brand font's real weights.
+
+## Photos
+
+Every photo layout takes a JPG or PNG path and alt text. Photos are cropped to fill (never stretched) and get the app's card corners, or bleed off the slide edge. Use licence-free photography (Pixabay, Pexels or the client's own library) and keep photos out of this repository. With no photo, a panel of the brand glow takes its place, so a layout never has a hole in it.
+
+## Motion
+
+Slides fade into each other, and content rises in on its own in reading order, a beat apart (PowerPoint's Float In effect, 0.6s, 120ms between groups), so people can edit it in the Animation pane. `BrandDeck(brand, animate=False)` gives a static deck; `transition=None` removes the fades, `transition="push"` pushes instead.
 
 ## How the brand shows up
 
-- Like the BrandOS app: every slide on a soft brand aura, with an eyebrow in the brand colour and large Medium titles. Darker surfaces (gradient, primary, night and so on) are there for bolder openers.
-- Content on white featured cards with a soft shadow (stats, tables, charts, two columns) or glass rows (bullets). Stats are separate boxes, never a strip divided by lines.
-- The logo or brand name and the slide number at the bottom. Chart series in the deep primary, secondary and accent, always in that order.
+- The same signatures as BrandOS apps, documents and Adaptive Cards: the gradient hairline along the top of every slide, the aura and its dark glow, a brand-coloured eyebrow above a Medium title, white featured surfaces with soft shadows, glass rows, and boxes for numbers.
+- The logo top left (the on-dark version on dark slides), the deck name top right and the slide number bottom right.
+- Content slides on the aura; sections, big numbers and the close on the glow, so a deck alternates light and dark. Each dark slide moves the light.
+- Chart series and timeline dots in the deep brand colours, always in the same order.
 - The theme itself is rewritten with the brand colours and fonts, so slides people add by hand are on brand too.
 
 ## Rules
@@ -64,7 +83,7 @@ Backgrounds: `aura` (default, like the BrandOS app), `gradient`, `primary`, `sec
 - One idea per slide. Five bullets at most, seven table rows at most, four stats at most.
 - Numbers come from the agent's data, never invented for a chart.
 - The brand font has to be installed where the deck is opened; PowerPoint substitutes otherwise. Licensed font files are never committed.
-- Logos: PowerPoint needs PNG or JPG. If `brand.json` points to an SVG logo, a letter mark is used instead.
+- Logos: PowerPoint needs PNG or JPG, ideally `logo.primary` for light slides and `logo.onDark` for dark ones. If `brand.json` points to an SVG logo, the brand name is set as a wordmark instead.
 
 ## Examples
 

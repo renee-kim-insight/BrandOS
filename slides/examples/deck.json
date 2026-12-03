@@ -1,11 +1,15 @@
 [
   {"type": "title", "title": "Q3 revenue review", "subtitle": "Finance reporting agent", "meta": "Northwind · October 2026"},
+  {"type": "agenda", "title": "What we'll cover", "eyebrow": "Agenda", "items": [["Where we landed", "Revenue, growth and what moved"], ["By region", "Four regions, one standout"], ["What's next", "Risks and next steps"]]},
   {"type": "section", "title": "Where we landed", "subtitle": "Revenue, growth and what moved"},
-  {"type": "stats", "title": "Q3 at a glance", "items": [["$11.6M", "Revenue"], ["+3.8%", "vs Q2"], ["4", "Regions"]], "caption": "All four regions closed their books on Sep 30."},
-  {"type": "bullets", "title": "What changed", "lead": "Ontario carried the quarter.", "points": ["Ontario renewals closed two weeks early", "Alberta lost one mid-size account", "Pricing held across all regions"], "notes": "Mention that one Alberta renewal is still in legal review."},
-  {"type": "table", "title": "Revenue by region", "headers": ["Region", "Revenue", "vs Q2"], "rows": [["Ontario", "$4.2M", "+6.1%"], ["Quebec", "$2.9M", "+2.4%"], ["Alberta", "$1.8M", "−0.7%"], ["BC", "$2.7M", "+4.0%"]], "numeric": [1, 2]},
-  {"type": "chart", "title": "Revenue by region, Q2 and Q3", "categories": ["Ontario", "Quebec", "Alberta", "BC"], "series": {"Q2": [3.96, 2.83, 1.81, 2.6], "Q3": [4.2, 2.9, 1.8, 2.7]}, "number_format": "$0.0\"M\""},
-  {"type": "two_column", "title": "Risks and next steps", "left": ["Risks", ["Alberta renewal in legal review", "FX swing on US contracts"]], "right": ["Next steps", ["Confirm the renewal list with Finance", "Rerun the forecast on Friday"]]},
+  {"type": "stats", "title": "Q3 at a glance", "eyebrow": "Numbers", "items": [["$11.6M", "Revenue"], ["+3.8%", "vs Q2"], ["4", "Regions"]], "caption": "All four regions closed their books on Sep 30."},
+  {"type": "big_number", "value": "+6.1%", "label": "Ontario growth on Q2", "detail": "Renewals closed two weeks early."},
+  {"type": "bullets", "title": "What changed", "eyebrow": "Summary", "lead": "Ontario carried the quarter.", "points": ["Ontario renewals closed two weeks early", "Alberta lost one mid-size account", "Pricing held across all regions"], "notes": "Mention that one Alberta renewal is still in legal review."},
+  {"type": "table", "title": "Revenue by region", "eyebrow": "Detail", "headers": ["Region", "Revenue", "vs Q2"], "rows": [["Ontario", "$4.2M", "+6.1%"], ["Quebec", "$2.9M", "+2.4%"], ["Alberta", "$1.8M", "−0.7%"], ["BC", "$2.7M", "+4.0%"]], "numeric": [1, 2]},
+  {"type": "chart", "title": "Revenue by region, Q2 and Q3", "eyebrow": "Trend", "categories": ["Ontario", "Quebec", "Alberta", "BC"], "series": {"Q2": [3.96, 2.83, 1.81, 2.6], "Q3": [4.2, 2.9, 1.8, 2.7]}, "number_format": "$0.0\"M\"", "lead": "Every region but Alberta grew.", "points": ["Ontario: renewals closed early", "Alberta: one account lost"]},
+  {"type": "rings", "title": "Share of the forecast closed", "eyebrow": "Pipeline", "items": [[0.86, "Ontario", "Ahead of plan"], [0.72, "Quebec", "On plan"], [0.54, "Alberta", "Behind plan"]]},
+  {"type": "cards", "title": "Risks and next steps", "eyebrow": "What's next", "items": [["Alberta renewal", "Still in legal review. May land in Q4."], ["FX swing", "US contracts moved 1.2% with the dollar."], ["Forecast rerun", "Finance reruns it on Friday with the confirmed list."]], "eyebrows": ["Risk", "Risk", "Next step"]},
+  {"type": "timeline", "title": "Close the year", "eyebrow": "Plan", "items": [["Oct 10", "Confirm renewals", "Finance checks the Ontario list."], ["Oct 17", "Rerun forecast", "With the confirmed renewals."], ["Nov 1", "Q4 targets", "Set by region with sales leads."]]},
   {"type": "quote", "title": "Customer voice", "text": "Renewing was the easiest call we made this year.", "attribution": "Operations lead, Ontario client"},
-  {"type": "closing", "title": "Questions?", "subtitle": "The full report is in the Finance workspace"}
+  {"type": "closing", "title": "Questions?", "subtitle": "The full report is in the Finance workspace", "contact": ["Finance reporting agent · Northwind"]}
 ]

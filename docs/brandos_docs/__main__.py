@@ -14,7 +14,7 @@ def main() -> None:
     ap.add_argument("--markdown", required=True, help="Markdown file with the body")
     ap.add_argument("--out", required=True)
     ap.add_argument("--page", choices=["letter", "a4"], default="letter")
-    ap.add_argument("--cover", choices=["aura", "bar", "gradient", "primary", "secondary", "accent", "blend", "night"], default="aura")
+    ap.add_argument("--cover", choices=["aura", "bar", "glow", "gradient", "primary", "secondary", "accent", "blend", "night"], default="aura")
     ap.add_argument("--gradient", help="Four comma-separated hex stops, when the brand has a signature gradient")
     ap.add_argument("--fonts", help="Folder with the brand's licensed font files: real weights, embedded when the licence allows")
     a = ap.parse_args()

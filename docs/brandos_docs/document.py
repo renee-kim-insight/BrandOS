@@ -20,7 +20,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor, Emu
 
-from .brand import Brand, WHITE, aura, gradient_bar, mix, surface
+from .brand import Brand, WHITE, aura, glow, gradient_bar, mix, surface
 from .embed import embed_fonts
 
 PAGE = {"letter": (Inches(8.5), Inches(11)), "a4": (Inches(8.27), Inches(11.69))}
@@ -264,6 +264,18 @@ class BrandDocument:
             img, h = gradient_bar(b, self._tmp / "edge.png", 2550, 24), Emu(int(page_w * 24 / 2550))
         elif cover == "aura":
             img, h = aura(b, self._tmp / "aura.png", 2550, 1250, fade=True), Emu(int(page_w * 1250 / 2550))
+        elif cover == "glow":
+            img, h = glow(b, self._tmp / "band.png", 2550, 300), Emu(int(page_w * 300 / 2550))
+        elif cover in ("primary", "secondary", "accent", "ink", "paper", "gradient"):
+            # Flat brand colour (or the plain brand gradient), the same fills the decks use.
+            from PIL import Image as _I
+            from .brand import BLACK, _gradient_strip
+            fills = {"primary": b.deep[0], "secondary": b.deep[1], "accent": b.deep[2],
+                     "ink": mix(b.primary, BLACK, 0.82), "paper": mix(b.primary, WHITE, 0.955)}
+            band = _gradient_strip([b.deep[0], b.gradient[1], b.gradient[2]], 2550, 300) if cover == "gradient" else _I.new("RGB", (2550, 300), fills[cover])
+            img = self._tmp / "band.png"
+            band.save(img)
+            h = Emu(int(page_w * 300 / 2550))
         else:
             img, h = surface(b, cover, self._tmp / "band.png", 2550, 300), Emu(int(page_w * 300 / 2550))
         self._cover_h, self._cover = h, cover

@@ -308,3 +308,35 @@ def aura(brand: Brand, path: Path, w: int = 1920, h: int = 1080, fade: bool = Fa
         img = Image.composite(Image.new("RGB", (w, h), WHITE), img, mask.point(lambda v: min(255, int(v * 1.15))))
     img.save(path, quality=92)
     return path
+
+
+def glow(brand: Brand, path: Path, w: int = 1920, h: int = 1080, variant: int = 0) -> Path:
+    """The dark counterpart of the aura: near-black with a trace of the primary, lit by soft brand-colour
+    glows. For section openers, big numbers and closing slides. `variant` moves the light, so a deck's
+    dark slides don't all look the same."""
+    p, s, a = brand.primary, brand.secondary, brand.accent
+    base = mix(p, BLACK, 0.9)
+    img = Image.new("RGB", (w, h), base)
+    layouts = (
+        ((0.05, 1.05, 0.62, p, 0.85), (0.38, 1.0, 0.42, s, 0.45), (1.0, -0.1, 0.4, a, 0.35)),
+        ((1.0, 1.0, 0.6, p, 0.85), (0.7, 1.08, 0.38, s, 0.5), (0.0, 0.0, 0.36, a, 0.3)),
+        ((0.5, 1.15, 0.7, p, 0.9), (0.15, 1.0, 0.35, a, 0.35), (0.9, 1.0, 0.35, s, 0.45)),
+    )
+    for cx, cy, r, col, k in layouts[variant % len(layouts)]:
+        img = _glow(img, cx, cy, r, col, k)
+    img.save(path, quality=92)
+    return path
+
+
+def scrim(path: Path, w: int = 1920, h: int = 1080, start: float = 0.35, colour: str = BLACK, alpha: float = 0.78) -> Path:
+    """A transparent-to-dark gradient from `start` (0 to 1 of the height) to the bottom, so white text
+    on a photo always reads."""
+    r, g, b = rgb(colour)
+    mask = Image.new("L", (1, h))
+    for y in range(h):
+        t = max(0.0, (y / h - start) / (1 - start))
+        mask.putpixel((0, y), int(255 * alpha * (t ** 1.4)))
+    img = Image.new("RGBA", (w, h), (r, g, b, 255))
+    img.putalpha(mask.resize((w, h)))
+    img.save(path)
+    return path

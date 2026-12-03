@@ -11,3 +11,6 @@ dependencies = ["python-pptx>=1.0", "Pillow>=10", "lxml>=4.9", "fonttools>=4.40"
 
 [tool.setuptools]
 packages = ["brandos_slides"]
+
+[tool.setuptools.package-data]
+brandos_slides = ["icons/*.png", "icons/LICENSE-lucide.txt"]
