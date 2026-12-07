@@ -1,6 +1,6 @@
 ## Summary
 
-From January 12, every new agent at Northwind ships with the brand card set. Existing agents move over by the end of Q1.
+From January 12, every new agent at {brand} ships with the brand card set. Existing agents move over by the end of Q1.
 
 ## What changes for teams
 

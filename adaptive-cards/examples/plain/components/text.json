@@ -1,0 +1,31 @@
+[
+  {
+    "type": "TextBlock",
+    "text": "Totals moved by 2.4%.",
+    "wrap": true,
+    "size": "Medium",
+    "weight": "Bolder",
+    "spacing": "Large"
+  },
+  {
+    "type": "TextBlock",
+    "text": "What changed",
+    "wrap": true,
+    "weight": "Bolder",
+    "size": "Default",
+    "spacing": "Large",
+    "style": "heading"
+  },
+  {
+    "type": "TextBlock",
+    "text": "The Q3 forecast now includes the Ontario renewals.",
+    "wrap": true
+  },
+  {
+    "type": "TextBlock",
+    "text": "Updated 9:10 AM · 3 sources",
+    "wrap": true,
+    "isSubtle": true,
+    "size": "Small"
+  }
+]

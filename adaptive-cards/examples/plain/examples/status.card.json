@@ -1,0 +1,313 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "msteams": {
+    "width": "Full"
+  },
+  "fallbackText": "**Reviewing contract**\n\nContract review agent · In progress\n\nChecking clauses against the playbook.\n\nClauses checked\n\n18 of 30\n\n✓\n\nRead the contract, 42 pages\n\n✓\n\nFound 30 clauses to check\n\n●\n\nChecking them against the playbook\n\n○\n\nWrite the summary\n\nContract review agent · About 2 minutes left",
+  "speak": "Reviewing contract. Contract review agent. Checking clauses against the playbook.. Clauses checked. 18 of 30",
+  "body": [
+    {
+      "type": "Container",
+      "bleed": true,
+      "spacing": "None",
+      "items": [
+        {
+          "type": "Image",
+          "url": "https://YOUR-CDN/brandos/gradient-bar.png",
+          "size": "Stretch",
+          "height": "6px",
+          "altText": ""
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Medium",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "auto",
+          "verticalContentAlignment": "Top",
+          "items": [
+            {
+              "type": "Image",
+              "url": "https://YOUR-CDN/brandos/logo-light.png",
+              "altText": "Plain",
+              "width": "32px",
+              "themedUrls": [
+                {
+                  "theme": "Dark",
+                  "url": "https://YOUR-CDN/brandos/logo-dark.png"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "verticalContentAlignment": "Center",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Reviewing contract",
+              "style": "heading",
+              "weight": "Bolder",
+              "size": "Large",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "Contract review agent",
+              "isSubtle": true,
+              "size": "Small",
+              "spacing": "None",
+              "wrap": true
+            },
+            {
+              "type": "TextBlock",
+              "text": "● In progress",
+              "color": "Accent",
+              "weight": "Bolder",
+              "size": "Small",
+              "spacing": "Small",
+              "wrap": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Checking clauses against the playbook.",
+      "wrap": true,
+      "size": "Medium",
+      "weight": "Bolder",
+      "spacing": "Large"
+    },
+    {
+      "type": "Container",
+      "spacing": "Large",
+      "items": [
+        {
+          "type": "ColumnSet",
+          "columns": [
+            {
+              "type": "Column",
+              "width": "stretch",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "Clauses checked",
+                  "wrap": true
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": "auto",
+              "items": [
+                {
+                  "type": "TextBlock",
+                  "text": "18 of 30",
+                  "wrap": true,
+                  "weight": "Bolder"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ColumnSet",
+          "spacing": "Small",
+          "columns": [
+            {
+              "type": "Column",
+              "width": 18,
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "https://YOUR-CDN/brandos/gradient-bar.png",
+                  "size": "Stretch",
+                  "height": "8px",
+                  "altText": ""
+                }
+              ]
+            },
+            {
+              "type": "Column",
+              "width": 12,
+              "spacing": "None",
+              "items": [
+                {
+                  "type": "Image",
+                  "url": "https://YOUR-CDN/brandos/progress-track.png",
+                  "size": "Stretch",
+                  "height": "8px",
+                  "altText": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Small",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "20px",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "✓",
+              "wrap": true,
+              "color": "Good",
+              "weight": "Bolder",
+              "isSubtle": false
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Read the contract, 42 pages",
+              "wrap": true,
+              "isSubtle": false,
+              "weight": "Default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Small",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "20px",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "✓",
+              "wrap": true,
+              "color": "Good",
+              "weight": "Bolder",
+              "isSubtle": false
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Found 30 clauses to check",
+              "wrap": true,
+              "isSubtle": false,
+              "weight": "Default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Small",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "20px",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "●",
+              "wrap": true,
+              "color": "Accent",
+              "weight": "Bolder",
+              "isSubtle": false
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Checking them against the playbook",
+              "wrap": true,
+              "isSubtle": false,
+              "weight": "Bolder"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "ColumnSet",
+      "spacing": "Small",
+      "columns": [
+        {
+          "type": "Column",
+          "width": "20px",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "○",
+              "wrap": true,
+              "color": "Default",
+              "weight": "Bolder",
+              "isSubtle": true
+            }
+          ]
+        },
+        {
+          "type": "Column",
+          "width": "stretch",
+          "items": [
+            {
+              "type": "TextBlock",
+              "text": "Write the summary",
+              "wrap": true,
+              "isSubtle": true,
+              "weight": "Default"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "Contract review agent · About 2 minutes left",
+      "wrap": true,
+      "isSubtle": true,
+      "size": "Small",
+      "separator": true,
+      "spacing": "Large"
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Cancel",
+      "data": {
+        "msteams": {
+          "type": "messageBack",
+          "text": "cancel",
+          "displayText": "Cancel"
+        },
+        "actionId": "cancel"
+      }
+    }
+  ]
+}

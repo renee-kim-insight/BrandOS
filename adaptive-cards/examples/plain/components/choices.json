@@ -1,0 +1,17 @@
+{
+  "type": "Input.ChoiceSet",
+  "id": "tone",
+  "label": "Tone",
+  "style": "expanded",
+  "value": "formal",
+  "choices": [
+    {
+      "title": "Formal",
+      "value": "formal"
+    },
+    {
+      "title": "Neutral",
+      "value": "neutral"
+    }
+  ]
+}

@@ -2,7 +2,9 @@
 
 Brand-themed Word documents for agents. An agent writes Markdown as usual; `brandos_docs` turns it into a `.docx` in the brand, from the same `brand.json` that `apps/` and `adaptive-cards/` use.
 
-![Northwind example report, proposal and memo](examples/northwind/preview.png)
+**Works on its own.** Download just this folder: it has everything it needs (Python 3.10+). Two example brands come with it in `examples/`: `insight.brand.json` (Insight) and `plain.brand.json` (unbranded). To make a `brand.json` for another brand, copy one of them, or use the BrandOS app tools in `apps/`.
+
+![Insight example report, proposal and memo](examples/insight/preview.png)
 
 ## Install
 
@@ -82,6 +84,6 @@ Options: `page="letter"` or `"a4"`, `cover=` one of `aura` (default), `glow`, `b
 
 ## Examples
 
-`python examples/build.py` (from this folder) rebuilds `examples/northwind/report.docx` and `memo.docx` from `examples/*.md`, and `proposal.docx`, which uses most of the components.
+`python examples/build.py` (from this folder) rebuilds the report, memo and proposal for each brand in `examples/brands.json`, into `examples/insight/` and `examples/plain/`. The proposal uses most of the components.
 
 `brandos_docs/brand.py` is shared with `slides/` and must stay identical; the Check workflow compares them.

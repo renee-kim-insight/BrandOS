@@ -1,0 +1,20 @@
+{
+  "type": "Container",
+  "style": "warning",
+  "spacing": "Large",
+  "roundedCorners": true,
+  "items": [
+    {
+      "type": "TextBlock",
+      "text": "Two clauses need review",
+      "wrap": true,
+      "weight": "Bolder"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Sections 4.2 and 9.1 differ from the playbook.",
+      "wrap": true,
+      "spacing": "Small"
+    }
+  ]
+}

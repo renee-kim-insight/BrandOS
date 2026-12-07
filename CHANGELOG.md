@@ -14,7 +14,7 @@ BrandOS now covers everything an agent produces: apps, Teams and Copilot replies
   - Brand colours only: callouts and status pills use `success`, `warning` and `danger` from `brand.json` when set, otherwise the primary, accent and secondary.
   - Business spacing: Word's Moderate margins, 1.15 line spacing, more space above headings than below, one gap around every boxed block, and short blocks kept on one page.
   - With `fonts_dir` (or `--fonts`), the brand font's real weights are used and, where the licence allows, embedded in the file.
-  - Example report, memo and proposal for Northwind.
+  - Example report, memo and proposal for Insight and for a plain, unbranded brand.
 - **`slides/`**: `brandos_slides`, a Python library and command that turns a JSON or Markdown outline into a 16:9 brand-themed PowerPoint deck.
   - 23 layouts: title, agenda, section, statement, points, split, cards, icon grid, numbered columns, process, two columns (with a highlighted answer), stats, big number, number and chart, rings, timeline (with progress and a current step), table, chart, gallery, full-bleed photo, team, image, quote and closing.
   - One grid and a clear type hierarchy, each font weight with one job: Bold titles and numbers, Demi Bold headings, Regular body, Medium labels. No small all-caps labels above titles.
@@ -22,9 +22,14 @@ BrandOS now covers everything an agent produces: apps, Teams and Copilot replies
   - 52 bundled Lucide icons (ISC licence), recoloured to the brand, in badges, stats, cards and process steps.
   - Photo layouts take any JPG or PNG, cropped to fill, or `image=True` for a placeholder to fill in later.
   - Motion: Morph between slides (a fade where Morph isn't available) and entrance effects that fit each layout: rules and timelines draw, rings sweep, columns rise, process steps wipe in order, big numbers scale up. All PowerPoint's own effects, editable in the Animation pane; `animate=False` turns them off.
-  - Brand colours and fonts are written into the theme, so slides people add by hand are on brand too. Example decks for Northwind.
+  - Brand colours and fonts are written into the theme, so slides people add by hand are on brand too. Example decks (a showcase of every layout, a review and an update) for Insight and for a plain brand.
 - `brand.json` `colors.success`, `colors.warning` and `colors.danger` now drive document callouts and status pills.
+- **Every folder works on its own.** Download just `apps/`, `adaptive-cards/`, `docs/` or `slides/` and it runs. `adaptive-cards/`, `docs/` and `slides/` each carry two example brands, Insight and plain, listed in `examples/brands.json`; `apps/` keeps Northwind and Generic.
 - The Check workflow builds the docs and slides examples and checks that their shared `brand.py` copies match.
+
+### Changed in Adaptive Cards
+
+- The committed demos are now Insight and plain (`examples/insight/`, `examples/plain/`) instead of Northwind. `node build.mjs` with no options builds both.
 
 ### Changed
 
