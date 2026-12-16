@@ -958,7 +958,51 @@ class BrandDocument:
         props.title = self.title
         props.author = self.brand.name
         self._align_tables()
+        if self.brand.tracking:
+            apply_tracking(self.doc, self.brand.tracking, self.brand.mono_font)
         self.doc.save(path)
         if embed and self.brand.font_files:
             embed_fonts(path, self.brand)
         return path
+
+
+# Elements that come after w:spacing inside w:rPr, in schema order. w:spacing goes before the first of these.
+_AFTER_SPACING = ("w", "kern", "position", "sz", "szCs", "highlight", "u", "effect", "bdr", "shd", "fitText",
+                  "vertAlign", "rtl", "cs", "em", "lang", "eastAsianLayout", "specVanish", "oMath")
+
+
+def _set_spacing(rpr, twips: int) -> None:
+    old = rpr.find(qn("w:spacing"))
+    if old is not None:
+        rpr.remove(old)
+    sp = OxmlElement("w:spacing")
+    sp.set(qn("w:val"), str(twips))
+    for child in rpr:
+        if child.tag in {qn(f"w:{t}") for t in _AFTER_SPACING}:
+            child.addprevious(sp)
+            return
+    rpr.append(sp)
+
+
+def apply_tracking(doc, em: float, mono: str = "Consolas") -> None:
+    """Letter spacing for everything in the brand font: em x font size, set on every style and run that has a size.
+    Word measures spacing in twentieths of a point and sizes in half points, so twips = em x half-points x 10.
+    Runs without their own size inherit spacing from their style. Mono (code) text keeps normal spacing."""
+    def twips(rpr):
+        sz = rpr.find(qn("w:sz"))
+        return None if sz is None else round(em * int(sz.get(qn("w:val"))) * 10)
+
+    def is_mono(rpr):
+        rf = rpr.find(qn("w:rFonts"))
+        return rf is not None and rf.get(qn("w:ascii")) == mono
+
+    parts = [doc.styles.element, doc.element]
+    for sec in doc.sections:
+        for hf in (sec.header, sec.footer, sec.first_page_header, sec.first_page_footer):
+            if not hf.is_linked_to_previous:
+                parts.append(hf._element)
+    for part in parts:
+        for rpr in part.iter(qn("w:rPr")):
+            t = twips(rpr)
+            if t is not None and not is_mono(rpr):
+                _set_spacing(rpr, t)

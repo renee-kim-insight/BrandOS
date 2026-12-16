@@ -437,14 +437,14 @@ function buildDraft(ev, input) {
   // Only suggest a display face when the source clearly names a second font for headings.
   const statedDisplay = fontOf(ev.fontRoles.display)
   const second = statedDisplay ?? fonts.find((f) => f.family !== draft.fonts.sans.family)
-  if (second && second.family !== draft.fonts.sans.family && (statedDisplay || [...second.sources].some((s) => /named in text|headings(?! \(stock\))/.test(s))) && !/^(Arial|Helvetica|Calibri|Times)/i.test(second.family))
+  if (second && second.family !== draft.fonts.sans.family && (statedDisplay || [...second.sources].some((s) => /named in text|headings(?! \(stock\))/.test(s))) && !/^(Arial|Helvetica|Calibri|Times)/i.test(second.family) && classify(second.family) === "sans")
     draft.fonts.display = fontEntry(second)
-  // Heading font from the files the client dropped in: a second family with files, not named in the guide
-  // (licensed display faces often are not). Serif and slab faces win; mono faces never head a page.
+  // Heading font from the files the client dropped in: a second sans family with files, not named in the guide.
+  // BrandOS is all sans, so serif, slab and mono faces are never picked for headings.
   if (!draft.fonts.display && !/^https?:/.test(input)) {
     const supplied = fontFamiliesIn(fontRoots(input))
-      .filter((f) => f.family.toLowerCase() !== draft.fonts.sans.family.toLowerCase() && classify(f.family) !== "mono")
-      .sort((a, b) => (classify(a.family) === "sans") - (classify(b.family) === "sans") || b.files.length - a.files.length)
+      .filter((f) => f.family.toLowerCase() !== draft.fonts.sans.family.toLowerCase() && classify(f.family) === "sans")
+      .sort((a, b) => b.files.length - a.files.length)
     if (supplied[0]) {
       draft.fonts.display = { family: supplied[0].family, source: "self-hosted", files: [], fallback: standIn(supplied[0].family) }
       ev.notes.push(`Heading font: found ${supplied[0].family} font files, so it is suggested for headings. Change or remove it if that's not what it's for.`)

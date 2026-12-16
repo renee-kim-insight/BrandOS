@@ -354,7 +354,29 @@ export function themeCss(brand, theme, { scope } = {}) {
     out.push(`  --shadow-lg: 0 12px 32px oklch(0 0 0 / 45%);`)
     out.push(`}`)
   }
+  const tracking = trackingEm(brand.fonts?.sans?.letterSpacing)
+  if (tracking != null) {
+    // The brand sets one letter spacing for everything in its font, so it overrides the kit's per-heading tracking.
+    // Code and other mono text keep normal spacing.
+    const root = scope ? `[data-brand="${scope}"]` : "body"
+    out.push(``)
+    out.push(`/* ${brand.name} letter spacing: ${brand.fonts.sans.letterSpacing} on all text in the brand font. */`)
+    out.push(`${lightSel} {`)
+    out.push(line("tracking", `${tracking}em`))
+    out.push(`}`)
+    out.push(`${root}, ${root} :where(*):not(code, pre, kbd, samp, .font-mono, code *, pre *) {`)
+    out.push(`  letter-spacing: var(--tracking) !important;`)
+    out.push(`}`)
+  }
   return out.join("\n") + "\n"
+}
+
+/** "-0.04em" or "-4%" -> -0.04. Anything else -> null. */
+export function trackingEm(v) {
+  const m = /^(-?\d*\.?\d+)(em|%)$/.exec(String(v ?? "").trim())
+  if (!m) return null
+  const n = Number(m[1]) / (m[2] === "%" ? 100 : 1)
+  return Math.round(n * 10000) / 10000
 }
 
 export function fontsCss(brand) {

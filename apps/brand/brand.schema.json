@@ -251,6 +251,11 @@
         "fallback": {
           "type": "string",
           "description": "Closest free font to use when the real one is unavailable."
+        },
+        "letterSpacing": {
+          "type": "string",
+          "pattern": "^-?\\d*\\.?\\d+(em|%)$",
+          "description": "Letter spacing the brand sets for everything in this font, as em or percent of the font size, for example \"-0.04em\" or \"-4%\". Applied to all text in apps, Word documents and PowerPoint decks (Adaptive Cards cannot set letter spacing). Code and other mono text keep normal spacing."
         }
       }
     }

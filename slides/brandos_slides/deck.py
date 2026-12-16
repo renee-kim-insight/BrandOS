@@ -1279,5 +1279,22 @@ class BrandDeck:
         path.parent.mkdir(parents=True, exist_ok=True)
         self.prs.core_properties.title = next((sl.shapes.title.text for sl in self.prs.slides if sl.shapes.title is not None), self.brand.name)
         self.prs.core_properties.author = self.brand.name
+        if self.brand.tracking:
+            apply_tracking(self.prs, self.brand.tracking, self.brand.mono_font)
         self.prs.save(path)
         return path
+
+
+def apply_tracking(prs, em: float, mono: str = "Consolas") -> None:
+    """Letter spacing for everything in the brand font: em x font size on every run that has a size.
+    PowerPoint measures both in hundredths of a point, so spc = em x sz. Mono (code) text keeps normal spacing."""
+    from pptx.oxml.ns import qn
+    tags = (qn("a:rPr"), qn("a:defRPr"), qn("a:endParaRPr"))
+    roots = [s.element for s in prs.slides] + [l.element for l in prs.slide_layouts] + [prs.slide_master.element]
+    for root in roots:
+        for el in root.iter(*tags):
+            sz = el.get("sz")
+            latin = el.find(qn("a:latin"))
+            if sz is None or (latin is not None and latin.get("typeface") == mono):
+                continue
+            el.set("spc", str(round(em * int(sz))))

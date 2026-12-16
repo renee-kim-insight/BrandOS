@@ -2,6 +2,18 @@
 
 BrandOS uses semantic versioning: patch (1.0.x) for fixes and rule changes, minor (1.x.0) for new features, major (x.0.0) for breaking changes.
 
+## 2.1.0
+
+### Added
+
+- **Look less AI.** A new guide in every folder (`apps/skills/less-ai/SKILL.md`, and `LESS-AI.md` in `slides/`, `docs/` and `adaptive-cards/`) for when someone asks to make output look less AI or less generic. It lists the design tells from the Impeccable slop catalogue that show up in BrandOS output, with three fixes for each (named distill, quieter, bolder, layout, typeset, colorize, clarify or harden). The agent finds the tells, offers the three fixes with a recommendation, and applies only what the person picks. The brand aura is kept in every case: only off-brand or stacked glows count as a tell.
+
+- **Brand letter spacing.** A brand can set `fonts.sans.letterSpacing` (for example `"-4%"` or `"-0.04em"`) and it is applied to all text in its font: apps get it from `theme.css` (it overrides the kit's per-heading tracking), Word documents and PowerPoint decks set it on every run at save. Code and other mono text keep normal spacing. Adaptive Cards cannot set letter spacing, so it does not apply there. The Insight examples now use -4% for Greycliff CF.
+
+### Changed
+
+- **No slab or serif headings.** Brand intake no longer picks a slab or serif face for headings when its font files are in `brand-source/`; only sans faces qualify. Licensed slab examples were removed from the code.
+
 ## 2.0.0
 
 BrandOS now covers everything an agent produces: apps, Teams and Copilot replies, Word documents and PowerPoint decks, all themed from one `brand.json` and recognisably the same brand at a glance. It is a major version because decks and app pages change how they look, and a few slide options were renamed (see Update notes).

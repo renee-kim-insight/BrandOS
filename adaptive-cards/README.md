@@ -10,6 +10,12 @@ Brand-themed Adaptive Card components and complete reply examples for agents tha
 
 **Works on its own.** Download just this folder: it has everything it needs (Node 18+). Two example brands come with it in `examples/`: `insight.brand.json` (Insight) and `plain.brand.json` (unbranded). To make a `brand.json` for another brand, copy one of them, or use the BrandOS app tools in `apps/`.
 
+
+**Look less AI.** When someone asks to make output look less AI, less generic or less templated, read [`LESS-AI.md`](LESS-AI.md). It lists the tells to look for and three fixes for each, for the person to choose from.
+
+
+**Letter spacing.** Adaptive Cards have no letter spacing setting, so a brand's `fonts.sans.letterSpacing` does not apply to cards.
+
 ## Build a brand
 
 ```

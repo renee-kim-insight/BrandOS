@@ -6,6 +6,12 @@ Brand-themed PowerPoint decks for agents. An agent writes a short outline (JSON 
 
 ![Insight example deck](examples/insight/preview.png)
 
+
+**Look less AI.** When someone asks to make output look less AI, less generic or less templated, read [`LESS-AI.md`](LESS-AI.md). It lists the tells to look for and three fixes for each, for the person to choose from.
+
+
+**Letter spacing.** If the brand sets `fonts.sans.letterSpacing` in `brand.json` (Insight: `"-4%"`), it is applied to every run in the brand font when the file is saved. Code keeps normal spacing.
+
 ## Install
 
 ```

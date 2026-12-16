@@ -18,7 +18,7 @@ export function familyOf(file) {
   return familyFromFileName(file)
 }
 
-/** "KlinicSlab-BookIt.woff2" -> "Klinic Slab" */
+/** "BrandSans-BoldIt.woff2" -> "Brand Sans" */
 export function familyFromFileName(file) {
   let base = path.basename(file, path.extname(file)).replace(/[-_ ]+(?=[A-Za-z]*$)/, "-")
   base = base.split("-")[0]

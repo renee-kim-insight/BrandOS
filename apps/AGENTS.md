@@ -23,6 +23,8 @@ Follow these phases in order. Each has a skill with the detailed steps in `skill
 | 3. Migrate the UI | `skills/ui-migrate` | Every page rebuilt with the components, each one approved |
 | 4. Audit | `skills/brand-audit` | `brandos audit` passes |
 
+**Look less AI.** When someone asks to make a page look less AI, less generic or less templated, or for a design critique, read `skills/less-ai/SKILL.md`. It lists the tells to look for and three fixes for each, for the person to choose from.
+
 ## Rules that always apply
 
 - **Never edit `theme.css` by hand.** Change `brand.json` and run `brandos theme` again.
