@@ -1,95 +1,142 @@
 # BrandOS for docs
+Branded Word documents for agents. Your agent writes Markdown like it always does, and BrandOS turns it into a `.docx` in the client's brand that people can keep editing in Word.
 
-Brand-themed Word documents for agents. An agent writes Markdown as usual; `brandos_docs` turns it into a `.docx` in the brand, from the same `brand.json` that `apps/` and `adaptive-cards/` use.
+![Version 2.2.1](https://img.shields.io/badge/version-2.2.1-ddf4ff?style=flat&labelColor=555) ![Needs Python 3.10+](https://img.shields.io/badge/needs-Python%203.10%2B-ddf4ff?style=flat&labelColor=555) ![Makes Word files](https://img.shields.io/badge/makes-Word%20.docx-e6e0ff?style=flat&labelColor=555)
 
-**Works on its own.** Download just this folder: it has everything it needs (Python 3.10+). Two example brands come with it in `examples/`: `insight.brand.json` (Insight) and `plain.brand.json` (unbranded). To make a `brand.json` for another brand, copy one of them, or use the BrandOS app tools in `apps/`.
+> [!NOTE]
+> **Audience:** anyone whose agent produces reports, memos, proposals or briefs that should look like the client's brand.
+>
+> **Works on its own.** Download just this folder. It comes with two example brands in `examples/`: `insight.brand.json` (Insight) and `plain.brand.json` (no brand).
 
-![Insight example report, proposal and memo](examples/insight/preview.png)
+**Jump to:** [How it works](#how-it-works) · [Step 1: Install](#step-1) · [Step 2: Make a document](#step-2) · [Step 3: Use it from your agent](#step-3) · [What you can put in](#blocks) · [How the brand shows up](#brand) · [Rules](#rules)
 
+![An Insight report, proposal and memo made with BrandOS](examples/insight/preview.png)
 
-**Look less AI.** When someone asks to make output look less AI, less generic or less templated, read [`LESS-AI.md`](LESS-AI.md). It lists the tells to look for and three fixes for each, for the person to choose from.
+<a id="how-it-works"></a>
 
+## 🗺 How it works
 
-**Letter spacing.** If the brand sets `fonts.sans.letterSpacing` in `brand.json` (Insight: `"-4%"`), it is applied to every run in the brand font when the file is saved. Code keeps normal spacing.
-
-## Install
-
-```
-pip install ./docs        # from the BrandOS folder; needs Python 3.10+
-```
-
-## Use it
-
-From the command line:
-
-```
-python -m brandos_docs --brand path/to/brand.json --title "Q3 revenue by region" \
-  --subtitle "Finance reporting agent" --markdown report.md --out report.docx
+```mermaid
+flowchart LR
+  A["Your agent<br/>writes Markdown"] --> C["brandos_docs"]
+  B["brand.json"] --> C
+  C --> D["Branded .docx<br/>real Word styles"]
 ```
 
-From an agent's code:
+Your agent decides the words. BrandOS decides the look.
+
+<a id="step-1"></a>
+
+## 1️⃣ Step 1: Install
+
+From the BrandOS folder:
+
+```bash
+pip install ./docs
+```
+
+<a id="step-2"></a>
+
+## 2️⃣ Step 2: Make a document
+
+```bash
+python -m brandos_docs --brand path/to/brand.json --title "Q3 revenue by region" --markdown report.md --out report.docx
+```
+
+Open `report.docx` in Word. That's it.
+
+> [!TIP]
+> **Try it with the examples first:** `python examples/build.py` (from this folder) builds a report, a memo and a proposal for both example brands into `examples/insight/` and `examples/plain/`.
+
+<details>
+<summary>All the options</summary>
+
+| Option | What it does |
+|---|---|
+| `--subtitle "..."` | A line under the title |
+| `--meta "..."` | The small line under that. Defaults to the brand name and today's date |
+| `--page letter` or `a4` | Page size. Letter by default |
+| `--cover aura` | The first page's background: `aura` (default), `glow`, `bar`, `gradient`, `primary`, `secondary`, `accent`, `blend` or `night` |
+| `--gradient "#hex,#hex,#hex,#hex"` | When the brand has a signature gradient |
+| `--fonts path/to/fonts` | Folder with the brand's licensed font files, for their real weights. Fonts whose licence allows it are embedded in the file |
+
+</details>
+
+<a id="step-3"></a>
+
+## 3️⃣ Step 3: Use it from your agent
 
 ```python
 from brandos_docs import BrandDocument, load_brand
 
-brand = load_brand("brand.json", fonts_dir="path/to/licensed/fonts")   # fonts_dir is optional
-doc = BrandDocument(brand, title="Q3 revenue by region", subtitle="Finance reporting agent")
+brand = load_brand("brand.json")
+doc = BrandDocument(brand, title="Q3 revenue by region")
 doc.stats([("$11.6M", "Q3 revenue"), ("+3.8%", "vs Q2"), ("4", "Regions")])
-doc.facts([("Report", "Regional revenue"), ("Data date", "Sep 30, 2026")])
 doc.summary("Key takeaways", ["Revenue up 3.8% on Q2", "Ontario grew fastest"])
 doc.markdown(agent_markdown)
 doc.save("q3-revenue.docx")
 ```
 
-Options: `page="letter"` or `"a4"`, `cover=` one of `aura` (default), `glow`, `bar`, flat `primary`, `secondary`, `accent`, `ink`, `paper`, `gradient`, or `blend`, `night`, and `meta=` for the line under the title. Pass `gradient=[...]` to `load_brand` (or `--gradient`) when the brand has a signature gradient, and `fonts_dir=` (or `--fonts`) to use the brand font's real weights.
+<a id="blocks"></a>
 
-## What it renders
+## 🧱 What you can put in
 
-| Block | Method | Markdown |
+Most things come straight from Markdown. The rest are one line of Python.
+
+| Block | From Markdown | From Python |
 |---|---|---|
-| Headings | `heading(text, level)` | `#`, `##`, `###` |
-| Lead line | `lead(text)` | |
-| Paragraph | `paragraph(text)` | plain text, `**bold**`, `*italic*`, `` `code` ``, `[links](https://…)` |
-| Lists | `bullets(items, numbered=False)` | `-` and `1.` |
-| Table | `table(headers, rows, numeric=[…], caption=…)` | pipe tables; `---:` columns are right aligned |
-| Table with totals and status | `table(…, widths=[2, 1, 1], total=True)`, a cell as `("On track", "success")` | |
-| Comparison table | `table(…, highlight=column)` | |
-| Callout | `callout(title, body, kind)`: note, success, warning, error | `> **Title.** body` |
-| Key facts | `facts(pairs)` | |
-| Stat boxes | `stats(items)` | |
-| Key takeaways | `summary(title, points)` | |
-| Cards | `cards([(title, body)], eyebrows=[…])` | |
-| Steps and timeline | `steps([(title, body)], dates=[…])` | |
-| Checklist | `checklist([(text, done)])` | |
-| Progress bars | `progress([(label, 0.0 to 1.0, figure)])` | |
-| Pull quote | `quote(text, who)` | |
-| Sign-off | `signoff([(name, role)])` | |
-| Divider | `divider()` | |
-| Image | `image(path, alt, caption)` | |
-| Page break | `page_break()` | |
+| Headings | `#`, `##`, `###` | `heading(text, level)` |
+| Paragraphs, bold, italic, code, links | plain text, `**bold**`, `*italic*`, `` `code` ``, `[link](https://…)` | `paragraph(text)` |
+| Lists | `-` and `1.` | `bullets(items, numbered=False)` |
+| Tables | pipe tables; `---:` columns are right aligned | `table(headers, rows)` |
+| Callout | `> **Title.** text` | `callout(title, body, kind)` |
+| Lead line | | `lead(text)` |
+| Key facts | | `facts(pairs)` |
+| Numbers, each in its own box | | `stats(items)` |
+| Key takeaways | | `summary(title, points)` |
+| Options side by side | | `cards([(title, body)])` |
+| Steps or a timeline | | `steps([(title, body)], dates=[…])` |
+| Checklist | | `checklist([(text, done)])` |
+| Progress bars | | `progress([(label, 0 to 1, figure)])` |
+| Pull quote | | `quote(text, who)` |
+| Sign-off | | `signoff([(name, role)])` |
+| Image | | `image(path, alt, caption)` |
+| Divider or page break | | `divider()`, `page_break()` |
 
-## How the brand shows up
+<details>
+<summary>More table options</summary>
 
-- Like the BrandOS app: a soft brand aura behind the top of page one, the logo (or the brand name), an eyebrow in the brand colour, a large Medium title and a muted meta line.
-- From page two, a thin gradient bar and the logo in the header. Title and Page X of Y in every footer.
-- The brand font for everything, with its real Medium and Demi Bold weights when `fonts_dir` is given. Headings get their size from scale, not heavy weight.
-- Open tables: a muted header over a firm rule, hairlines between rows, no fills, numbers right aligned, the header repeating on every page.
-- Boxes (stat boxes, cards, callouts, sign-off) on a faint brand tint with a hairline edge. Numbers are never a strip divided by lines.
-- Callouts and status pills in brand colours only: `success`, `warning` and `danger` from `brand.json` when set, otherwise the primary, accent and secondary.
-- Business spacing: Word's Moderate margins (0.75in sides), 1.15 line spacing, 8pt after paragraphs, more space above headings than below, and the same 12pt around every boxed block. Short blocks never split across pages.
-- Real Word styles (Title, Eyebrow, Heading 1 to 3, Lead, Meta, Caption Text, Table Text), so people can keep editing in the brand.
+- Totals row and status pills: `table(…, widths=[2, 1, 1], total=True)`, with a cell like `("On track", "success")`
+- Highlight one column to compare: `table(…, highlight=column)`
+- Right-align number columns: `table(…, numeric=[1, 2])`
 
-## Rules
+</details>
 
-- Write Markdown, not layout. The library decides the look; agents decide the words.
-- One lead line, near the top. One callout per section at most.
-- Every image gets alt text. Colour is never the only signal: callouts always have a title.
-- Brand colours are darkened only as far as needed for white text to reach 4.7:1.
-- Fonts: with `fonts_dir`, fonts whose licence allows embedding are embedded in the file, so it looks right on computers without them. Otherwise the brand font has to be installed where the file is opened. Licensed font files are never committed.
-- Logos: Word needs PNG or JPG. If `brand.json` points to an SVG logo, a letter mark is used instead.
+<a id="brand"></a>
 
-## Examples
+## 🎨 How the brand shows up
 
-`python examples/build.py` (from this folder) rebuilds the report, memo and proposal for each brand in `examples/brands.json`, into `examples/insight/` and `examples/plain/`. The proposal uses most of the components.
+- **Page one** has the brand's soft glow behind the top, the logo, a large title and a short line under it.
+- **Every other page** has a thin gradient bar and the logo in the header, and the title and page number in the footer.
+- **The brand font for everything**, with real weights when you pass `--fonts`, and the brand's letter spacing if it sets one (Insight: -4%).
+- **Clean tables:** a quiet header over a firm line, thin lines between rows, numbers right aligned, and the header repeating on every page.
+- **Boxes** (numbers, options, callouts) on a faint brand tint. Numbers always sit in their own boxes.
+- **Real Word styles** (Title, Heading 1 to 3, Lead, Caption and so on), so people can keep editing in the brand.
 
-`brandos_docs/brand.py` is shared with `slides/` and must stay identical; the Check workflow compares them.
+<a id="rules"></a>
+
+## ✅ Rules
+
+- **Write Markdown, not layout.** The library decides the look; your agent decides the words.
+- **One lead line near the top, and one callout per section at most.**
+- **Every image needs alt text.** Colour is never the only signal; callouts always have a title.
+- **Licensed fonts are never committed.** Without `--fonts`, the brand font has to be installed where the file is opened.
+- **Logos must be PNG or JPG.** If the brand file points to an SVG, a letter mark is used instead.
+- **Make it look less AI:** see [`LESS-AI.md`](LESS-AI.md) for the giveaways and three fixes for each.
+
+<details>
+<summary>For maintainers</summary>
+
+`brandos_docs/brand.py` is shared with `slides/` and must stay identical; the Check workflow compares them. After changing the library, run `python examples/build.py` to rebuild the examples.
+
+</details>
