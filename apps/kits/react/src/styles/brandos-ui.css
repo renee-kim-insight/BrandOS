@@ -975,8 +975,8 @@ a.bos-brand:hover { opacity: 0.75; }
   --text-lead: clamp(1.0625rem, 0.4vw + 0.95rem, 1.25rem); /* the sentence under a title */
   --text-stat: clamp(2rem, 1.6vw + 1.4rem, 3rem);          /* big numbers */
   /* Small text. Five steps, each clearly different from the next. Nothing on screen is smaller than xs. */
-  --text-xs: 0.75rem;     /* 12: captions, counts, badges */
-  --text-sm: 0.8125rem;   /* 13: supporting text, meta */
+  --text-xs: 0.75rem;     /* 12: captions only: counts, badges, group labels, shortcuts, timestamps */
+  --text-sm: 0.875rem;    /* 14: supporting text, meta. Nothing but captions goes below 14. */
   --text-md: 0.875rem;    /* 14: controls, tables, dense UI */
   --text-base: 1rem;      /* 16: body text, item titles */
   --text-lg: 1.125rem;    /* 18: subtitles */
@@ -2662,6 +2662,7 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
    3. Native checkboxes and radios match the brand in light and dark, never the browser's black box.
    4. The closing band can carry a preview of the product beside its call to action.
    5. A light and dark switch, and logos that swap with the mode.
+   6. A type floor: 12px for captions only, 14px or larger for everything else.
    Kept at the end so these win over earlier component margins.
    ========================================================================== */
 :root {
@@ -2792,6 +2793,18 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
 }
 .dark .bos-on-light,
 :root:not(.dark) .bos-on-dark { display: none; }
+
+/* 6. Type floor: 12px is for captions and very small things only (badges, counts, group labels,
+   shortcuts, timestamps). Everything people read or act on is 14px or larger; hierarchy comes from
+   weight and colour, not from going smaller. These kit parts were 12px and carry real content. */
+.style-glass :is(.cn-button-size-xs, .cn-tooltip-content, .cn-tooltip-content-aria, .cn-chart-tooltip,
+  .cn-sidebar-menu-button-size-sm, .cn-sidebar-menu-sub-button[data-size="sm"], .cn-code-block[data-size="sm"],
+  .cn-select-label, .cn-dropdown-menu-label, .cn-context-menu-label, .cn-menubar-label, .cn-combobox-label) {
+  font-size: var(--text-md);
+}
+.style-glass :is(.cn-dropdown-menu-label, .cn-context-menu-label, .cn-menubar-label, .cn-select-label, .cn-combobox-label) {
+  font-weight: 600;
+}
 
 @media (max-width: 560px) {
   /* Two stats per row on phones: an odd last one takes the full row instead of leaving a hole. */

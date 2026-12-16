@@ -14,6 +14,7 @@ Five changes from a design review of a BrandOS landing page, all in `brandos-ui.
 - **Band with a preview.** `.bos-band-preview` puts a real piece of the product beside the closing call to action, and `.bos-btn-on-band` is a solid white button for it. The band's padding is now 40px.
 - **Dark text on the dark theme, fixed.** `.bos-backdrop` now sets the page text colour itself, so a host page or wrapper that sets `body { color: #000 }` can no longer leave headings, outline buttons and table text black in dark mode.
 - **No holes in stat rows on phones.** When stats wrap two per row, an odd last box takes the full row.
+- **Type floor: 14px.** 12px is now for captions and very small things only (badges, counts, group labels, shortcuts, timestamps). `--text-sm` goes from 13px to 14px, which also fixes every `text-sm` in the kit rendering at 13px, and small buttons, tooltips, chart tooltips, small sidebar items, small code blocks and menu labels move up to 14px. Hierarchy comes from weight and colour instead.
 - **Light and dark switch.** `.bos-mode` is a two-option switch, and `.bos-on-light` and `.bos-on-dark` show a logo only in its mode.
 
 ## 2.1.0
