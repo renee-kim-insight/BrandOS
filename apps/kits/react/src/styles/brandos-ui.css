@@ -2664,6 +2664,7 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
    5. A light and dark switch, and logos that swap with the mode.
    6. A type floor: 12px for captions only, 14px or larger for everything else.
    7. One radius for every card (16px).
+   8. Tables with quiet headers, visible row lines and separate faces in avatar stacks.
    Kept at the end so these win over earlier component margins.
    ========================================================================== */
 :root {
@@ -2808,6 +2809,27 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
 .style-glass :is(.cn-card-footer) { border-bottom-left-radius: var(--radius-card); border-bottom-right-radius: var(--radius-card); }
 .style-glass .cn-accordion-item:first-child { border-top-left-radius: var(--radius-card); border-top-right-radius: var(--radius-card); }
 .style-glass .cn-accordion-item:last-child { border-bottom-left-radius: var(--radius-card); border-bottom-right-radius: var(--radius-card); }
+
+/* 8. Tables you can read at a glance: quiet headers above a firm line, visible row dividers, roomier cells,
+   and avatar stacks that keep each face separate. */
+.style-glass .cn-table-head {
+  height: auto;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.style-glass .cn-table-header .cn-table-row { border-bottom-color: var(--edge-strong); }
+.style-glass .cn-table-body .cn-table-row { border-bottom-color: var(--edge); }
+.style-glass .cn-table-body .cn-table-row:last-child { border-bottom-width: 0; }
+.style-glass .cn-table-cell { padding: var(--space-4); font-size: var(--text-md); }
+.style-glass .cn-table-cell:first-child, .style-glass .cn-table-head:first-child { padding-left: var(--space-5); }
+.style-glass .cn-table-cell:last-child, .style-glass .cn-table-head:last-child { padding-right: var(--space-5); }
+/* Row lines only draw when borders collapse; without Tailwind's preflight the kit table never did. */
+.style-glass .cn-table { border-collapse: collapse; }
+/* Avatar stacks overlap a little, never enough to cover the initials. */
+.style-glass .cn-avatar-group > [data-slot="avatar"] { margin-inline: 0; box-shadow: 0 0 0 2px var(--card); }
+.style-glass .cn-avatar-group > [data-slot="avatar"] + [data-slot="avatar"] { margin-inline-start: -2px; }
 
 /* 6. Type floor: 12px is for captions and very small things only (badges, counts, group labels,
    shortcuts, timestamps). Everything people read or act on is 14px or larger; hierarchy comes from
