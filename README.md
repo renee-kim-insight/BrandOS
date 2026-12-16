@@ -62,16 +62,25 @@ flowchart LR
 
 `brand.json` holds only what the brand itself decides. BrandOS works out everything else, such as greys, dark mode, borders and chart colours, and fixes any colour that would be hard to read.
 
+This is the Insight brand file:
+
 ```json
 {
-  "name": "Northwind",
-  "colors": { "primary": "#0F766E", "secondary": "#F97316" },
-  "fonts": { "sans": { "family": "Manrope", "source": "google" } },
-  "radius": "soft"
+  "name": "Insight",
+  "colors": {
+    "primary": "#5F2376",
+    "secondary": "#D40784",
+    "accents": ["#347AB6", "#BE0072"]
+  },
+  "fonts": {
+    "sans": { "family": "Greycliff CF", "source": "self-hosted", "fallback": "Figtree", "letterSpacing": "-4%" }
+  },
+  "logo": { "primary": "insight-logo/logo-light.png", "onDark": "insight-logo/logo-dark.png" },
+  "radius": "rounded"
 }
 ```
 
-Brands can also set accent and status colours, logos for light and dark, a display font, and letter spacing (for example `"letterSpacing": "-4%"`). The full list is in [`apps/brand/brand.schema.json`](apps/brand/brand.schema.json), with examples in [`apps/brand/examples/`](apps/brand/examples/).
+Brands can also set status colours (success, warning, danger) and a display font. The full list is in [`apps/brand/brand.schema.json`](apps/brand/brand.schema.json). Every folder comes with the Insight brand file as its example, plus an unbranded one to compare against.
 
 > [!IMPORTANT]
 > **Licensed fonts never go in this repository.** Keep font files (for example Greycliff CF) in a private place and point BrandOS at them when you build.

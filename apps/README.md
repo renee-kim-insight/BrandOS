@@ -7,10 +7,12 @@ Put any client's brand on an existing web app. BrandOS makes a contrast-checked 
 > **Audience:** anyone with a web app (React, Vue, Angular, plain HTML, .NET and more) that needs to look like a client's brand.
 >
 > **What you need:** Node.js 18 or later, Git, and a coding agent (Claude Code, GitHub Copilot in agent mode, Cursor, Codex or similar) open on your app's repository.
+>
+> **Try it with Insight first.** The Insight brand file is in [`brand/examples/insight.brand.json`](brand/examples/insight.brand.json), with its logos. Greycliff CF is licensed, so add the font files yourself; until you do, Figtree stands in.
 
 **Jump to:** [How it works](#how-it-works) · [Step 1: Make the brand pack](#step-1) · [Step 2: Add BrandOS to your app](#step-2) · [Step 3: Ask your agent](#step-3) · [Step 4: Approve each page](#step-4) · [Step 5: Check it](#step-5) · [Which kit you get](#which-kit) · [Commands](#commands)
 
-![The same app built with BrandOS, in light and dark](readme/app-light.png)
+![An app built with BrandOS in the Insight brand](readme/app-light.png)
 
 <details>
 <summary>See it in dark mode</summary>
@@ -57,7 +59,7 @@ node cli/brandos.mjs studio
 
 4. **Add the brand.** Drop in whatever you have: a PDF or PowerPoint brand guide, a website link, a Figma or design-token file, CSS variables, a Tailwind config or an existing `brand.json`. Add licensed font files too if you have them. Click **Read the brand**.
 5. **Check and adjust.** Fix any colour or font it got wrong. The preview and the contrast checks update as you go, in light and dark.
-6. **Export.** Click **Build brand pack**. You get one zip, such as `northwind-brand-1.0.0.zip`.
+6. **Export.** Click **Build brand pack**. You get one zip, such as `insight-brand-1.0.0.zip`.
 
 > [!TIP]
 > **Nothing leaves your computer.** The studio runs locally, uploads nothing and uses no AI.
@@ -85,7 +87,7 @@ node cli/brandos.mjs pack draft.brand.json               # builds the brand pack
 ```bash
 cd brandos
 npm install
-node cli/brandos.mjs install .. --pack path/to/northwind-brand-1.0.0.zip
+node cli/brandos.mjs install .. --pack path/to/insight-brand-1.0.0.zip
 ```
 
 BrandOS works out your framework and installs the right kit (see [Which kit you get](#which-kit)). It never overwrites your own files. When it finishes, it lists what it added.
