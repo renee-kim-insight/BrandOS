@@ -12,6 +12,7 @@ Five changes from a design review of a BrandOS landing page, all in `brandos-ui.
 - **Divider gap, 40px.** `--divider-gap` puts 40px on both sides of a divider line. `<main class="bos-page" data-rhythm="ruled">` draws a line between every section; `.bos-rule` is a single divider.
 - **Branded checkboxes and radios.** Plain `<input type="checkbox">` and `type="radio"` get the brand outline and fill with the primary when on, in light and dark, instead of the browser's black box. Dark mode now sets `color-scheme: dark` so other native controls follow.
 - **Band with a preview.** `.bos-band-preview` puts a real piece of the product beside the closing call to action, and `.bos-btn-on-band` is a solid white button for it. The band's padding is now 40px.
+- **Dark text on the dark theme, fixed.** `.bos-backdrop` now sets the page text colour itself, so a host page or wrapper that sets `body { color: #000 }` can no longer leave headings, outline buttons and table text black in dark mode.
 - **No holes in stat rows on phones.** When stats wrap two per row, an odd last box takes the full row.
 - **Light and dark switch.** `.bos-mode` is a two-option switch, and `.bos-on-light` and `.bos-on-dark` show a logo only in its mode.
 

@@ -2669,6 +2669,10 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
   --divider-gap: 40px;  /* space on each side of a divider line */
 }
 
+/* The page colours, outside any layer: a host page or wrapper that sets body { color: #000 } unlayered
+   would otherwise beat the reset, leaving dark text on the dark theme. */
+.bos-backdrop { color: var(--foreground); }
+
 /* 1. Title to content: 12px. */
 :is(.bos-section-title, .bos-sec-head, .bos-panel-head) { margin-bottom: var(--title-gap); }
 :is(.bos-section-title, .bos-h2, .bos-h3, .bos-panel-title, .bos-title) + :is(p, .bos-lead, .bos-subtitle) { margin-top: var(--title-gap); }
