@@ -16,7 +16,8 @@
   "fonts": {
     "sans": {
       "family": "Greycliff CF",
-      "source": "local"
+      "source": "local",
+      "letterSpacing": "-4%"
     }
   },
   "logo": {

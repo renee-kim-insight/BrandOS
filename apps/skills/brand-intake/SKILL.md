@@ -34,7 +34,7 @@ This does the whole first pass automatically:
 
 - reads colours, fonts, text and images from the source;
 - picks the brand name, primary, secondary, accents, neutral and danger colours, skipping shades of colours already chosen;
-- finds licensed font files in `brand-source/` by the family name stored inside each file. The body font is the one the guide names for text; a heading font is the one the guide names for headlines, or else any other family whose files are in `brand-source/` (serif and slab faces first). Until files are added, a free stand-in of the same style is used (Bitter for slab, Source Serif 4 for serif, Geist for sans);
+- finds licensed font files in `brand-source/` by the family name stored inside each file. The body font is the one the guide names for text; a heading font is a sans face the guide names for headlines, or else another sans family whose files are in `brand-source/`. Serif and slab faces are never used, even when their files are present. If the guide sets letter spacing for the font (Insight: -4% for Greycliff CF), record it as `fonts.sans.letterSpacing`, for example `"-4%"`. Until files are added, Geist stands in;
 - writes `brand.json` (never replacing an existing one unless `--force`), plus `brand-extract/extract-report.md`, `brand-text.txt` and `assets/`;
 - generates the theme in `brand-out/` and runs every contrast check.
 

@@ -2,6 +2,37 @@
 
 BrandOS uses semantic versioning: patch (1.0.x) for fixes and rule changes, minor (1.x.0) for new features, major (x.0.0) for breaking changes.
 
+## 2.2.0
+
+### Added (apps)
+
+Five changes from a design review of a BrandOS landing page, all in `brandos-ui.css` so both the React and CSS kits get them:
+
+- **Title gap, 12px.** `--title-gap` sets the space between a title and what it introduces: section titles, panel heads, page headers and card headers (shadcn's 24px card gap between header and content is now 12px). In a stack or page section the title gap replaces the flex gap, so it never adds up to 36px.
+- **Divider gap, 40px.** `--divider-gap` puts 40px on both sides of a divider line. `<main class="bos-page" data-rhythm="ruled">` draws a line between every section; `.bos-rule` is a single divider.
+- **Branded checkboxes and radios.** Plain `<input type="checkbox">` and `type="radio"` get the brand outline and fill with the primary when on, in light and dark, instead of the browser's black box. Dark mode now sets `color-scheme: dark` so other native controls follow.
+- **Band with a preview.** `.bos-band-preview` puts a real piece of the product beside the closing call to action, and `.bos-btn-on-band` is a solid white button for it. The band's padding is now 40px.
+- **Dark text on the dark theme, fixed.** `.bos-backdrop` now sets the page text colour itself, so a host page or wrapper that sets `body { color: #000 }` can no longer leave headings, outline buttons and table text black in dark mode.
+- **No holes in stat rows on phones.** When stats wrap two per row, an odd last box takes the full row.
+- **Type floor: 14px.** 12px is now for captions and very small things only (badges, counts, group labels, shortcuts, timestamps). `--text-sm` goes from 13px to 14px, which also fixes every `text-sm` in the kit rendering at 13px, and small buttons, tooltips, chart tooltips, small sidebar items, small code blocks and menu labels move up to 14px. Hierarchy comes from weight and colour instead.
+- **Layout variety and colour checks.** The agent rules now require a different layout from one section to the next, and a text contrast check in both modes before a page is shown. The less-AI guide adds the tell "every section the same shape" with three fixes.
+- **One card radius: 16px.** Every card-like surface now uses `--radius-card` (16px, was 24px): kit cards (were about 35px), alerts, accordions, table and list containers, empty states, BrandOS panels, rows, the closing band (was 28px) and its preview. Things inside a card use `--radius-inner` (10px, was 14px). Buttons, inputs and chips stay pills.
+- **Clearer tables.** Kit tables now collapse their borders, so row lines actually show (they never drew without Tailwind's preflight). Headers are quieter (muted, 500) above a firmer line, cells get 16px padding and 20px at the ends, the last row has no line, and avatar stacks overlap by 2px so initials stay readable.
+- **Open and close motion.** Using the existing motion tokens (120 to 200ms, ease out): accordion panels in the plain HTML kit open and close by height (toggle `data-open`; a closed panel is hidden from keyboard and screen readers), single chevrons turn over when their panel or menu opens, `.bos-overlay` menus and dropdowns pop in and, with `data-closing`, fade out, a checkbox tick draws in, and `.bos-swap` fades in content that replaces other content, such as a tab panel. A card lets an open menu out instead of clipping it. All of it is off under reduced motion. Note: the kit's `cn-menu-translucent` menus switch animation off on purpose, so animated menus should not use that class.
+- **Light and dark switch.** `.bos-mode` is a two-option switch, and `.bos-on-light` and `.bos-on-dark` show a logo only in its mode.
+
+## 2.1.0
+
+### Added
+
+- **Look less AI.** A new guide in every folder (`apps/skills/less-ai/SKILL.md`, and `LESS-AI.md` in `slides/`, `docs/` and `adaptive-cards/`) for when someone asks to make output look less AI or less generic. It lists the design tells from the Impeccable slop catalogue that show up in BrandOS output, with three fixes for each (named distill, quieter, bolder, layout, typeset, colorize, clarify or harden). The agent finds the tells, offers the three fixes with a recommendation, and applies only what the person picks. The brand aura is kept in every case: only off-brand or stacked glows count as a tell.
+
+- **Brand letter spacing.** A brand can set `fonts.sans.letterSpacing` (for example `"-4%"` or `"-0.04em"`) and it is applied to all text in its font: apps get it from `theme.css` (it overrides the kit's per-heading tracking), Word documents and PowerPoint decks set it on every run at save. Code and other mono text keep normal spacing. Adaptive Cards cannot set letter spacing, so it does not apply there. The Insight examples now use -4% for Greycliff CF.
+
+### Changed
+
+- **No slab or serif headings.** Brand intake no longer picks a slab or serif face for headings when its font files are in `brand-source/`; only sans faces qualify. Licensed slab examples were removed from the code.
+
 ## 2.0.0
 
 BrandOS now covers everything an agent produces: apps, Teams and Copilot replies, Word documents and PowerPoint decks, all themed from one `brand.json` and recognisably the same brand at a glance. It is a major version because decks and app pages change how they look, and a few slide options were renamed (see Update notes).

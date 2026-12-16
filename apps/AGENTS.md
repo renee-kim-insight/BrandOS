@@ -23,6 +23,8 @@ Follow these phases in order. Each has a skill with the detailed steps in `skill
 | 3. Migrate the UI | `skills/ui-migrate` | Every page rebuilt with the components, each one approved |
 | 4. Audit | `skills/brand-audit` | `brandos audit` passes |
 
+**Look less AI.** When someone asks to make a page look less AI, less generic or less templated, or for a design critique, read `skills/less-ai/SKILL.md`. It lists the tells to look for and three fixes for each, for the person to choose from.
+
 ## Rules that always apply
 
 - **Never edit `theme.css` by hand.** Change `brand.json` and run `brandos theme` again.
@@ -32,6 +34,14 @@ Follow these phases in order. Each has a skill with the detailed steps in `skill
 - **Update by re-running, never by copying.** To change the brand or update BrandOS in an app, run `brandos theme` and then `brandos install <app>` again. Install refreshes every BrandOS-owned file and re-applies app-specific settings such as the dark-mode selector. Copying theme.css or other kit files by hand silently breaks those settings.
 - **Use the shared layer.** Surfaces, page headers, tabs and filters, buttons, chips, ordered colour steps and progress come from `brandos-ui.css` and the theme variables. Restyle shared components once rather than page by page.
 - **Use the components, do not recreate them.** If a component exists in the kit, use it as is. Change look only through the theme. If something truly has no component, compose it from existing ones and the theme tokens.
+- **Spacing.** A title sits 12px (`--title-gap`) above the text or content it introduces, cards included. A divider line has 40px (`--divider-gap`) on both sides: use `.bos-page data-rhythm="ruled"` for a line between every section, or `.bos-rule` for one. Never set these gaps by hand.
+- **Motion is small and quick.** Things that open (menus, dropdowns, accordions, dialogs) animate open and closed with the BrandOS motion tokens and classes (`.bos-overlay`, `data-closing`, accordion `data-open`, `.bos-swap`), never with custom timings, bounce or anything longer than 320ms. Respect reduced motion.
+- **One card radius.** Every card, panel, alert, table container and band uses `--radius-card` (16px); inner boxes use `--radius-inner` (10px); buttons, inputs and chips are pills. Never set a card radius by hand.
+- **Type sizes.** 12px (`--text-xs`) only for captions and very small things: badges, counts, group labels, shortcuts, timestamps. Everything people read or act on is 14px or larger. Show hierarchy with weight and colour, not smaller text.
+- **Controls match the brand in both modes.** Use the kit's checkbox and radio components; plain `<input type="checkbox">` and `type="radio"` are styled by `brandos-ui.css`, so never leave a browser default (a black or grey box in dark mode). Offer light and dark with `.bos-mode`, and swap logos with `.bos-on-light` and `.bos-on-dark`.
+- **Vary the layout from section to section.** Never give every section the same shape (title on the left, content on the right). Mix full-width content under its title, a title row with controls on the right, a bento of unequal cards, a narrow centred column, and a split only where two things truly sit side by side. No two sections in a row share a layout.
+- **Check text colour in both modes before showing a page.** Every piece of text must meet contrast (4.5:1, or 3:1 for large text) in light and in dark, including text inside badges, links on tinted bars and anything inheriting its colour. `brandos verify` checks the running app.
+- **End on the product, not a slogan.** The closing `.bos-band` is the one gradient on a page. Give it a `.bos-band-preview` showing a real piece of the product (a message, a result, a card) and one `.bos-btn-on-band` action.
 - **No hard-coded colours or fonts in app code.** Use theme tokens (`bg-primary`, `text-muted-foreground`, `border-border` in Tailwind; `var(--primary)` in plain CSS).
 - **One page at a time, and wait for approval.** Do not migrate the next page until the person approves the current one. `MIGRATION.md` is the record; keep it up to date.
 - **Do not change behaviour.** Data, routes, API calls, validation and tests stay as they were. If a restructure would change how something works, ask first.

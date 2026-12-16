@@ -6,6 +6,7 @@ The Check workflow fails if the two copies differ, so change both together.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -75,6 +76,8 @@ class Brand:
     font_files: dict = field(default_factory=dict)
     # Status colours from brand.json (success, warning, danger). Missing ones come from the brand's own roles.
     states: dict = field(default_factory=dict)
+    # Letter spacing for everything in the brand font, as a fraction of the font size (-0.04 = -4%).
+    tracking: float = 0.0
 
     def face(self, weight: str = "regular") -> tuple[str, bool]:
         """(font name, bold flag) for regular, medium, semibold or bold. Uses the real weight when the
@@ -151,6 +154,14 @@ def scan_fonts(folder: str | Path) -> tuple[dict, dict]:
     return faces, files
 
 
+def parse_tracking(v) -> float:
+    """"-0.04em" or "-4%" -> -0.04. Anything else -> 0."""
+    m = re.fullmatch(r"\s*(-?\d*\.?\d+)(em|%)\s*", str(v or ""))
+    if not m:
+        return 0.0
+    return float(m.group(1)) / (100 if m.group(2) == "%" else 1)
+
+
 def load_brand(path: str | Path, gradient: list[str] | None = None, fonts_dir: str | Path | None = None) -> Brand:
     path = Path(path)
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -184,6 +195,7 @@ def load_brand(path: str | Path, gradient: list[str] | None = None, fonts_dir: s
         logo_on_dark=raster(logo.get("onDark")),
         voice=data.get("voice", {}),
         states={k: colors[k] for k in ("success", "warning", "danger") if isinstance(colors.get(k), str)},
+        tracking=parse_tracking(fonts.get("sans", {}).get("letterSpacing")),
         **(dict(zip(("faces", "font_files"), scan_fonts(fonts_dir))) if fonts_dir else {}),
     )
 

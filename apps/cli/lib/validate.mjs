@@ -26,6 +26,7 @@ export function validateBrand(b) {
     if (!["sans", "display", "mono"].includes(k)) e.push(`fonts.${k} is not a known key (use sans, display, mono)`)
     if (f?.source && !SOURCES.includes(f.source)) e.push(`fonts.${k}.source must be one of ${SOURCES.join(", ")}`)
     if (f?.source === "self-hosted" && !f.fallback) e.push(`fonts.${k}: self-hosted fonts need a fallback in case the files are missing`)
+    if (f?.letterSpacing != null && !/^-?\d*\.?\d+(em|%)$/.test(String(f.letterSpacing))) e.push(`fonts.${k}.letterSpacing must be em or percent, like "-0.04em" or "-4%"`)
   }
   if (b.radius != null && !(RADII.includes(b.radius) || (typeof b.radius === "number" && b.radius >= 0 && b.radius <= 2)))
     e.push(`radius must be ${RADII.join(", ")} or a number of rem between 0 and 2`)

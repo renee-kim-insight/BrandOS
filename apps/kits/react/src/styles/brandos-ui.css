@@ -26,10 +26,10 @@
   --pad-tile: 24px;                            /* inside tiles and glass panels */
   --pad-row: 16px 20px;                        /* inside rows and queue items */
   --radius-control: 999px;                     /* buttons, inputs, chips, nav */
-  --radius-card: 24px;                         /* surfaces, tiles, tables, panels */
-  --radius-row: 18px;                          /* rows and queue items */
-  --radius-inner: 14px;                        /* anything inside a card: inner boxes, images, code */
-  --radius-band: 28px;
+  --radius-card: 16px;                         /* every card: surfaces, tiles, tables, panels, alerts, bands */
+  --radius-row: 16px;                          /* rows and queue items, the same as cards */
+  --radius-inner: 10px;                        /* anything inside a card: inner boxes, images, code */
+  --radius-band: var(--radius-card);
   --font-heading: var(--font-sans);            /* the theme may override this; headings are sans by default */
   --shell-space: 96px;                         /* height the nav bar takes at the top of the screen */
   --chat-measure: 840px;                       /* width of a conversation and its composer */
@@ -975,8 +975,8 @@ a.bos-brand:hover { opacity: 0.75; }
   --text-lead: clamp(1.0625rem, 0.4vw + 0.95rem, 1.25rem); /* the sentence under a title */
   --text-stat: clamp(2rem, 1.6vw + 1.4rem, 3rem);          /* big numbers */
   /* Small text. Five steps, each clearly different from the next. Nothing on screen is smaller than xs. */
-  --text-xs: 0.75rem;     /* 12: captions, counts, badges */
-  --text-sm: 0.8125rem;   /* 13: supporting text, meta */
+  --text-xs: 0.75rem;     /* 12: captions only: counts, badges, group labels, shortcuts, timestamps */
+  --text-sm: 0.875rem;    /* 14: supporting text, meta. Nothing but captions goes below 14. */
   --text-md: 0.875rem;    /* 14: controls, tables, dense UI */
   --text-base: 1rem;      /* 16: body text, item titles */
   --text-lg: 1.125rem;    /* 18: subtitles */
@@ -2653,4 +2653,247 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
   :is(.bos-panel, .bos-inner) .bos-icon-badge[aria-hidden="true"]:not(.bos-panel-head *) { display: none; }
   .bos-quiz-foot > :last-child { margin-left: 0; width: 100%; }
   .bos-figure-value { font-size: clamp(2.5rem, 12vw, 3.25rem); }
+}
+
+/* ==========================================================================
+   Spacing and controls (2.2.0), from design review of a BrandOS landing page.
+   1. A title sits 12px above what it introduces.
+   2. A divider line has 40px of space on both sides.
+   3. Native checkboxes and radios match the brand in light and dark, never the browser's black box.
+   4. The closing band can carry a preview of the product beside its call to action.
+   5. A light and dark switch, and logos that swap with the mode.
+   6. A type floor: 12px for captions only, 14px or larger for everything else.
+   7. One radius for every card (16px).
+   8. Tables with quiet headers, visible row lines and separate faces in avatar stacks.
+   9. Small open and close motion for menus, dropdowns, accordions, checkboxes and swapped content.
+   Kept at the end so these win over earlier component margins.
+   ========================================================================== */
+:root {
+  --title-gap: 12px;    /* title to the text or content it introduces */
+  --divider-gap: 40px;  /* space on each side of a divider line */
+}
+
+/* The page colours, outside any layer: a host page or wrapper that sets body { color: #000 } unlayered
+   would otherwise beat the reset, leaving dark text on the dark theme. */
+.bos-backdrop { color: var(--foreground); }
+
+/* 1. Title to content: 12px. */
+:is(.bos-section-title, .bos-sec-head, .bos-panel-head) { margin-bottom: var(--title-gap); }
+:is(.bos-section-title, .bos-h2, .bos-h3, .bos-panel-title, .bos-title) + :is(p, .bos-lead, .bos-subtitle) { margin-top: var(--title-gap); }
+.bos-page > .bos-page-header + * { margin-top: calc(var(--title-gap) - var(--section-gap)); }
+/* In a stack or section the flex gap would add to the title's margin: the title gap replaces it. */
+:is(.bos-stack, .bos-page > section) > :is(.bos-section-title, .bos-sec-head) { margin-bottom: 0; }
+:is(.bos-stack, .bos-page > section) > :is(.bos-section-title, .bos-sec-head) + * { margin-top: calc(var(--title-gap) - var(--block-gap)); }
+.cn-card { --card-title-gap: var(--title-gap); }
+.cn-card > [data-slot="card-header"] + [data-slot="card-content"] { margin-top: calc(var(--card-title-gap) - var(--card-spacing, 24px)); }
+.cn-card [data-slot="card-content"] > :is(ul, ol, p):first-child { margin-top: 0; }
+
+/* 2. Dividers: 40px each side. A ruled page puts a line between every section;
+   .bos-rule is a single divider anywhere. */
+.bos-page[data-rhythm="ruled"] { gap: var(--divider-gap); }
+.bos-page[data-rhythm="ruled"] > * + *:not(.bos-band) {
+  padding-top: var(--divider-gap);
+  border-top: 1px solid var(--border);
+}
+.bos-rule {
+  height: 0;
+  margin-block: var(--divider-gap);
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* 3. Native checkboxes and radios: the brand's outline, filled with the primary when on. */
+.dark { color-scheme: dark; }
+:where(input[type="checkbox"], input[type="radio"]):not([class*="cn-"]) {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid color-mix(in oklab, var(--foreground) 28%, transparent);
+  border-radius: 6px;
+  background: var(--card);
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+:where(input[type="radio"]):not([class*="cn-"]) { border-radius: 50%; }
+:where(input[type="checkbox"], input[type="radio"]):not([class*="cn-"]):hover { border-color: var(--primary); }
+:where(input[type="checkbox"], input[type="radio"]):not([class*="cn-"]):checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+:where(input[type="checkbox"]):not([class*="cn-"]):checked::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border: 2px solid var(--primary-foreground);
+  border-top: 0;
+  border-right: 0;
+  transform: translateY(-1px) rotate(-45deg);
+}
+:where(input[type="radio"]):not([class*="cn-"]):checked::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary-foreground);
+}
+:where(input[type="checkbox"], input[type="radio"]):not([class*="cn-"]):disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* 4. Band with a preview: text and action on the left, a real piece of the product on the right. */
+.bos-band { padding: var(--divider-gap); }
+.bos-band:has(> .bos-band-preview) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--divider-gap);
+}
+.bos-band :is(h2, h3, .bos-h2, .bos-h3) + p { margin-top: var(--title-gap); }
+.bos-band p + :is(.bos-actions, .bos-btn-on-band, .cn-button) { margin-top: var(--space-5, 24px); }
+.bos-band-preview {
+  border-radius: var(--radius-card);
+  background: var(--card);
+  color: var(--card-foreground);
+  padding: var(--space-4, 16px);
+  box-shadow: 0 12px 32px oklch(0.2 0.08 320 / 30%);
+}
+/* A solid white button on the band: the one action, readable at a glance. */
+.bos-btn-on-band,
+.bos-band .cn-button.bos-btn-on-band {
+  background: white;
+  border-color: white;
+  color: var(--band-2, var(--primary));
+}
+.bos-btn-on-band:hover,
+.bos-band .cn-button.bos-btn-on-band:hover {
+  background: color-mix(in oklab, white 88%, var(--band-1, var(--primary)));
+}
+
+/* 5. Light and dark: a two-option switch, and logos that show only in their mode. */
+.bos-mode {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: color-mix(in oklab, var(--card) 70%, transparent);
+}
+.bos-mode button {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--muted-foreground);
+  font-size: var(--text-md);
+  cursor: pointer;
+}
+.bos-mode button:hover { color: var(--foreground); }
+.bos-mode button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+}
+.dark .bos-on-light,
+:root:not(.dark) .bos-on-dark { display: none; }
+
+/* 7. One card radius. Every card-like surface uses --radius-card (16px): kit cards, alerts, accordions,
+   table and list containers, empty states and BrandOS panels. Buttons, inputs and chips stay pills;
+   things inside a card use --radius-inner. */
+.style-glass :is(.cn-card, .cn-alert, .cn-accordion, .cn-empty, .cn-item-group, .cn-field-group, .cn-table-container,
+  .cn-attachment, .cn-code-block, .cn-chart, .cn-questionnaire, .cn-message-scroller),
+.style-glass .glass.rounded-3xl,
+.style-glass :is(.rounded-2xl, .rounded-3xl):is([data-slot="card"], [data-slot="item-group"], [data-slot="field-group"]) {
+  border-radius: var(--radius-card);
+}
+.style-glass :is(.cn-card-header) { border-top-left-radius: var(--radius-card); border-top-right-radius: var(--radius-card); }
+.style-glass :is(.cn-card-footer) { border-bottom-left-radius: var(--radius-card); border-bottom-right-radius: var(--radius-card); }
+.style-glass .cn-accordion-item:first-child { border-top-left-radius: var(--radius-card); border-top-right-radius: var(--radius-card); }
+.style-glass .cn-accordion-item:last-child { border-bottom-left-radius: var(--radius-card); border-bottom-right-radius: var(--radius-card); }
+
+/* 8. Tables you can read at a glance: quiet headers above a firm line, visible row dividers, roomier cells,
+   and avatar stacks that keep each face separate. */
+.style-glass .cn-table-head {
+  height: auto;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.style-glass .cn-table-header .cn-table-row { border-bottom-color: var(--edge-strong); }
+.style-glass .cn-table-body .cn-table-row { border-bottom-color: var(--edge); }
+.style-glass .cn-table-body .cn-table-row:last-child { border-bottom-width: 0; }
+.style-glass .cn-table-cell { padding: var(--space-4); font-size: var(--text-md); }
+.style-glass .cn-table-cell:first-child, .style-glass .cn-table-head:first-child { padding-left: var(--space-5); }
+.style-glass .cn-table-cell:last-child, .style-glass .cn-table-head:last-child { padding-right: var(--space-5); }
+/* Row lines only draw when borders collapse; without Tailwind's preflight the kit table never did. */
+.style-glass .cn-table { border-collapse: collapse; }
+/* Avatar stacks overlap a little, never enough to cover the initials. */
+.style-glass .cn-avatar-group > [data-slot="avatar"] { margin-inline: 0; box-shadow: 0 0 0 2px var(--card); }
+.style-glass .cn-avatar-group > [data-slot="avatar"] + [data-slot="avatar"] { margin-inline-start: -2px; }
+
+/* 9. Opening and closing: menus, dropdowns, accordions, checkboxes and swapped content move a little,
+   quickly, using the motion tokens. The React kit's Base UI parts animate themselves; these cover the
+   plain HTML kit and BrandOS's own parts. All of it is off under prefers-reduced-motion. */
+@keyframes bos-pop-out { to { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+@keyframes bos-check {
+  from { opacity: 0; transform: translateY(-1px) rotate(-45deg) scale(0.4); }
+  to { opacity: 1; transform: translateY(-1px) rotate(-45deg) scale(1); }
+}
+/* A menu or dropdown closing: add data-closing, remove the popup when the animation ends. */
+.bos-overlay[data-closing] { animation: bos-pop-out var(--motion-fast) var(--ease-in-out) both; }
+/* A card clips its content to its corners; while a menu inside it is open, let the menu out. */
+.cn-card:has(.bos-overlay:not([hidden])) { overflow: visible; }
+/* Accordion panels in plain HTML open and close by height. Toggle data-open; the closed panel stays in
+   the page but is hidden from keyboard and screen readers. */
+.cn-accordion-content:not([style*="--accordion-panel-height"]) {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows var(--motion-base) var(--ease-out), opacity var(--motion-base) var(--ease-out), visibility 0s linear var(--motion-base);
+}
+.cn-accordion-content:not([style*="--accordion-panel-height"])[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.cn-accordion-content:not([style*="--accordion-panel-height"]) { animation: none; }
+.cn-accordion-content:not([style*="--accordion-panel-height"]) > .cn-accordion-content-inner { min-height: 0; overflow: hidden; padding-bottom: 0; }
+/* The inner padding moves inside the clipped area, so a closed panel is truly zero high. */
+.cn-accordion-content:not([style*="--accordion-panel-height"]) > .cn-accordion-content-inner::after { content: ""; display: block; height: var(--space-4, 16px); }
+/* A single chevron turns over when its panel or menu opens. */
+:is(.cn-accordion-trigger-icon, .cn-select-trigger-icon) { transition: rotate var(--motion-base) var(--ease-out); }
+[aria-expanded="true"] > :is(.cn-accordion-trigger-icon, .cn-select-trigger-icon):only-of-type { rotate: 180deg; }
+/* The tick draws in when a checkbox is checked. */
+:where(input[type="checkbox"]):not([class*="cn-"]):checked::after { animation: bos-check var(--motion-fast) var(--ease-out) both; }
+/* Content that replaces other content (a tab panel, a filtered list): add .bos-swap after each change. */
+.bos-swap { animation: bos-fade-up var(--motion-base) var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .bos-overlay[data-closing], .bos-swap,
+  :where(input[type="checkbox"]):not([class*="cn-"]):checked::after { animation: none; }
+  .cn-accordion-content:not([style*="--accordion-panel-height"]),
+  :is(.cn-accordion-trigger-icon, .cn-select-trigger-icon) { transition: none; }
+}
+
+/* 6. Type floor: 12px is for captions and very small things only (badges, counts, group labels,
+   shortcuts, timestamps). Everything people read or act on is 14px or larger; hierarchy comes from
+   weight and colour, not from going smaller. These kit parts were 12px and carry real content. */
+.style-glass :is(.cn-button-size-xs, .cn-tooltip-content, .cn-tooltip-content-aria, .cn-chart-tooltip,
+  .cn-sidebar-menu-button-size-sm, .cn-sidebar-menu-sub-button[data-size="sm"], .cn-code-block[data-size="sm"],
+  .cn-select-label, .cn-dropdown-menu-label, .cn-context-menu-label, .cn-menubar-label, .cn-combobox-label) {
+  font-size: var(--text-md);
+}
+.style-glass :is(.cn-dropdown-menu-label, .cn-context-menu-label, .cn-menubar-label, .cn-select-label, .cn-combobox-label) {
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  /* Two stats per row on phones: an odd last one takes the full row instead of leaving a hole. */
+  .bos-stats > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .bos-band:has(> .bos-band-preview) { grid-template-columns: minmax(0, 1fr); }
+  .bos-band { padding: var(--space-5, 24px); }
 }
