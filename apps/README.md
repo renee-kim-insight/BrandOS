@@ -1,7 +1,7 @@
 # BrandOS for apps
 Put any client's brand on an existing web app. BrandOS makes a contrast-checked theme from the brand guide, installs 64 ready-made components in that brand, then your coding agent rebuilds the app one page at a time, with you approving each page.
 
-![Version 2.2.1](https://img.shields.io/badge/version-2.2.1-ddf4ff?style=flat&labelColor=555) ![Needs Node 18+](https://img.shields.io/badge/needs-Node%2018%2B-ddf4ff?style=flat&labelColor=555) ![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-e6e0ff?style=flat&labelColor=555) ![Works with GitHub Copilot](https://img.shields.io/badge/works%20with-GitHub%20Copilot%20agent%20mode-e6e0ff?style=flat&labelColor=555) ![Works with Cursor](https://img.shields.io/badge/works%20with-Cursor-e6e0ff?style=flat&labelColor=555)
+![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-ddf4ff?style=flat&labelColor=555) ![Needs Node 18+](https://img.shields.io/badge/needs-Node%2018%2B-ddf4ff?style=flat&labelColor=555) ![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-e6e0ff?style=flat&labelColor=555) ![Works with GitHub Copilot](https://img.shields.io/badge/works%20with-GitHub%20Copilot%20agent%20mode-e6e0ff?style=flat&labelColor=555) ![Works with Cursor](https://img.shields.io/badge/works%20with-Cursor-e6e0ff?style=flat&labelColor=555)
 
 > [!NOTE]
 > **Audience:** anyone with a web app (React, Vue, Angular, plain HTML, .NET and more) that needs to look like a client's brand.

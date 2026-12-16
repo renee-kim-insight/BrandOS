@@ -1,7 +1,7 @@
 # BrandOS for slides
 Branded PowerPoint decks for agents. Your agent writes a short outline, and BrandOS turns it into a 16:9 `.pptx` in the client's brand, with smooth transitions and charts people can still edit.
 
-![Version 2.2.1](https://img.shields.io/badge/version-2.2.1-ddf4ff?style=flat&labelColor=555) ![Needs Python 3.10+](https://img.shields.io/badge/needs-Python%203.10%2B-ddf4ff?style=flat&labelColor=555) ![Makes PowerPoint files](https://img.shields.io/badge/makes-PowerPoint%20.pptx-e6e0ff?style=flat&labelColor=555)
+![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-ddf4ff?style=flat&labelColor=555) ![Needs Python 3.10+](https://img.shields.io/badge/needs-Python%203.10%2B-ddf4ff?style=flat&labelColor=555) ![Makes PowerPoint files](https://img.shields.io/badge/makes-PowerPoint%20.pptx-e6e0ff?style=flat&labelColor=555)
 
 > [!NOTE]
 > **Audience:** anyone whose agent produces updates, reviews or pitches as slides that should look like the client's brand.

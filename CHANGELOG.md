@@ -2,7 +2,7 @@
 
 BrandOS uses semantic versioning: patch (1.0.x) for fixes and rule changes, minor (1.x.0) for new features, major (x.0.0) for breaking changes.
 
-## 2.2.1
+## Unreleased
 
 ### Fixed (apps)
 

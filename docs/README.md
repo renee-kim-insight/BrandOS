@@ -1,7 +1,7 @@
 # BrandOS for docs
 Branded Word documents for agents. Your agent writes Markdown like it always does, and BrandOS turns it into a `.docx` in the client's brand that people can keep editing in Word.
 
-![Version 2.2.1](https://img.shields.io/badge/version-2.2.1-ddf4ff?style=flat&labelColor=555) ![Needs Python 3.10+](https://img.shields.io/badge/needs-Python%203.10%2B-ddf4ff?style=flat&labelColor=555) ![Makes Word files](https://img.shields.io/badge/makes-Word%20.docx-e6e0ff?style=flat&labelColor=555)
+![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-ddf4ff?style=flat&labelColor=555) ![Needs Python 3.10+](https://img.shields.io/badge/needs-Python%203.10%2B-ddf4ff?style=flat&labelColor=555) ![Makes Word files](https://img.shields.io/badge/makes-Word%20.docx-e6e0ff?style=flat&labelColor=555)
 
 > [!NOTE]
 > **Audience:** anyone whose agent produces reports, memos, proposals or briefs that should look like the client's brand.

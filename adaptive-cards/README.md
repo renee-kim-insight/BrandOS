@@ -1,7 +1,7 @@
 # BrandOS Adaptive Cards
 Brand-themed cards for agents that reply in Microsoft Teams and Microsoft 365 Copilot. Pick a ready-made card, fill in your agent's data, and every reply looks like the client's brand in light and dark.
 
-![Version 2.2.1](https://img.shields.io/badge/version-2.2.1-ddf4ff?style=flat&labelColor=555) ![Needs Node 18+](https://img.shields.io/badge/needs-Node%2018%2B-ddf4ff?style=flat&labelColor=555) ![Microsoft Teams](https://img.shields.io/badge/shows%20in-Microsoft%20Teams-e6e0ff?style=flat&labelColor=555) ![Microsoft 365 Copilot](https://img.shields.io/badge/shows%20in-Microsoft%20365%20Copilot-e6e0ff?style=flat&labelColor=555)
+![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-ddf4ff?style=flat&labelColor=555) ![Needs Node 18+](https://img.shields.io/badge/needs-Node%2018%2B-ddf4ff?style=flat&labelColor=555) ![Microsoft Teams](https://img.shields.io/badge/shows%20in-Microsoft%20Teams-e6e0ff?style=flat&labelColor=555) ![Microsoft 365 Copilot](https://img.shields.io/badge/shows%20in-Microsoft%20365%20Copilot-e6e0ff?style=flat&labelColor=555)
 
 > [!NOTE]
 > **Audience:** anyone building agents in Azure AI Foundry or Copilot Studio whose replies should look like the client's brand.

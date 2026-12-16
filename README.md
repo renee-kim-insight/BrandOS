@@ -1,7 +1,7 @@
 # BrandOS
 Put a client's brand on everything their apps and agents make: web apps, Teams replies, Word documents and PowerPoint decks, all from one brand file.
 
-![Version 2.2.1](https://img.shields.io/badge/version-2.2.1-ddf4ff?style=flat&labelColor=555) ![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-e6e0ff?style=flat&labelColor=555) ![Works with GitHub Copilot](https://img.shields.io/badge/works%20with-GitHub%20Copilot%20agent%20mode-e6e0ff?style=flat&labelColor=555) ![Works with Cursor](https://img.shields.io/badge/works%20with-Cursor-e6e0ff?style=flat&labelColor=555)
+![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-ddf4ff?style=flat&labelColor=555) ![Works with Claude Code](https://img.shields.io/badge/works%20with-Claude%20Code-e6e0ff?style=flat&labelColor=555) ![Works with GitHub Copilot](https://img.shields.io/badge/works%20with-GitHub%20Copilot%20agent%20mode-e6e0ff?style=flat&labelColor=555) ![Works with Cursor](https://img.shields.io/badge/works%20with-Cursor-e6e0ff?style=flat&labelColor=555)
 
 > [!NOTE]
 > **Audience:** anyone building apps or agents for a client who wants them to look like the client's brand, not like a template.
