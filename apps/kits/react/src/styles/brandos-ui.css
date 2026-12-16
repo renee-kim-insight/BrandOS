@@ -26,10 +26,10 @@
   --pad-tile: 24px;                            /* inside tiles and glass panels */
   --pad-row: 16px 20px;                        /* inside rows and queue items */
   --radius-control: 999px;                     /* buttons, inputs, chips, nav */
-  --radius-card: 24px;                         /* surfaces, tiles, tables, panels */
-  --radius-row: 18px;                          /* rows and queue items */
-  --radius-inner: 14px;                        /* anything inside a card: inner boxes, images, code */
-  --radius-band: 28px;
+  --radius-card: 16px;                         /* every card: surfaces, tiles, tables, panels, alerts, bands */
+  --radius-row: 16px;                          /* rows and queue items, the same as cards */
+  --radius-inner: 10px;                        /* anything inside a card: inner boxes, images, code */
+  --radius-band: var(--radius-card);
   --font-heading: var(--font-sans);            /* the theme may override this; headings are sans by default */
   --shell-space: 96px;                         /* height the nav bar takes at the top of the screen */
   --chat-measure: 840px;                       /* width of a conversation and its composer */
@@ -2663,6 +2663,7 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
    4. The closing band can carry a preview of the product beside its call to action.
    5. A light and dark switch, and logos that swap with the mode.
    6. A type floor: 12px for captions only, 14px or larger for everything else.
+   7. One radius for every card (16px).
    Kept at the end so these win over earlier component margins.
    ========================================================================== */
 :root {
@@ -2749,7 +2750,7 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
 .bos-band :is(h2, h3, .bos-h2, .bos-h3) + p { margin-top: var(--title-gap); }
 .bos-band p + :is(.bos-actions, .bos-btn-on-band, .cn-button) { margin-top: var(--space-5, 24px); }
 .bos-band-preview {
-  border-radius: var(--radius-inner);
+  border-radius: var(--radius-card);
   background: var(--card);
   color: var(--card-foreground);
   padding: var(--space-4, 16px);
@@ -2793,6 +2794,20 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
 }
 .dark .bos-on-light,
 :root:not(.dark) .bos-on-dark { display: none; }
+
+/* 7. One card radius. Every card-like surface uses --radius-card (16px): kit cards, alerts, accordions,
+   table and list containers, empty states and BrandOS panels. Buttons, inputs and chips stay pills;
+   things inside a card use --radius-inner. */
+.style-glass :is(.cn-card, .cn-alert, .cn-accordion, .cn-empty, .cn-item-group, .cn-field-group, .cn-table-container,
+  .cn-attachment, .cn-code-block, .cn-chart, .cn-questionnaire, .cn-message-scroller),
+.style-glass .glass.rounded-3xl,
+.style-glass :is(.rounded-2xl, .rounded-3xl):is([data-slot="card"], [data-slot="item-group"], [data-slot="field-group"]) {
+  border-radius: var(--radius-card);
+}
+.style-glass :is(.cn-card-header) { border-top-left-radius: var(--radius-card); border-top-right-radius: var(--radius-card); }
+.style-glass :is(.cn-card-footer) { border-bottom-left-radius: var(--radius-card); border-bottom-right-radius: var(--radius-card); }
+.style-glass .cn-accordion-item:first-child { border-top-left-radius: var(--radius-card); border-top-right-radius: var(--radius-card); }
+.style-glass .cn-accordion-item:last-child { border-bottom-left-radius: var(--radius-card); border-bottom-right-radius: var(--radius-card); }
 
 /* 6. Type floor: 12px is for captions and very small things only (badges, counts, group labels,
    shortcuts, timestamps). Everything people read or act on is 14px or larger; hierarchy comes from
