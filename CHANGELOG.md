@@ -15,6 +15,7 @@ Five changes from a design review of a BrandOS landing page, all in `brandos-ui.
 - **Dark text on the dark theme, fixed.** `.bos-backdrop` now sets the page text colour itself, so a host page or wrapper that sets `body { color: #000 }` can no longer leave headings, outline buttons and table text black in dark mode.
 - **No holes in stat rows on phones.** When stats wrap two per row, an odd last box takes the full row.
 - **Type floor: 14px.** 12px is now for captions and very small things only (badges, counts, group labels, shortcuts, timestamps). `--text-sm` goes from 13px to 14px, which also fixes every `text-sm` in the kit rendering at 13px, and small buttons, tooltips, chart tooltips, small sidebar items, small code blocks and menu labels move up to 14px. Hierarchy comes from weight and colour instead.
+- **Layout variety and colour checks.** The agent rules now require a different layout from one section to the next, and a text contrast check in both modes before a page is shown. The less-AI guide adds the tell "every section the same shape" with three fixes.
 - **Light and dark switch.** `.bos-mode` is a two-option switch, and `.bos-on-light` and `.bos-on-dark` show a logo only in its mode.
 
 ## 2.1.0

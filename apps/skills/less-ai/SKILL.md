@@ -102,6 +102,11 @@ Things that always hold, whatever is picked: one font family (sans), no small al
 - **clarify**: put "Now" on the timeline itself.
 - **layout**: a today line across the timeline.
 
+**L7. Every section the same shape.** Title on the left and content on the right, section after section (or every section centred).
+- **layout**: give each section the shape its content needs: full width under the title, a title row with controls on the right, a bento of unequal cards, a narrow centred column. No two sections in a row share a layout.
+- **distill**: keep the split only where two things truly sit side by side, such as a hero beside a working example.
+- **bolder**: make one section the clear centrepiece (full width, the product in use) and let the others be quieter.
+
 ### Imagery and quality
 
 **Q1. Placeholder image** (Broken or placeholder image). A grey box labelled Photo.
