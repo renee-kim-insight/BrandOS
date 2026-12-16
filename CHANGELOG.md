@@ -2,6 +2,19 @@
 
 BrandOS uses semantic versioning: patch (1.0.x) for fixes and rule changes, minor (1.x.0) for new features, major (x.0.0) for breaking changes.
 
+## 2.2.0
+
+### Added (apps)
+
+Five changes from a design review of a BrandOS landing page, all in `brandos-ui.css` so both the React and CSS kits get them:
+
+- **Title gap, 12px.** `--title-gap` sets the space between a title and what it introduces: section titles, panel heads, page headers and card headers (shadcn's 24px card gap between header and content is now 12px). In a stack or page section the title gap replaces the flex gap, so it never adds up to 36px.
+- **Divider gap, 40px.** `--divider-gap` puts 40px on both sides of a divider line. `<main class="bos-page" data-rhythm="ruled">` draws a line between every section; `.bos-rule` is a single divider.
+- **Branded checkboxes and radios.** Plain `<input type="checkbox">` and `type="radio"` get the brand outline and fill with the primary when on, in light and dark, instead of the browser's black box. Dark mode now sets `color-scheme: dark` so other native controls follow.
+- **Band with a preview.** `.bos-band-preview` puts a real piece of the product beside the closing call to action, and `.bos-btn-on-band` is a solid white button for it. The band's padding is now 40px.
+- **No holes in stat rows on phones.** When stats wrap two per row, an odd last box takes the full row.
+- **Light and dark switch.** `.bos-mode` is a two-option switch, and `.bos-on-light` and `.bos-on-dark` show a logo only in its mode.
+
 ## 2.1.0
 
 ### Added

@@ -2654,3 +2654,146 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
   .bos-quiz-foot > :last-child { margin-left: 0; width: 100%; }
   .bos-figure-value { font-size: clamp(2.5rem, 12vw, 3.25rem); }
 }
+
+/* ==========================================================================
+   Spacing and controls (2.2.0), from design review of a BrandOS landing page.
+   1. A title sits 12px above what it introduces.
+   2. A divider line has 40px of space on both sides.
+   3. Native checkboxes and radios match the brand in light and dark, never the browser's black box.
+   4. The closing band can carry a preview of the product beside its call to action.
+   5. A light and dark switch, and logos that swap with the mode.
+   Kept at the end so these win over earlier component margins.
+   ========================================================================== */
+:root {
+  --title-gap: 12px;    /* title to the text or content it introduces */
+  --divider-gap: 40px;  /* space on each side of a divider line */
+}
+
+/* 1. Title to content: 12px. */
+:is(.bos-section-title, .bos-sec-head, .bos-panel-head) { margin-bottom: var(--title-gap); }
+:is(.bos-section-title, .bos-h2, .bos-h3, .bos-panel-title, .bos-title) + :is(p, .bos-lead, .bos-subtitle) { margin-top: var(--title-gap); }
+.bos-page > .bos-page-header + * { margin-top: calc(var(--title-gap) - var(--section-gap)); }
+/* In a stack or section the flex gap would add to the title's margin: the title gap replaces it. */
+:is(.bos-stack, .bos-page > section) > :is(.bos-section-title, .bos-sec-head) { margin-bottom: 0; }
+:is(.bos-stack, .bos-page > section) > :is(.bos-section-title, .bos-sec-head) + * { margin-top: calc(var(--title-gap) - var(--block-gap)); }
+.cn-card { --card-title-gap: var(--title-gap); }
+.cn-card > [data-slot="card-header"] + [data-slot="card-content"] { margin-top: calc(var(--card-title-gap) - var(--card-spacing, 24px)); }
+.cn-card [data-slot="card-content"] > :is(ul, ol, p):first-child { margin-top: 0; }
+
+/* 2. Dividers: 40px each side. A ruled page puts a line between every section;
+   .bos-rule is a single divider anywhere. */
+.bos-page[data-rhythm="ruled"] { gap: var(--divider-gap); }
+.bos-page[data-rhythm="ruled"] > * + *:not(.bos-band) {
+  padding-top: var(--divider-gap);
+  border-top: 1px solid var(--border);
+}
+.bos-rule {
+  height: 0;
+  margin-block: var(--divider-gap);
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* 3. Native checkboxes and radios: the brand's outline, filled with the primary when on. */
+.dark { color-scheme: dark; }
+:where(input[type="checkbox"], input[type="radio"]):not([class*="cn-"]) {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid color-mix(in oklab, var(--foreground) 28%, transparent);
+  border-radius: 6px;
+  background: var(--card);
+  cursor: pointer;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+:where(input[type="radio"]):not([class*="cn-"]) { border-radius: 50%; }
+:where(input[type="checkbox"], input[type="radio"]):not([class*="cn-"]):hover { border-color: var(--primary); }
+:where(input[type="checkbox"], input[type="radio"]):not([class*="cn-"]):checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+:where(input[type="checkbox"]):not([class*="cn-"]):checked::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border: 2px solid var(--primary-foreground);
+  border-top: 0;
+  border-right: 0;
+  transform: translateY(-1px) rotate(-45deg);
+}
+:where(input[type="radio"]):not([class*="cn-"]):checked::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary-foreground);
+}
+:where(input[type="checkbox"], input[type="radio"]):not([class*="cn-"]):disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* 4. Band with a preview: text and action on the left, a real piece of the product on the right. */
+.bos-band { padding: var(--divider-gap); }
+.bos-band:has(> .bos-band-preview) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--divider-gap);
+}
+.bos-band :is(h2, h3, .bos-h2, .bos-h3) + p { margin-top: var(--title-gap); }
+.bos-band p + :is(.bos-actions, .bos-btn-on-band, .cn-button) { margin-top: var(--space-5, 24px); }
+.bos-band-preview {
+  border-radius: var(--radius-inner);
+  background: var(--card);
+  color: var(--card-foreground);
+  padding: var(--space-4, 16px);
+  box-shadow: 0 12px 32px oklch(0.2 0.08 320 / 30%);
+}
+/* A solid white button on the band: the one action, readable at a glance. */
+.bos-btn-on-band,
+.bos-band .cn-button.bos-btn-on-band {
+  background: white;
+  border-color: white;
+  color: var(--band-2, var(--primary));
+}
+.bos-btn-on-band:hover,
+.bos-band .cn-button.bos-btn-on-band:hover {
+  background: color-mix(in oklab, white 88%, var(--band-1, var(--primary)));
+}
+
+/* 5. Light and dark: a two-option switch, and logos that show only in their mode. */
+.bos-mode {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: color-mix(in oklab, var(--card) 70%, transparent);
+}
+.bos-mode button {
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--muted-foreground);
+  font-size: var(--text-md);
+  cursor: pointer;
+}
+.bos-mode button:hover { color: var(--foreground); }
+.bos-mode button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+}
+.dark .bos-on-light,
+:root:not(.dark) .bos-on-dark { display: none; }
+
+@media (max-width: 560px) {
+  /* Two stats per row on phones: an odd last one takes the full row instead of leaving a hole. */
+  .bos-stats > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .bos-band:has(> .bos-band-preview) { grid-template-columns: minmax(0, 1fr); }
+  .bos-band { padding: var(--space-5, 24px); }
+}

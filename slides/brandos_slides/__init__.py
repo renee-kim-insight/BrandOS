@@ -3,4 +3,4 @@ from .brand import Brand, load_brand
 from .deck import BrandDeck, icon_names
 
 __all__ = ["Brand", "BrandDeck", "icon_names", "load_brand"]
-__version__ = "2.1.0"
+__version__ = "2.2.0"
