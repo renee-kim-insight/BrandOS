@@ -2665,6 +2665,7 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
    6. A type floor: 12px for captions only, 14px or larger for everything else.
    7. One radius for every card (16px).
    8. Tables with quiet headers, visible row lines and separate faces in avatar stacks.
+   9. Small open and close motion for menus, dropdowns, accordions, checkboxes and swapped content.
    Kept at the end so these win over earlier component margins.
    ========================================================================== */
 :root {
@@ -2830,6 +2831,51 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
 /* Avatar stacks overlap a little, never enough to cover the initials. */
 .style-glass .cn-avatar-group > [data-slot="avatar"] { margin-inline: 0; box-shadow: 0 0 0 2px var(--card); }
 .style-glass .cn-avatar-group > [data-slot="avatar"] + [data-slot="avatar"] { margin-inline-start: -2px; }
+
+/* 9. Opening and closing: menus, dropdowns, accordions, checkboxes and swapped content move a little,
+   quickly, using the motion tokens. The React kit's Base UI parts animate themselves; these cover the
+   plain HTML kit and BrandOS's own parts. All of it is off under prefers-reduced-motion. */
+@keyframes bos-pop-out { to { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+@keyframes bos-check {
+  from { opacity: 0; transform: translateY(-1px) rotate(-45deg) scale(0.4); }
+  to { opacity: 1; transform: translateY(-1px) rotate(-45deg) scale(1); }
+}
+/* A menu or dropdown closing: add data-closing, remove the popup when the animation ends. */
+.bos-overlay[data-closing] { animation: bos-pop-out var(--motion-fast) var(--ease-in-out) both; }
+/* A card clips its content to its corners; while a menu inside it is open, let the menu out. */
+.cn-card:has(.bos-overlay:not([hidden])) { overflow: visible; }
+/* Accordion panels in plain HTML open and close by height. Toggle data-open; the closed panel stays in
+   the page but is hidden from keyboard and screen readers. */
+.cn-accordion-content:not([style*="--accordion-panel-height"]) {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows var(--motion-base) var(--ease-out), opacity var(--motion-base) var(--ease-out), visibility 0s linear var(--motion-base);
+}
+.cn-accordion-content:not([style*="--accordion-panel-height"])[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.cn-accordion-content:not([style*="--accordion-panel-height"]) { animation: none; }
+.cn-accordion-content:not([style*="--accordion-panel-height"]) > .cn-accordion-content-inner { min-height: 0; overflow: hidden; padding-bottom: 0; }
+/* The inner padding moves inside the clipped area, so a closed panel is truly zero high. */
+.cn-accordion-content:not([style*="--accordion-panel-height"]) > .cn-accordion-content-inner::after { content: ""; display: block; height: var(--space-4, 16px); }
+/* A single chevron turns over when its panel or menu opens. */
+:is(.cn-accordion-trigger-icon, .cn-select-trigger-icon) { transition: rotate var(--motion-base) var(--ease-out); }
+[aria-expanded="true"] > :is(.cn-accordion-trigger-icon, .cn-select-trigger-icon):only-of-type { rotate: 180deg; }
+/* The tick draws in when a checkbox is checked. */
+:where(input[type="checkbox"]):not([class*="cn-"]):checked::after { animation: bos-check var(--motion-fast) var(--ease-out) both; }
+/* Content that replaces other content (a tab panel, a filtered list): add .bos-swap after each change. */
+.bos-swap { animation: bos-fade-up var(--motion-base) var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .bos-overlay[data-closing], .bos-swap,
+  :where(input[type="checkbox"]):not([class*="cn-"]):checked::after { animation: none; }
+  .cn-accordion-content:not([style*="--accordion-panel-height"]),
+  :is(.cn-accordion-trigger-icon, .cn-select-trigger-icon) { transition: none; }
+}
 
 /* 6. Type floor: 12px is for captions and very small things only (badges, counts, group labels,
    shortcuts, timestamps). Everything people read or act on is 14px or larger; hierarchy comes from
