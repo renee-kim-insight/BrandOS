@@ -2695,6 +2695,10 @@ a.bos-media:hover .bos-media-title { text-decoration: underline; text-underline-
   padding-top: var(--divider-gap);
   border-top: 1px solid var(--border);
 }
+/* Divider lines always run the full width of the page. A section never narrows itself in a ruled page;
+   narrow its content instead with .bos-narrow. */
+.bos-page[data-rhythm="ruled"] > * { width: 100%; max-width: none; margin-inline: 0; }
+.bos-narrow > * { width: 100%; max-width: var(--narrow-max, 760px); margin-inline: auto; }
 .bos-rule {
   height: 0;
   margin-block: var(--divider-gap);

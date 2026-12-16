@@ -2,6 +2,12 @@
 
 BrandOS uses semantic versioning: patch (1.0.x) for fixes and rule changes, minor (1.x.0) for new features, major (x.0.0) for breaking changes.
 
+## 2.2.1
+
+### Fixed (apps)
+
+- **Divider lines are always full width.** In a ruled page a narrow section used to draw a shorter line above itself. Sections in a ruled page now always span the page, and `.bos-narrow` narrows a section's content instead (760px by default, `--narrow-max` to change it).
+
 ## 2.2.0
 
 ### Added (apps)
